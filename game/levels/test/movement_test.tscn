@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://yqdktxlsxqxf"]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://levels/shared/one_way_platform.tscn" id="2_platform"]
+[ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://levels/test/movement_readout.tscn" id="4_readout"]
+
+[sub_resource type="RectangleShape2D" id="shape_Floor"]
+size = Vector2(2880, 120)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
+size = Vector2(32, 2040)
+
+[sub_resource type="RectangleShape2D" id="shape_RightWall"]
+size = Vector2(32, 2040)
+
+[sub_resource type="RectangleShape2D" id="shape_Ledge64"]
+size = Vector2(192, 64)
+
+[sub_resource type="RectangleShape2D" id="shape_Ledge128"]
+size = Vector2(192, 128)
+
+[sub_resource type="RectangleShape2D" id="shape_Ledge192"]
+size = Vector2(192, 192)
+
+[sub_resource type="RectangleShape2D" id="shape_Ledge256"]
+size = Vector2(384, 256)
+
+[sub_resource type="RectangleShape2D" id="shape_UpperLedge"]
+size = Vector2(416, 64)
+
+[node name="MovementTest" type="Node2D" unique_id=580308385]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 960)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(1440, 60)
+shape = SubResource("shape_Floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 2880, 0, 2880, 120, 0, 120)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, -1080)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(16, 1020)
+shape = SubResource("shape_LeftWall")
+
+[node name="Visual" type="Polygon2D" parent="LeftWall"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 2040, 0, 2040)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2848, -1080)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(16, 1020)
+shape = SubResource("shape_RightWall")
+
+[node name="Visual" type="Polygon2D" parent="RightWall"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 2040, 0, 2040)
+
+[node name="Ledge64" type="StaticBody2D" parent="."]
+position = Vector2(480, 896)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge64"]
+position = Vector2(96, 32)
+shape = SubResource("shape_Ledge64")
+
+[node name="Visual" type="Polygon2D" parent="Ledge64"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 192, 0, 192, 64, 0, 64)
+
+[node name="HeightLabel" type="Label" parent="Ledge64"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 28
+text = "64 px"
+
+[node name="Ledge128" type="StaticBody2D" parent="."]
+position = Vector2(800, 832)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge128"]
+position = Vector2(96, 64)
+shape = SubResource("shape_Ledge128")
+
+[node name="Visual" type="Polygon2D" parent="Ledge128"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 192, 0, 192, 128, 0, 128)
+
+[node name="HeightLabel" type="Label" parent="Ledge128"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 28
+text = "128 px"
+
+[node name="Ledge192" type="StaticBody2D" parent="."]
+position = Vector2(1120, 768)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge192"]
+position = Vector2(96, 96)
+shape = SubResource("shape_Ledge192")
+
+[node name="Visual" type="Polygon2D" parent="Ledge192"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 192, 0, 192, 192, 0, 192)
+
+[node name="HeightLabel" type="Label" parent="Ledge192"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 28
+text = "192 px"
+
+[node name="Ledge256" type="StaticBody2D" parent="."]
+position = Vector2(1504, 704)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ledge256"]
+position = Vector2(192, 128)
+shape = SubResource("shape_Ledge256")
+
+[node name="Visual" type="Polygon2D" parent="Ledge256"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 384, 0, 384, 256, 0, 256)
+
+[node name="HeightLabel" type="Label" parent="Ledge256"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 28
+text = "256 px"
+
+[node name="UpperLedge" type="StaticBody2D" parent="."]
+position = Vector2(1480, -320)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperLedge"]
+position = Vector2(208, 32)
+shape = SubResource("shape_UpperLedge")
+
+[node name="Visual" type="Polygon2D" parent="UpperLedge"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 416, 0, 416, 64, 0, 64)
+
+[node name="HeightLabel" type="Label" parent="UpperLedge"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 28
+text = "Solid ledge"
+
+[node name="OneWay1" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2080, 800)
+
+[node name="OneWay2" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2400, 640)
+
+[node name="OneWay3" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2080, 480)
+
+[node name="OneWay4" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2400, 320)
+
+[node name="OneWay5" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2080, 160)
+
+[node name="OneWay6" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2080, 0)
+
+[node name="OneWay7" parent="." instance=ExtResource("2_platform")]
+position = Vector2(2080, -160)
+
+[node name="OneWay8" parent="." instance=ExtResource("2_platform")]
+position = Vector2(1000, -480)
+
+[node name="OneWay9" parent="." instance=ExtResource("2_platform")]
+position = Vector2(640, -640)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(240, 960)
+
+[node name="FollowCamera" parent="Player" instance=ExtResource("3_camera")]
+limit_left = 0
+limit_top = -1080
+limit_right = 2880
+limit_bottom = 1080
+
+[node name="MovementReadout" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_readout")]
+player = NodePath("../Player")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlessingData" format=3]
+
+[ext_resource type="Script" path="res://blessings/blessing_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://blessings/sekhmet/icon.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://blessings/sekhmet/sekhmet.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_data")
+god = "Sekhmet"
+description = "After a dodge, your next heavy attack hits 50% harder and staggers any enemy."
+icon = ExtResource("2_icon")
+effect = ExtResource("3_effect")

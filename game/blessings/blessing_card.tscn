@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://blessings/blessing_card.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://blessings/card.png" id="2_frame"]
+
+[node name="BlessingCard" type="Control"]
+custom_minimum_size = Vector2(360, 450)
+offset_right = 360.0
+offset_bottom = 450.0
+script = ExtResource("1_card")
+
+[node name="Frame" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_frame")
+centered = false
+hframes = 2
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(180, 116)
+scale = Vector2(6, 6)
+
+[node name="GodLabel" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 188.0
+offset_right = 336.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+theme_override_font_sizes/font_size = 38
+text = ""
+horizontal_alignment = 1
+
+
+[node name="DescriptionLabel" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 276.0
+offset_right = 328.0
+offset_bottom = 424.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.918, 0.875, 0.741, 1)
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3

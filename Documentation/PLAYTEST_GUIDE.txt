@@ -1,0 +1,42 @@
+EGYPTIAN ROGUELITE - PLAYTEST
+
+Thank you for testing! This is an early prototype with three rooms.
+It should take about 10 minutes.
+
+STARTING
+Double-click EgyptRoguelite.exe. It opens in full screen.
+Windows may warn about an unknown publisher, because this test version is
+not digitally signed. If you trust the person who sent it to you, choose
+"More info", then "Run anyway".
+
+GOAL
+Go through the lit passages to the last room, then enter the turquoise
+portal there.
+Your health does not refill between rooms. If you die, you start again
+from the first room.
+Defeat every enemy in a room and you may choose a blessing at its door.
+It lasts until you die. You can also run past enemies and go without.
+
+CONTROLS        Keyboard and mouse        Controller
+Move            A / D or arrow keys       Left stick or D-pad
+Jump            Space                     A
+Dodge           Shift or C                B
+Light attack    J or left mouse           X
+Heavy attack    K or right mouse          Y
+Air dash        Dodge button in the air
+Down attack     Down + Light attack in the air
+Drop down       Down + Jump (gold platforms)
+Quit            Alt + F4
+
+Hold jump to go higher. You cannot be hit at the start of a
+dodge, but an air dash does not protect you.
+Sounds are placeholders, so start with the volume low.
+
+PLEASE TELL US
+1. What killed you, and did you see it coming?
+2. Was anything confusing?
+3. Did running, jumping and fighting feel good? What felt off?
+4. Which attacks did you use most, and why?
+5. Which blessings did you choose, and did they change how you played?
+6. Did you want to play again after finishing?
+7. Did anything break or look wrong?

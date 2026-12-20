@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://blessings/blessing_choice.gd" id="1_choice"]
+[ext_resource type="PackedScene" path="res://blessings/blessing_card.tscn" id="2_card"]
+
+[node name="BlessingChoice" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_choice")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 460.0
+offset_top = 190.0
+offset_right = 1460.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+theme_override_font_sizes/font_size = 52
+text = "Choose a blessing"
+horizontal_alignment = 1
+
+
+[node name="Card1" parent="." instance=ExtResource("2_card")]
+offset_left = 360.0
+offset_top = 310.0
+offset_right = 720.0
+offset_bottom = 760.0
+
+[node name="Card2" parent="." instance=ExtResource("2_card")]
+offset_left = 780.0
+offset_top = 310.0
+offset_right = 1140.0
+offset_bottom = 760.0
+
+[node name="Card3" parent="." instance=ExtResource("2_card")]
+offset_left = 1200.0
+offset_top = 310.0
+offset_right = 1560.0
+offset_bottom = 760.0
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 460.0
+offset_top = 810.0
+offset_right = 1460.0
+offset_bottom = 860.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.659, 0.588, 0.435, 1)
+theme_override_font_sizes/font_size = 26
+text = "Left / Right to look, Jump to accept"
+horizontal_alignment = 1

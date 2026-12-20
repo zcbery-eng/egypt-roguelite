@@ -1,0 +1,64 @@
+extends SceneTree
+## Shared base for automated checks. Each test_*.gd file extends this and
+## overrides run(). See run_all.gd for how to run them.
+
+const ACTIONS: Array[String] = [
+	"move_left", "move_right", "move_down", "jump", "dodge", "light_attack", "heavy_attack",
+]
+
+var _passed: int = 0
+var _failed: int = 0
+
+
+func _initialize() -> void:
+	_run_and_quit()
+
+
+## Override with the checks to make.
+func run() -> void:
+	await physics_frame
+
+
+func check(label: String, is_ok: bool, detail: String = "") -> void:
+	if is_ok:
+		_passed += 1
+	else:
+		_failed += 1
+	print("PASS " if is_ok else "FAIL ", label, ": ", detail)
+
+
+func ticks(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+## Presses an action for one tick.
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await physics_frame
+	Input.action_release(action)
+
+
+func release() -> void:
+	for action: String in ACTIONS:
+		Input.action_release(action)
+
+
+## Starts a run in the given room: 0 antechamber, 1 tomb, 2 burial chamber.
+func open_run(room_index: int = 0) -> Run:
+	release()
+	if current_scene != null:
+		current_scene.free()
+	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
+	new_run.start_room = room_index
+	root.add_child(new_run)
+	current_scene = new_run
+	return new_run
+
+
+func _run_and_quit() -> void:
+	await run()
+	release()
+	print("%d passed, %d failed" % [_passed, _failed])
+	# Making no checks at all counts as a failure.
+	quit(0 if _failed == 0 and _passed > 0 else 1)

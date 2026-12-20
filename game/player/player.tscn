@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://player/player_combat.gd" id="2_combat"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Resource" path="res://weapons/khopesh/khopesh.tres" id="4_khopesh"]
+[ext_resource type="Script" path="res://combat/health.gd" id="5_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="6_hurtbox"]
+[ext_resource type="Script" path="res://player/player_sounds.gd" id="7_sounds"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/jump.wav" id="8_jump"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/land.wav" id="9_land"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/dodge.wav" id="10_dodge"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/player_hurt.wav" id="11_hurt"]
+[ext_resource type="Texture2D" path="res://player/player.png" id="12_sheet"]
+[ext_resource type="Script" path="res://player/player_visual.gd" id="13_visual"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="14_flash"]
+[ext_resource type="Script" path="res://player/player_dodge.gd" id="15_dodge"]
+[ext_resource type="Script" path="res://player/player_jump.gd" id="16_jump"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(56, 120)
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("14_flash")
+shader_parameter/is_flashing = false
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -81)
+scale = Vector2(3, 3)
+texture = ExtResource("12_sheet")
+hframes = 8
+vframes = 16
+script = ExtResource("13_visual")
+
+[node name="Jump" type="Node" parent="."]
+script = ExtResource("16_jump")
+
+[node name="Dodge" type="Node" parent="."]
+script = ExtResource("15_dodge")
+
+[node name="Combat" type="Node2D" parent="."]
+script = ExtResource("2_combat")
+weapon = ExtResource("4_khopesh")
+
+[node name="Hitbox" type="ShapeCast2D" parent="Combat"]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_hitbox")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("5_health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_hurtbox")
+health = NodePath("../Health")
+spark_color = Color(0.85, 0.15, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -60)
+shape = SubResource("body_shape")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("7_sounds")
+jump_sound = ExtResource("8_jump")
+land_sound = ExtResource("9_land")
+dodge_sound = ExtResource("10_dodge")
+hurt_sound = ExtResource("11_hurt")

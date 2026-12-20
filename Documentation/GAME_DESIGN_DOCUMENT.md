@@ -157,4 +157,135 @@ Attention should be given to:
 ### Weapon Philosophy
 Players maintain a permanent collection of unlockable weapons.
 
-Weapons can be discovered, selected, and
+Weapons can be discovered, selected, and upgraded during individual runs.
+
+### Initial Weapon Concepts
+
+Khopesh:
+Balanced melee weapon with sweeping attacks.
+
+Dual Daggers:
+Fast attacks, extended combinations, and critical damage opportunities.
+
+Greatsword:
+Slow, powerful attacks with significant staggering potential.
+
+Spear:
+Long-range melee attacks and piercing capabilities.
+
+Mythological Weapons:
+Special weapons inspired by Egyptian deities and supernatural forces.
+
+### Weapon Progression
+Potential systems:
+- Weapon unlocks.
+- Weapon-specific upgrades.
+- Randomized enchantments.
+- Rare weapon variants.
+- Special weapon abilities.
+
+Individual weapon identities should remain meaningful rather than relying exclusively on increasing damage values.
+
+## 7. ENEMIES AND BOSSES
+
+### Enemy Design
+Enemies should have distinctive attack patterns and behaviors.
+
+Potential enemy categories:
+- Undead Egyptian warriors.
+- Scarab swarms.
+- Animated sarcophagi.
+- Ancient guardians.
+- Supernatural creatures.
+- Mythological beasts.
+
+### Boss Design
+Bosses may draw inspiration from Egyptian mythology.
+
+Potential inspirations:
+- Anubis.
+- Set.
+- Sobek.
+- Ammit.
+- Other Egyptian deities and mythological creatures.
+
+Bosses should have recognizable attack patterns, multiple combat phases where appropriate, and distinctive environmental encounters.
+
+## 8. ROGUELITE PROGRESSION
+
+### Death and Restart
+When the player dies, they return to a central hub.
+
+Permanent progression remains available between runs.
+
+### Central Hub
+An ancient Egyptian sanctuary that gradually develops as the player progresses.
+
+Potential hub features:
+- Weapon selection.
+- Permanent upgrades.
+- Character interactions.
+- Progression tracking.
+- Unlockable features.
+- Narrative discoveries.
+
+### Run-Based Progression
+During individual runs, players can discover:
+- Weapon upgrades.
+- Mythological enchantments.
+- Temporary abilities.
+- Currency.
+- New equipment.
+
+### Permanent Progression
+Potential permanent unlocks:
+- New weapons.
+- New weapon variants.
+- Character improvements.
+- New abilities.
+- Additional regions.
+- Hub improvements.
+
+Exact progression and resource balancing remain undecided.
+
+## 9. DEVELOPMENT PRIORITIES
+
+The first playable prototype should contain:
+
+1. One playable character.
+2. Basic movement.
+3. Jumping and vertical platforming.
+4. One functional melee weapon.
+5. Light and heavy attacks.
+6. Dodge mechanics.
+7. One basic enemy.
+8. Health and damage systems.
+9. One handcrafted tomb environment.
+
+Procedural generation, permanent progression, complex bosses, and extensive content should not be prioritized until the basic gameplay is enjoyable.
+
+## 10. DESIGN PRINCIPLES
+
+1. Combat responsiveness takes priority over content quantity.
+2. Every weapon should have a recognizable identity.
+3. Exploration should reward curiosity.
+4. Procedural generation should preserve intentional level design.
+5. Egyptian mythology should influence gameplay, not just aesthetics.
+6. Permanent progression should encourage repeated runs.
+7. New mechanics should be introduced incrementally.
+8. Technical complexity should be justified by actual gameplay benefits.
+
+## 11. UNDECIDED DESIGN ELEMENTS
+
+The following should remain open for future design discussions:
+
+- Official game title.
+- Protagonist name and complete backstory.
+- Detailed narrative.
+- Exact weapon roster.
+- Final progression economy.
+- Number of regions.
+- Boss roster.
+- Final art production pipeline.
+- Music and sound direction.
+- Difficulty and accessibility options.

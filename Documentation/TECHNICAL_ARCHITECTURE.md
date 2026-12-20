@@ -1,0 +1,373 @@
+# TECHNICAL ARCHITECTURE & DEVELOPMENT BLUEPRINT
+
+Version: 0.1
+
+## 1. DEVELOPMENT ENVIRONMENT
+
+### Game Engine
+Godot 4.8 (stable), Forward+ renderer.
+
+The base resolution is 1920x1080. Pixel art is drawn at one third of that (640x360) and scaled up by 3; see `ART_DIRECTION.md`.
+
+### Primary Programming Language
+GDScript.
+
+### Development Assistance
+Claude Code.
+
+### Version Control
+Git and GitHub.
+
+### Target Platform
+Windows PC initially.
+
+Additional platforms may be considered later.
+
+## 2. ARCHITECTURAL PHILOSOPHY
+
+The project should use a modular architecture.
+
+Gameplay systems should be separated into independent components with clearly defined responsibilities.
+
+Avoid creating unnecessarily large scripts that control unrelated systems.
+
+Prioritize:
+- Maintainability.
+- Readability.
+- Reusability.
+- Independent testing.
+- Scalability.
+- Clear documentation.
+
+Avoid premature optimization and unnecessary architectural complexity.
+
+## 3. PROJECT STRUCTURE
+
+```text
+egypt-roguelite/
+├── CLAUDE.md
+├── Documentation/
+├── Assets/              Source art. Not imported by Godot.
+└── game/                Godot project root (res://)
+    ├── project.godot
+    ├── run/             The run: main scene, room order, transitions, results
+    ├── blessings/       Rewards: choice screen, shared scripts, one folder per god
+    ├── player/          Player scene, movement and attack scripts
+    ├── combat/          Shared health, hitbox, hurtbox and attack data
+    ├── weapons/         Weapon data, one folder per weapon
+    ├── enemies/         One folder per enemy type
+    ├── camera/          Follow camera, placed under the player in each level
+    ├── hazards/         Traps
+    ├── audio/           Sound playback and placeholder sounds
+    ├── ui/              Health bars and the player's display
+    ├── tests/           Automated checks. Left out of builds.
+    └── levels/
+        ├── shared/      Room script and pieces used by several levels
+        ├── tomb/        The tomb's three rooms and their art
+        └── test/        Movement, combat and enemy test rooms and their props
+```
+
+Files are grouped by feature: a scene, its script, and its own resources share a folder (for example, `game/player/player.tscn` and `game/player/player.gd`). Create folders only when they are needed.
+
+Conventions:
+- Use lowercase snake_case names inside `game/`. Exported builds are case-sensitive.
+- Commit `.uid` and `.import` files. Do not commit `.godot/`.
+- Binary art, audio and fonts are stored in Git LFS (see `.gitattributes`).
+- Test builds use the "Windows Playtest" export preset and go to `build/windows/`, which Git ignores. The preset leaves out `levels/test/` and `tests/`. Builds open in full screen; running from the editor stays windowed. Send `Documentation/PLAYTEST_GUIDE.txt` with each build.
+
+### Automated Checks
+
+`game/tests/` holds scripts that play the real rooms with simulated input. Run them after changing gameplay code, from the repository folder:
+
+```powershell
+& "$HOME\Godot\4.8\Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/run_all.gd
+```
+
+- Add `-- dodge` to run only the files with "dodge" in their name. Logs go to `game/.godot/test_logs/`.
+- Each `test_*.gd` file extends `test_case.gd` and overrides `run()`. New files are found automatically.
+- Many checks expect the current tuning values. When a value changes on purpose, update its check in the same change.
+- They cannot judge how the game feels, looks or sounds. Play it as well.
+
+## 4. PLAYER ARCHITECTURE
+
+The player should be implemented as a modular CharacterBody2D-based scene.
+
+Potential responsibilities:
+
+### Player Controller
+- Horizontal movement.
+- Acceleration and deceleration.
+- Jumping.
+- Gravity.
+- Air control.
+- Ground detection.
+- Future wall interactions.
+
+### Player Combat
+- Attack input.
+- Attack states.
+- Attack combinations.
+- Hit detection.
+- Damage application.
+- Attack cooldowns.
+
+### Player Health
+- Health tracking.
+- Damage reception.
+- Invulnerability frames.
+- Death handling.
+
+### Player Dodge
+- Dodge input.
+- Movement during dodge.
+- Invulnerability windows.
+- Cooldowns.
+
+The exact scene and script hierarchy should be established after reviewing the initial Godot project requirements.
+
+## 5. COMBAT ARCHITECTURE
+
+Combat should be designed to support multiple weapon types.
+
+Avoid hardcoding individual weapon behavior directly into the player controller.
+
+Potential components:
+
+- Weapon base scene.
+- Weapon-specific resources.
+- Attack definitions.
+- Hitbox components.
+- Hurtbox components.
+- Damage calculation.
+- Combat state management.
+
+Weapon characteristics should be configurable through reusable resources where practical.
+
+The architecture should eventually support:
+- Different attack speeds.
+- Different damage values.
+- Attack combinations.
+- Different attack ranges.
+- Special abilities.
+- Weapon-specific animations.
+
+### Current Implementation
+
+- `WeaponData` holds a weapon's light combo (any number of attacks, in order), its heavy attack and an optional downward light attack. `AttackData` holds one attack's damage, timing, reach, forward step, knockback, hit-stop, and when a dodge or another attack can interrupt it. Both are read-only; never store run or swing state in them.
+- `Player` decides when an attack may start or be interrupted. `PlayerCombat` runs the attack.
+- `PlayerVisual` shows the player's sprite frames. It only reads from `Player` and `PlayerCombat` and never affects them. `AttackData.animation` names the animation an attack uses; a new name must be added to `PlayerVisual.ATTACKS`.
+- `Hitbox` hits each `Hurtbox` once per swing, and `Hurtbox` passes damage to `Health`. Enemies should reuse all three.
+- Solid walls block hits; one-way platforms do not.
+- Hit-stop freezes only the attacker and the target, not the whole game.
+- Holding down with a light attack in the air uses the weapon's `down_attack`. It ends on landing and restarts the combo. Heavy attacks have no downward version.
+- `PlayerDodge` holds the settings and timing for the ground dodge, air dash and dodge jump. `Player` decides when they start and moves the body.
+- `PlayerJump` holds the settings and timing for jumping, falling and bouncing, in the same way.
+- The air dash uses the dodge button in the air, once per landing. It never grants invulnerability, by design, and gives no dodge-jump boost. `air_dash_enabled` turns it off, so it can become an unlock later. A dodge press just above the ground waits for a normal dodge on landing.
+- Light attacks can be dodge-canceled once they can no longer hit; combo finishers shortly after that. Heavy attacks can be canceled only late in recovery.
+- A light or heavy attack can follow a light attack early. Heavy attacks and combo finishers play out their recovery unless dodged. Dodging, using a heavy attack, or pausing too long restarts the combo.
+- `Hurtbox` also tracks temporary invulnerability. The player gets it at the start of a ground dodge and after being hit.
+- Being hit interrupts the player's attack or dodge and briefly removes control. `Player` emits `died` at zero health; the current level decides what happens next. Test rooms restart.
+- Feedback: `AttackData` sets screen shake, swing sound and hit sound. `Hurtbox` plays the hit sound and spawns sparks in its own `spark_color`. `FollowCamera` shakes when the player lands or takes a hit; its `shake_scale` reduces or disables shake.
+- `HealthBar` shows any `Health`. Add one to an enemy scene after its `Health` node and assign it; the player's display connects its own.
+- Play one-shot sounds with `SoundEffect.play_from()`. Sounds in `audio/placeholder/` are generated stand-ins, to be replaced once there is a sound direction.
+- Physics layers: 1 world, 2 one-way platforms, 3 player, 4 enemies, 5 enemy hurtboxes, 6 player hurtbox. A hitbox's collision mask decides who it can hurt.
+
+## 6. ENEMY ARCHITECTURE
+
+Enemies should have reusable components.
+
+Potential components:
+
+- Enemy movement.
+- Enemy health.
+- Enemy detection.
+- Enemy attack behavior.
+- Enemy damage reception.
+- Enemy death behavior.
+
+Enemy behavior should support distinct attack patterns.
+
+Avoid building an unnecessarily complicated universal AI framework before multiple enemy types actually require it.
+
+### Current Implementation
+
+- `UndeadWarrior` is the first enemy. Its behavior is one script with a small state machine: patrol, alert, chase, windup, strike, recover, staggered, dead.
+- `UndeadWarriorVisual` shows its sprite frames. It has no clock of its own: the warrior passes it the progress of the current state, so animations follow attack timing and pause during hit-stop.
+- It reuses `Health`, `Hurtbox`, `Hitbox` and `AttackData`. Extract shared enemy behavior only once a second enemy needs it.
+- Stagger: an attack interrupts an enemy when its `stagger_power` is at least the enemy's `stagger_resistance`. Weaker hits deal damage without interrupting or knocking back. After recovering, an enemy is briefly immune (`stagger_immunity`), so repeated heavy attacks cannot lock it in place.
+- The warrior needs a clear view to notice the player or start a swing. Once chasing, it keeps going without one.
+- Enemies find the player through the `player` group and emit `died` when defeated. The level decides what happens next.
+
+## 7. LEVEL ARCHITECTURE
+
+### Room-Based Design
+
+Individual rooms should be independently designed Godot scenes.
+
+Rooms should eventually support:
+- Entrance and exit points.
+- Enemy spawn locations.
+- Environmental hazards.
+- Treasure locations.
+- Room identifiers.
+- Room connections.
+
+### Procedural Assembly
+
+Procedural generation should connect handcrafted room templates.
+
+The generation system should account for:
+- Room connectivity.
+- Valid entrance and exit placement.
+- Player navigation.
+- Vertical movement requirements.
+- Encounter difficulty.
+- Optional exploration paths.
+
+Procedural generation is not part of the first prototype.
+
+### Current Implementation
+
+- `run/run.tscn` is the main scene. `Run` keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
+- Dying, or leaving the last room, reloads the run scene. That discards all run data.
+- Room order is the `rooms` list on `Run`: antechamber, tomb, burial chamber. Set `start_room` to try a later room, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
+- Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
+- Defeating every enemy in a room, except the last room, earns a choice of three blessings at its exit. Nothing is offered otherwise.
+- `BlessingData` is a read-only card: god, text, icon, and a heal or an effect. `BlessingSet`, on the player, holds the ones gathered in this run.
+- A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `Hurtbox.blocks_left`, `Health.heal()`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.
+- To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
+- Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the last room. If the room order changes, swap them. Milestone 13 (random order) will need `Run` to choose instead.
+- Test rooms still contain their own player and restart themselves.
+- Each solid is a body with a collision shape and a `Visual` sprite anchored to the same corner. Change both when resizing one. Long pieces repeat their texture through the sprite's region, measured in art pixels (one third of screen pixels).
+- Tomb-only art is in `levels/tomb/art/`. `Background` holds the far wall, columns, paintings and torches, and has no collision.
+- Every required jump is possible with a normal jump. Keep it that way: dodge-jump and air-dash reach is for optional paths only.
+- Test rooms place the follow camera under the player and set its limits. In a run, the camera takes its limits from the room.
+
+## 8. PROGRESSION ARCHITECTURE
+
+Progression should eventually be separated from temporary run data.
+
+### Persistent Data
+- Unlocked weapons.
+- Permanent upgrades.
+- Discovered regions.
+- Hub progression.
+- Narrative discoveries.
+
+### Run Data
+- Current health.
+- Current weapon.
+- Temporary upgrades.
+- Run currency.
+- Encounter progress.
+
+The game should eventually include a reliable save/load system.
+
+## 9. DATA-DRIVEN DESIGN
+
+Where appropriate, use Godot Resources for configurable game data.
+
+Examples:
+- Weapon definitions.
+- Enemy statistics.
+- Upgrade definitions.
+- Ability definitions.
+
+This should allow new content to be added without rewriting existing gameplay systems.
+
+## 10. DEVELOPMENT WORKFLOW
+
+Claude Code should work incrementally.
+
+For each development task:
+
+1. Inspect the existing project.
+2. Review relevant documentation.
+3. Identify affected systems.
+4. Propose an implementation approach.
+5. Implement the requested functionality.
+6. Check for errors.
+7. Explain what changed.
+8. Identify anything requiring manual testing in Godot.
+9. Update documentation when architecture changes.
+
+Do not rewrite working systems without a clear reason.
+
+Do not introduce dependencies without explaining why they are needed.
+
+Do not assume that code is functioning correctly simply because it has been generated.
+
+## 11. VERSION CONTROL
+
+Git should be used from the beginning.
+
+Recommended practices:
+- Commit working milestones.
+- Use descriptive commit messages.
+- Avoid committing temporary files.
+- Keep project documentation under version control.
+- Avoid making large unrelated changes in a single commit.
+
+## 12. INITIAL DEVELOPMENT MILESTONES
+
+### Milestone 1: Project Foundation
+- Create Godot project.
+- Establish directory structure.
+- Configure project settings.
+- Create initial test environment.
+
+### Milestone 2: Player Movement
+- Horizontal movement.
+- Jumping.
+- Gravity.
+- Acceleration and deceleration.
+- Ground detection.
+
+### Milestone 3: Dodge Movement
+Built before attacks so attack timing can be designed around it.
+- Player state machine (one state controls the player at a time).
+- Ground dodge with a cooldown.
+
+### Milestone 4: Combat Foundation
+- Basic melee weapon.
+- Light attacks.
+- Heavy attacks.
+- Hit detection.
+- Damage application.
+
+### Milestone 5: Player Defense
+- Dodge invulnerability frames.
+- Damage reception.
+- Health system.
+
+### Milestone 6: First Enemy
+- Enemy movement.
+- Player detection.
+- Attack behavior.
+- Health and death.
+- Damage reactions.
+
+### Milestone 7: First Playable Room
+Combine the implemented systems into a single playable environment.
+
+### Milestone 8: Combat and Movement Polish
+Evaluate:
+- Movement responsiveness.
+- Attack timing.
+- Enemy reactions.
+- Dodge responsiveness.
+- Overall combat satisfaction.
+
+Further development should depend on the results of this milestone. Proposed later milestones are in `DEVELOPMENT_ROADMAP.md`.
+
+## 13. IMPORTANT DEVELOPMENT CONSTRAINTS
+
+- Do not implement the entire game at once.
+- Do not introduce procedural generation prematurely.
+- Do not build complex progression systems before core gameplay exists.
+- Do not create placeholder architecture for systems that are not yet needed.
+- Do not silently change established design decisions.
+- Ask for clarification when a significant design decision is unresolved.
+- Preserve existing working functionality.
+- Prefer small, testable implementations.
+- Explain architectural decisions and tradeoffs.

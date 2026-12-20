@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hazards/pulse_trap.gd" id="1_trap"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/trap_strike.wav" id="4_strike"]
+[ext_resource type="Texture2D" path="res://hazards/pulse_trap.png" id="5_sheet"]
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("2_attack")
+damage = 20
+windup = 0.6
+active = 0.1
+hitbox_size = Vector2(160, 150)
+hitbox_offset = Vector2(0, -75)
+knockback = Vector2(450, -250)
+hit_stop = 0.08
+screen_shake = 10.0
+swing_sound = ExtResource("4_strike")
+
+[node name="PulseTrap" type="Node2D"]
+script = ExtResource("1_trap")
+attack = SubResource("strike")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_hitbox")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-84, -156)
+scale = Vector2(3, 3)
+texture = ExtResource("5_sheet")
+centered = false
+hframes = 5

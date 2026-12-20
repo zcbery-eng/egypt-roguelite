@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test/enemy_test.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://levels/test/movement_readout.tscn" id="4_readout"]
+[ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="5_warrior"]
+
+[sub_resource type="RectangleShape2D" id="shape_Floor"]
+size = Vector2(1920, 120)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
+size = Vector2(32, 960)
+
+[sub_resource type="RectangleShape2D" id="shape_RightWall"]
+size = Vector2(32, 960)
+
+[sub_resource type="RectangleShape2D" id="shape_RaisedLedge"]
+size = Vector2(588, 180)
+
+[node name="EnemyTest" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 960)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(960, 60)
+shape = SubResource("shape_Floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 120, 0, 120)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(16, 480)
+shape = SubResource("shape_LeftWall")
+
+[node name="Visual" type="Polygon2D" parent="LeftWall"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 960, 0, 960)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1888, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(16, 480)
+shape = SubResource("shape_RightWall")
+
+[node name="Visual" type="Polygon2D" parent="RightWall"]
+color = Color(0.2, 0.18, 0.17, 1)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 960, 0, 960)
+
+[node name="RaisedLedge" type="StaticBody2D" parent="."]
+position = Vector2(1300, 780)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RaisedLedge"]
+position = Vector2(294, 90)
+shape = SubResource("shape_RaisedLedge")
+
+[node name="Visual" type="Polygon2D" parent="RaisedLedge"]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(0, 0, 588, 0, 588, 180, 0, 180)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="WarriorFloor" parent="Enemies" instance=ExtResource("5_warrior")]
+position = Vector2(900, 960)
+
+[node name="WarriorLedge" parent="Enemies" instance=ExtResource("5_warrior")]
+position = Vector2(1440, 780)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 960)
+
+[node name="FollowCamera" parent="Player" instance=ExtResource("3_camera")]
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+
+[node name="MovementReadout" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_readout")]
+player = NodePath("../Player")

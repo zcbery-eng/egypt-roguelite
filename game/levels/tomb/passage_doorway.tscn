@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://levels/tomb/art/doorway.png" id="1_doorway"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/passage.png" id="2_passage"]
+
+[sub_resource type="AtlasTexture" id="light_1"]
+atlas = ExtResource("2_passage")
+region = Rect2(0, 0, 26, 60)
+
+[sub_resource type="AtlasTexture" id="light_2"]
+atlas = ExtResource("2_passage")
+region = Rect2(26, 0, 26, 60)
+
+[sub_resource type="AtlasTexture" id="light_3"]
+atlas = ExtResource("2_passage")
+region = Rect2(52, 0, 26, 60)
+
+[sub_resource type="AtlasTexture" id="light_4"]
+atlas = ExtResource("2_passage")
+region = Rect2(78, 0, 26, 60)
+
+[sub_resource type="SpriteFrames" id="flicker"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("light_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("light_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("light_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("light_4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PassageDoorway" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_doorway")
+centered = false
+
+[node name="Passage" type="AnimatedSprite2D" parent="."]
+position = Vector2(13, 14)
+sprite_frames = SubResource("flicker")
+autoplay = "default"
+centered = false

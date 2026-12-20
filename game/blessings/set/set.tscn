@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://blessings/set/set.gd" id="1_effect"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="4_swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="5_hit"]
+
+[sub_resource type="Resource" id="cut"]
+resource_name = "Air Dash Cut"
+script = ExtResource("2_attack")
+damage = 12
+hitbox_size = Vector2(90, 110)
+hitbox_offset = Vector2(0, -60)
+swing_sound = ExtResource("4_swing")
+hit_sound = ExtResource("5_hit")
+
+[node name="Set" type="Node2D"]
+script = ExtResource("1_effect")
+attack = SubResource("cut")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 16
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_hitbox")

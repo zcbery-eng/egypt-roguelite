@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="2_swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="3_hit"]
+
+[resource]
+script = ExtResource("1_attack")
+damage = 15
+windup = 0.5
+active = 0.12
+recovery = 0.8
+hitbox_size = Vector2(130, 110)
+hitbox_offset = Vector2(80, -65)
+knockback = Vector2(380, -200)
+hit_stop = 0.07
+screen_shake = 10.0
+swing_sound = ExtResource("2_swing")
+hit_sound = ExtResource("3_hit")

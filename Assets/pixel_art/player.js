@@ -1,0 +1,130 @@
+// Draws the player's sprite sheet: one animation per row, 128x104 frames.
+// Usage: node player.js <output.png> [preview.png]
+const {PixelCanvas}=require('./pixel_canvas.js');
+const {khopesh}=require('./khopesh.js');
+const {HEAD}=require('./jackal_mask.js');
+const FW=128,FH=104,TOP=16,COLS=8,GROUND=62,CX=36; // the body is drawn around x=36, feet on y=62
+const SKIN=['N','N','n'],DARK=['n','m','m'],GOLD=['Y','G','g'],DULL=['g','g','z'];
+const TORSO=['...nNNNNNNNNN..','..nnNNNNnNNNNN.','..nnNNNNnNNNNN.','..nnnNNnnnNNN..','...nnnNNNnNN...','...nnNNnNnNN...','...nnnNNnNNN...','....nnNNnNN....','....nnNNNNN....'];
+const COLLAR=['...gGYGYGYGYG..','..gGBTBTBTBTGG.','..gGGGGYGGGGGG.','....gGGGGGGG...'];
+const KILT=['...gGGYTTYGGG...','...gGGGTTGGGG...','...bBBGYYGBBBB..','...bBBGTYGBBBB..','..bbBBGYYGBBBBB.','..bbBbGTYGBbBBB.','..bbBbGYYGBbBBB.','..gGGGGTYGGGGGG.','......GYYG......','.......GG.......'];
+const mix=(a,b,t)=>a+(b-a)*t;
+const noise=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v);};
+
+function leg(c,[hx,hy],[fx,fy],near){
+ const ax=fx,ay=fy-2,L=7,dx=ax-hx,dy=ay-hy,len=Math.hypot(dx,dy)||1,bend=Math.sqrt(Math.max(0,L*L-len*len/4));
+ const kx=(hx+ax)/2+dy/len*bend,ky=(hy+ay)/2-dx/len*bend,skin=near?SKIN:DARK;
+ c.limb(hx,hy,kx,ky,6,5,skin,false);c.limb(kx,ky,ax,ay,5,4,skin,false);
+ c.limb(mix(kx,ax,.35),mix(ky,ay,.35),ax,ay,5,4,near?GOLD:DULL,false); // greave
+ c.rect(Math.round(fx)-2,fy-1,near?8:7,2,near?'n':'m');if(near){c.px(fx-1,fy-1,'G');c.px(fx+2,fy-1,'G');}
+}
+// Two scarf tails. slope: how steeply they hang (negative flies upward).
+function scarf(c,x0,y0,{slope=.5,phase=0,length=22,wave=2}){
+ const at=(x,p)=>wave*Math.min(1,x/6)*Math.sin(x/3.2-p);
+ for(let x=0;x<length*.7;x++)for(let j=0;j<3;j++)c.px(x0-x,y0+2+x*(slope+.35)+at(x,phase+1.2)+j,j===0?'t':'c');
+ for(let x=0;x<length;x++){const w=x<length*.7?4:3;for(let j=0;j<w;j++)c.px(x0-x,y0+x*slope+at(x,phase)+j,j===0?'C':j===w-1?'c':'t');}
+}
+// The arc a blade just travelled. `reach` is the attack's real reach from the body's center.
+function slash(c,{reach,from,to,thick,fading,px=43,py=34,R=reach-(px-CX)}){
+ const step=Math.sign(to-from)*.4,n=Math.abs((to-from)/step);
+ for(let i=0;i<=n;i++){const f=i/n,a=(from+i*step)*Math.PI/180,w=(fading?.5:1)*thick*Math.pow(f,.7);
+  for(let r=R-w;r<=R;r+=.4){const X=Math.round(px+r*Math.cos(a)),Y=Math.round(py+r*Math.sin(a));if(fading&&((X+Y)&1))continue;c.px(X,Y,r>R-1.5?'w':r>R-w*.45?'T':'C');}}
+}
+// Everything is relative to the standing pose. x: lean at the chest, y: crouch.
+function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],blade=-28,flip=1,farHand=[29,46],sway=0,tail={},arc=null,fade=0,maskOnly=false,below=false}){
+ const c=new PixelCanvas(FW,FH,FW/2-CX,TOP,below?Infinity:GROUND),hipX=x*.4;
+ if(maskOnly)c.map(30,GROUND-12,HEAD.slice(4));
+ else{
+  scarf(c,31+x,30+y,tail);
+  const sx=31+x,sy=32+y,ex=mix(sx,farHand[0],.5)-2,ey=mix(sy,farHand[1],.5)+1;
+  c.limb(sx,sy,ex,ey,4,4,DARK,false);c.limb(ex,ey,...farHand,4,3,DARK,false);c.limb(mix(ex,farHand[0],.5),mix(ey,farHand[1],.5),mix(ex,farHand[0],.8),mix(ey,farHand[1],.8),4,4,DULL,false);c.rect(farHand[0]-2,farHand[1],4,3,'m');
+  leg(c,[33+hipX,48+y],far,false);leg(c,[40+hipX,48+y],near,true);
+  c.map(28,32+y,TORSO,j=>x*(1-.6*j/8));c.map(28,40+y,KILT,j=>hipX+sway*j/9);c.map(28,29+y,COLLAR,()=>x);
+  c.map(28+x+headX,13+y+headY,HEAD);
+  c.rect(31+x,29+y,10,2,'C');c.rect(31+x,31+y,9,1,'t');c.rect(30+x,30+y,2,2,'c');
+  khopesh(c,hand[0],hand[1],blade,flip);
+  const ax=43+x,ay=34+y,raised=hand[1]<ay,bx=mix(ax,hand[0],.5)+(raised?3:-1),by=mix(ay,hand[1],.5)+(raised?1:2);
+  c.limb(ax,ay,bx,by,5,5,SKIN,false);c.limb(bx,by,...hand,4,4,SKIN,false);c.limb(mix(bx,hand[0],.35),mix(by,hand[1],.35),mix(bx,hand[0],.7),mix(by,hand[1],.7),5,5,GOLD,false);
+  c.rect(hand[0]-2,hand[1]-2,4,4,'N');c.rect(hand[0]-2,hand[1]+1,4,1,'n');
+  c.map(41+x,31+y,['.GYG.','gGGGY','gGGGG','.gGG.']);
+ }
+ c.outline('K');
+ if(fade){ // the body breaks into rising spirit light, leaving the mask
+  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++)if(c.a[j][i]&&!maskOnly){const r=noise(i>>1,j>>1);if(r<fade)c.a[j][i]=null;else if(r<fade+.2)c.a[j][i]='T';}
+  for(let i=0;i<26;i++){const X=22+noise(i,1)*30,Y=58-noise(i,2)*(20+fade*38);c.px(X,Y,i%3?'T':'w');if(i%2)c.px(X,Y+1,'C');}
+ }
+ if(arc)slash(c,arc);
+ return c;
+}
+const TAU=Math.PI*2,AIR={near:[46,56],far:[29,58]};
+const idle=[0,1,1,0].map((b,i)=>({y:b,hand:[52,42+b],farHand:[29,46+b],headY:i===2?1:0,tail:{slope:.55,phase:i*TAU/4,length:18}}));
+const footX=[9,1,-7,-13,-11,-2,7,12],footUp=[0,0,0,5,10,10,7,3];
+const run=[...Array(8)].map((_,i)=>{const k=(i+4)%8,bob=[1,2,0,-1][i%4],swing=Math.round(footX[k]/3);
+ return {x:6,y:bob,headX:1,near:[40+footX[i],62-footUp[i]],far:[35+footX[k],62-footUp[k]],hand:[53+swing,42+bob],blade:-8-swing,farHand:[33+Math.round(footX[i]/1.6),43+bob],sway:-4,tail:{slope:.12,phase:i*TAU/8,length:26}};});
+const air=[
+ {x:3,y:-1,near:[46,55],far:[30,61],hand:[53,36],blade:-40,farHand:[24,42],sway:-1,tail:{slope:.95,length:18}},
+ {x:2,near:[46,54],far:[31,57],hand:[54,36],blade:-32,farHand:[22,38],tail:{slope:.3,phase:2}},
+ {x:1,near:[43,60],far:[31,56],hand:[54,30],blade:-48,farHand:[21,31],sway:1,tail:{slope:-.75,phase:3,length:20}}];
+const dodge=[
+ {x:9,y:7,headX:2,near:[50,62],far:[20,62],hand:[49,50],blade:165,flip:-1,farHand:[34,50],sway:-4,tail:{slope:.05,length:27,wave:1}},
+ {x:14,y:10,headX:3,headY:1,near:[54,62],far:[14,62],hand:[50,53],blade:172,flip:-1,farHand:[36,55],sway:-7,tail:{slope:-.1,phase:1,length:34,wave:1}},
+ {x:14,y:10,headX:3,headY:1,near:[55,62],far:[15,62],hand:[50,53],blade:172,flip:-1,farHand:[36,55],sway:-7,tail:{slope:-.1,phase:3,length:34,wave:1}},
+ {x:7,y:5,headX:1,near:[50,62],far:[23,62],hand:[51,46],blade:20,farHand:[30,48],sway:-3,tail:{slope:.1,phase:4,length:27}}];
+const back={slope:.15,length:24};
+const light1=[
+ {x:-1,hand:[48,23],blade:-105,near:[46,62],farHand:[33,42],tail:{slope:.5}},
+ {x:5,y:2,hand:[55,38],blade:6,near:[50,62],far:[25,62],farHand:[22,42],sway:-2,tail:back,arc:{reach:43,from:-25,to:30,thick:13}},
+ {x:6,y:3,hand:[54,43],blade:20,near:[50,62],far:[25,62],farHand:[22,42],sway:-3,tail:{...back,phase:1},arc:{reach:43,from:-25,to:34,thick:13,fading:true}},
+ {x:5,y:3,hand:[53,45],blade:26,near:[50,62],far:[25,62],farHand:[24,44],sway:-1,tail:{slope:.3,phase:2}},
+ {x:2,y:1,hand:[52,44],blade:4,near:[47,62],far:[26,62],farHand:[27,45],tail:{slope:.45,phase:3}}];
+const light2=[
+ {x:3,y:3,hand:[47,47],blade:38,flip:-1,near:[49,62],far:[25,62],farHand:[28,44],tail:{slope:.4}},
+ {x:5,y:1,hand:[55,35],blade:-4,flip:-1,near:[51,62],far:[25,62],farHand:[22,45],sway:-2,tail:back,arc:{reach:43,from:34,to:-12,thick:13}},
+ {x:4,y:0,hand:[54,28],blade:-32,flip:-1,near:[51,62],far:[25,62],farHand:[22,46],sway:-2,tail:{...back,phase:1},arc:{reach:43,from:34,to:-16,thick:13,fading:true}},
+ {x:3,y:0,hand:[53,26],blade:-50,flip:-1,near:[50,62],far:[25,62],farHand:[24,46],tail:{slope:.35,phase:2}},
+ {x:1,y:0,hand:[52,34],blade:-45,near:[47,62],far:[26,62],farHand:[27,46],tail:{slope:.5,phase:3}}];
+const light3=[
+ {x:-2,y:1,hand:[49,21],blade:-115,near:[46,62],farHand:[36,42],tail:{slope:.5}},
+ {x:-4,y:3,headX:-1,hand:[45,17],blade:-140,near:[46,62],far:[24,62],farHand:[38,40],tail:{slope:.6,phase:1}},
+ {x:8,y:5,headX:1,hand:[60,38],blade:4,near:[55,62],far:[21,62],farHand:[19,42],sway:-4,tail:{slope:.02,length:28},arc:{reach:51,from:-20,to:32,thick:18}},
+ {x:9,y:6,headX:1,hand:[59,44],blade:14,near:[55,62],far:[21,62],farHand:[19,42],sway:-5,tail:{slope:.05,length:28,phase:1},arc:{reach:51,from:-20,to:34,thick:18,fading:true}},
+ {x:9,y:7,headX:1,headY:1,hand:[58,49],blade:16,near:[55,62],far:[21,62],farHand:[21,46],sway:-3,tail:{slope:.25,phase:2}},
+ {x:7,y:5,headX:1,hand:[57,48],blade:12,near:[53,62],far:[23,62],farHand:[24,47],sway:-1,tail:{slope:.4,phase:3}},
+ {x:3,y:2,hand:[54,44],blade:-8,near:[48,62],far:[26,62],farHand:[27,46],tail:{slope:.5,phase:4}}];
+const heavy=[
+ {x:-2,y:2,hand:[49,24],blade:-95,near:[46,62],far:[25,62],farHand:[40,36],tail:{slope:.5}},
+ {x:-4,y:4,headX:-1,hand:[46,16],blade:-125,near:[47,62],far:[23,62],farHand:[42,28],tail:{slope:.65,phase:1}},
+ {x:-5,y:5,headX:-1,hand:[43,14],blade:-145,near:[47,62],far:[22,62],farHand:[40,26],tail:{slope:.7,phase:2}},
+ {x:9,y:7,headX:2,hand:[61,38],blade:6,near:[56,62],far:[19,62],farHand:[50,44],sway:-5,tail:{slope:-.15,length:30},arc:{reach:55,from:-22,to:32,thick:24}},
+ {x:10,y:9,headX:2,headY:1,hand:[60,47],blade:14,near:[56,62],far:[19,62],farHand:[49,52],sway:-6,tail:{slope:-.1,length:30,phase:1},arc:{reach:55,from:-22,to:34,thick:24,fading:true}},
+ {x:10,y:10,headX:2,headY:2,hand:[60,52],blade:12,near:[56,62],far:[19,62],farHand:[49,56],sway:-4,tail:{slope:.15,phase:2}},
+ {x:9,y:9,headX:1,headY:2,hand:[59,51],blade:12,near:[55,62],far:[21,62],farHand:[46,56],sway:-2,tail:{slope:.35,phase:3}},
+ {x:4,y:4,headX:1,hand:[55,46],blade:-4,near:[49,62],far:[25,62],farHand:[30,48],tail:{slope:.5,phase:4}}];
+const hurt=[
+ {x:-7,y:2,headX:-3,hand:[50,30],blade:-10,near:[47,62],far:[22,62],farHand:[17,36],sway:4,tail:{slope:.2,length:14}},
+ {x:-5,y:4,headX:-1,headY:2,hand:[49,40],blade:15,near:[46,62],far:[23,62],farHand:[20,45],sway:2,tail:{slope:.6,length:16,phase:2}}];
+const death=[
+ {x:-7,y:3,headX:-3,hand:[50,32],blade:0,near:[47,62],far:[22,62],farHand:[17,38],sway:4,tail:{slope:.3,length:14}},
+ {x:1,y:9,headX:1,headY:2,hand:[53,50],blade:30,near:[47,62],far:[21,62],farHand:[26,56],tail:{slope:.8,length:18}},
+ {x:4,y:11,headX:3,headY:4,hand:[54,54],blade:14,near:[47,62],far:[21,62],farHand:[30,59],tail:{slope:.9,length:18,phase:1},fade:.15},
+ {x:5,y:12,headX:3,headY:5,hand:[54,55],blade:12,near:[47,62],far:[21,62],farHand:[31,59],tail:{slope:.9,length:18,phase:2},fade:.6},
+ {maskOnly:true,fade:.5}];
+const airborne=frames=>frames.map(f=>({...f,...AIR,y:Math.min(f.y||0,2)}));
+const airDash=[
+ {x:9,y:2,headX:2,near:[42,57],far:[24,56],hand:[49,44],blade:165,flip:-1,farHand:[36,46],sway:-5,tail:{slope:-.02,length:28,wave:1}},
+ {x:13,y:4,headX:3,headY:1,near:[33,58],far:[19,55],hand:[49,46],blade:172,flip:-1,farHand:[40,48],sway:-9,tail:{slope:-.12,phase:1,length:36,wave:1}},
+ {x:10,y:2,headX:2,near:[37,58],far:[24,57],hand:[50,42],blade:160,flip:-1,farHand:[34,46],sway:-6,tail:{slope:-.05,phase:3,length:32,wave:1}}];
+const under={near:[49,54],far:[25,55],below:true};
+const sweep={px:38,py:48,R:36,from:48,to:132,thick:14};
+const downLight=[
+ {x:2,y:-1,hand:[54,32],blade:-30,farHand:[22,38],tail:{slope:-.3,length:20}},
+ {x:5,y:2,headX:1,headY:2,hand:[46,56],blade:84,farHand:[20,36],sway:1,tail:{slope:-.6,phase:1,length:22},arc:sweep},
+ {x:4,y:2,headX:1,headY:2,hand:[39,58],blade:112,farHand:[20,36],sway:2,tail:{slope:-.6,phase:2,length:22},arc:{...sweep,to:138,fading:true}},
+ {x:3,y:1,headY:1,hand:[38,57],blade:125,farHand:[21,38],sway:2,tail:{slope:-.5,phase:3}},
+ {x:2,hand:[48,50],blade:60,farHand:[22,40],tail:{slope:-.4,phase:4}}].map(f=>({...f,...under}));
+const ROWS=[idle,run,air,dodge,light1,light2,light3,heavy,...[light1,light2,light3,heavy].map(airborne),hurt,death,airDash,downLight];
+const sheet=new PixelCanvas(FW*COLS,FH*ROWS.length);
+ROWS.forEach((frames,r)=>frames.forEach((p,i)=>sheet.stamp(draw(p),i*FW,r*FH)));
+sheet.save(process.argv[2]);
+if(process.argv[3])sheet.save(process.argv[3],{scale:2,background:'2a2420'});
+console.log('rows',ROWS.length,'frames',ROWS.map(r=>r.length).join(','),'total',ROWS.flat().length);

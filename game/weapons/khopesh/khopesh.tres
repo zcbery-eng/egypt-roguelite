@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="2_weapon"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="3_swing_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="4_swing_heavy"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="5_hit_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="6_hit_heavy"]
+
+[sub_resource type="Resource" id="light_1"]
+resource_name = "Light 1"
+script = ExtResource("1_attack")
+damage = 10
+windup = 0.08
+active = 0.08
+recovery = 0.17
+dodge_cancel_delay = 0.0
+chain_delay = 0.05
+hitbox_size = Vector2(110, 90)
+hitbox_offset = Vector2(75, -65)
+step_distance = 0.0
+knockback = Vector2(260, 0)
+hit_stop = 0.05
+animation = &"light_1"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="light_2"]
+resource_name = "Light 2"
+script = ExtResource("1_attack")
+damage = 10
+windup = 0.07
+active = 0.08
+recovery = 0.18
+dodge_cancel_delay = 0.0
+chain_delay = 0.05
+hitbox_size = Vector2(110, 90)
+hitbox_offset = Vector2(75, -65)
+step_distance = 20.0
+knockback = Vector2(260, 0)
+hit_stop = 0.05
+animation = &"light_2"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="light_3"]
+resource_name = "Light 3 (finisher)"
+script = ExtResource("1_attack")
+damage = 16
+windup = 0.12
+active = 0.1
+recovery = 0.3
+dodge_cancel_delay = 0.1
+chain_delay = 0.3
+hitbox_size = Vector2(135, 110)
+hitbox_offset = Vector2(85, -65)
+step_distance = 24.0
+knockback = Vector2(420, -120)
+stagger_power = 2
+hit_stop = 0.08
+animation = &"light_3"
+screen_shake = 7.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+
+[sub_resource type="Resource" id="heavy"]
+resource_name = "Heavy"
+script = ExtResource("1_attack")
+damage = 25
+windup = 0.27
+active = 0.1
+recovery = 0.4
+dodge_cancel_delay = 0.25
+chain_delay = 0.4
+hitbox_size = Vector2(150, 130)
+hitbox_offset = Vector2(90, -70)
+step_distance = 0.0
+knockback = Vector2(600, -250)
+stagger_power = 3
+hit_stop = 0.1
+animation = &"heavy"
+screen_shake = 11.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+
+[sub_resource type="Resource" id="down_light"]
+resource_name = "Down Light"
+script = ExtResource("1_attack")
+damage = 10
+windup = 0.08
+active = 0.1
+recovery = 0.15
+dodge_cancel_delay = 0.0
+chain_delay = 0.05
+hitbox_size = Vector2(130, 90)
+hitbox_offset = Vector2(6, 21)
+step_distance = 0.0
+knockback = Vector2(200, 0)
+hit_stop = 0.05
+animation = &"down_light"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[resource]
+script = ExtResource("2_weapon")
+display_name = "Khopesh"
+light_combo = Array[ExtResource("1_attack")]([SubResource("light_1"), SubResource("light_2"), SubResource("light_3")])
+heavy_attack = SubResource("heavy")
+down_attack = SubResource("down_light")

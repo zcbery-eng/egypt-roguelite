@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="126" viewBox="0 0 192 126">
+<defs><linearGradient id="stone" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a8824f"/><stop offset="0.6" stop-color="#7a5c39"/><stop offset="1" stop-color="#3d2c1c"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf91"/><stop offset="1" stop-color="#a98350"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f2d1c"/><stop offset="1" stop-color="#6a4f31"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cc6d"/><stop offset="1" stop-color="#7d551f"/></linearGradient></defs>
+<rect width="192" height="126" fill="url(#stone)"/><path d="M0 0H192V10C150 14 120 9 90 12C60 15 30 10 0 12Z" fill="url(#top)"/>
+<rect y="33" width="192" height="50" fill="url(#panel)"/><rect y="28" width="192" height="4.500" fill="url(#gold)"/><rect y="83" width="192" height="3.500" fill="url(#gold)"/>
+<g fill="none" stroke="#241810" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" transform="translate(1 1.600)"><ellipse cx="29" cy="45" rx="7" ry="7"/><path d="M29 53V76M18 57H40"/><path d="M60 56C70 44 88 44 102 56C88 67 70 67 60 56ZM58 45C72 36 90 36 104 45M72 64L70 74M84 64C86 73 94 78 102 72"/><path d="M130 38L142 49L130 60L118 49ZM130 60C120 66 120 76 130 77C140 76 140 66 130 60"/><path d="M156 42H182M156 42V50M165 42V50M174 42V50M182 42V50M156 59L161 55L166 59L171 55L176 59L181 55M182 67H158C158 76 182 70 182 77H157"/></g>
+<g fill="none" stroke="#d2ab70" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="29" cy="45" rx="7" ry="7"/><path d="M29 53V76M18 57H40"/><path d="M60 56C70 44 88 44 102 56C88 67 70 67 60 56ZM58 45C72 36 90 36 104 45M72 64L70 74M84 64C86 73 94 78 102 72"/><path d="M130 38L142 49L130 60L118 49ZM130 60C120 66 120 76 130 77C140 76 140 66 130 60"/><path d="M156 42H182M156 42V50M165 42V50M174 42V50M182 42V50M156 59L161 55L166 59L171 55L176 59L181 55M182 67H158C158 76 182 70 182 77H157"/></g>
+<circle cx="81" cy="56" r="7" fill="#1d8f89"/><circle cx="81" cy="56" r="4" fill="#120c0a"/><circle cx="83" cy="54" r="1.300" fill="#d6fffa"/><circle cx="130" cy="49" r="4" fill="#32c9bd"/>
+<g fill="none" stroke="#2a1c11" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M60 88L64 95L62 101L70 106L73 114M64 95L70 93"/><path d="M150 12L147 18L151 23L148 28M150 88L145 96L148 102"/><path d="M12 14L16 20L13 26"/></g>
+<g fill="none" stroke="#e2bd80" stroke-width="1" opacity="0.6"><path d="M62 88L66 95L64 101L72 106"/><path d="M152 12L149 18L153 23"/></g>
+<path d="M0 12V126M191.500 10V126" stroke="#2a1c11" stroke-width="2" opacity="0.6"/><path d="M0 125H192" stroke="#1c120b" stroke-width="3"/>
+</svg>

@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://levels/test/art_style/warrior_hd.png" id="1_whd"]
+[ext_resource type="Texture2D" path="res://levels/test/art_style/block_hd.png" id="2_bhd"]
+[ext_resource type="Texture2D" path="res://levels/test/art_style/warrior_pixel.png" id="3_wpx"]
+[ext_resource type="Texture2D" path="res://levels/test/art_style/block_pixel.png" id="4_bpx"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="6_camera"]
+
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1920, 126)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(32, 1080)
+
+[node name="ArtStyleTest" type="Node2D"]
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.11, 0.09, 0.08, 1)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(960, 1017)
+shape = SubResource("floor")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-16, 540)
+shape = SubResource("wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(1936, 540)
+shape = SubResource("wall")
+
+[node name="Hd" type="Node2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Block1" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(0, 954)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bhd")
+centered = false
+
+[node name="Block2" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(192, 954)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bhd")
+centered = false
+
+[node name="Block3" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(384, 954)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bhd")
+centered = false
+
+[node name="Block4" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(576, 954)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bhd")
+centered = false
+
+[node name="Block5" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(768, 954)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bhd")
+centered = false
+
+[node name="CloseUp" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(150, 130)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_whd")
+centered = false
+
+[node name="GameSize" type="Sprite2D" parent="Hd"]
+texture_filter = 4
+position = Vector2(600, 762)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_whd")
+centered = false
+
+[node name="Title" type="Label" parent="Hd"]
+offset_left = 180.0
+offset_top = 36.0
+offset_right = 780.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 40
+text = "HD hand-painted"
+horizontal_alignment = 1
+
+[node name="Pixel" type="Node2D" parent="."]
+position = Vector2(960, 0)
+
+[node name="Block1" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(0, 954)
+scale = Vector2(3, 3)
+texture = ExtResource("4_bpx")
+centered = false
+
+[node name="Block2" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(192, 954)
+scale = Vector2(3, 3)
+texture = ExtResource("4_bpx")
+centered = false
+
+[node name="Block3" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(384, 954)
+scale = Vector2(3, 3)
+texture = ExtResource("4_bpx")
+centered = false
+
+[node name="Block4" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(576, 954)
+scale = Vector2(3, 3)
+texture = ExtResource("4_bpx")
+centered = false
+
+[node name="Block5" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(768, 954)
+scale = Vector2(3, 3)
+texture = ExtResource("4_bpx")
+centered = false
+
+[node name="CloseUp" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(150, 130)
+scale = Vector2(9, 9)
+texture = ExtResource("3_wpx")
+centered = false
+
+[node name="GameSize" type="Sprite2D" parent="Pixel"]
+texture_filter = 1
+position = Vector2(600, 762)
+scale = Vector2(3, 3)
+texture = ExtResource("3_wpx")
+centered = false
+
+[node name="Title" type="Label" parent="Pixel"]
+offset_left = 180.0
+offset_top = 36.0
+offset_right = 780.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 40
+text = "Pixel art"
+horizontal_alignment = 1
+
+[node name="Divider" type="Polygon2D" parent="."]
+color = Color(0.72, 0.56, 0.24, 1)
+polygon = PackedVector2Array(959, 0, 961, 0, 961, 954, 959, 954)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(140, 954)
+
+[node name="FollowCamera" parent="Player" instance=ExtResource("6_camera")]
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://run/run.gd" id="1_run"]
+[ext_resource type="PackedScene" path="res://levels/tomb/antechamber.tscn" id="2_antechamber"]
+[ext_resource type="PackedScene" path="res://levels/tomb/tomb.tscn" id="3_tomb"]
+[ext_resource type="PackedScene" path="res://levels/tomb/burial_chamber.tscn" id="4_burial"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="6_camera"]
+[ext_resource type="PackedScene" path="res://ui/player_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://blessings/blessing_set.gd" id="8_set"]
+[ext_resource type="Script" path="res://blessings/blessing_icons.gd" id="9_icons"]
+[ext_resource type="PackedScene" path="res://blessings/blessing_choice.tscn" id="10_choice"]
+[ext_resource type="Script" path="res://blessings/blessing_data.gd" id="11_data"]
+[ext_resource type="Resource" path="res://blessings/sekhmet/sekhmet.tres" id="sekhmet"]
+[ext_resource type="Resource" path="res://blessings/horus/horus.tres" id="horus"]
+[ext_resource type="Resource" path="res://blessings/set/set.tres" id="set"]
+[ext_resource type="Resource" path="res://blessings/sobek/sobek.tres" id="sobek"]
+[ext_resource type="Resource" path="res://blessings/anubis/anubis.tres" id="anubis"]
+[ext_resource type="Resource" path="res://blessings/isis/isis.tres" id="isis"]
+
+[node name="Run" type="Node2D"]
+script = ExtResource("1_run")
+rooms = Array[PackedScene]([ExtResource("2_antechamber"), ExtResource("3_tomb"), ExtResource("4_burial")])
+blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis")])
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+
+[node name="FollowCamera" parent="Player" instance=ExtResource("6_camera")]
+
+[node name="Blessings" type="Node2D" parent="Player"]
+script = ExtResource("8_set")
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="PlayerHud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7_hud")]
+player = NodePath("../Player")
+
+[node name="BlessingIcons" type="Node2D" parent="PlayerHud" node_paths=PackedStringArray("blessings")]
+position = Vector2(117, 108)
+script = ExtResource("9_icons")
+blessings = NodePath("../../Player/Blessings")
+
+[node name="BlessingChoice" parent="." instance=ExtResource("10_choice")]
+
+[node name="ResultLayer" type="CanvasLayer" parent="."]
+
+[node name="ResultLabel" type="Label" parent="ResultLayer"]
+visible = false
+offset_left = 360.0
+offset_top = 400.0
+offset_right = 1560.0
+offset_bottom = 600.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoticeLabel" type="Label" parent="ResultLayer"]
+visible = false
+offset_left = 360.0
+offset_top = 190.0
+offset_right = 1560.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+text = "The room is clear. A blessing waits at the door."
+horizontal_alignment = 1
