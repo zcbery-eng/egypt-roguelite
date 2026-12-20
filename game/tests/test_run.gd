@@ -1,7 +1,7 @@
 extends "res://tests/route_test_case.gd"
 ## Moving between rooms, what carries over, and how a run ends.
 
-const ST := UndeadWarrior.State
+const ST := Enemy.State
 const ROUTES: Array[Array] = [
 	[[700, 860, 832], [1600, 1826, 800], [1870, 2086, 640], [2450]],
 	[
@@ -95,7 +95,7 @@ func run() -> void:
 		if label.visible:
 			break
 	release()
-	check("last exit shows a result for the whole run", label.text.contains("Tomb cleared") and label.text.contains("0 of 11"), label.text.replace("\n", " | "))
+	check("last exit shows a result for the whole run", label.text.contains("Tomb cleared") and label.text.contains("0 of 13"), label.text.replace("\n", " | "))
 	p.health.take_damage(999)
 	p.died.emit()
 	check("dying afterwards does not replace it", label.text.contains("Tomb cleared"), "ok")
@@ -105,15 +105,15 @@ func run() -> void:
 	for index in 3:
 		await start(index, false)
 		var homes: Dictionary = {}
-		for warrior: UndeadWarrior in get_run().room.get_node("Enemies").get_children():
+		for warrior: Enemy in get_run().room.get_node("Enemies").get_children():
 			homes[warrior] = warrior.position.y
 		var is_calm: bool = true
 		for i in 700:
 			await physics_frame
-			for warrior: UndeadWarrior in homes:
+			for warrior: Enemy in homes:
 				if warrior._state != ST.PATROL or absf(warrior.position.y - homes[warrior]) > 2:
 					is_calm = false
-		check("room %d: entrance is safe and warriors stay put" % index, is_calm and p.health.current == 100, "%d warriors" % homes.size())
+		check("room %d: entrance is safe and enemies stay put" % index, is_calm and p.health.current == 100, "%d enemies" % homes.size())
 		var has_portal: bool = get_run().room.has_node("Exit/Doorway/Portal")
 		check("room %d: only the last door is a portal" % index, has_portal == (index == get_run().rooms.size() - 1), str(has_portal))
 		var area: Rect2i = get_run().room.bounds
@@ -141,7 +141,7 @@ func run() -> void:
 	await ticks(80)
 	p.global_position = Vector2(2560, 960)
 	await leave_room()
-	check("defeats are remembered", get_run()._get_summary().contains("1 of 6"), get_run()._get_summary().replace("\n", " | "))
+	check("defeats are remembered", get_run()._get_summary().contains("1 of 7"), get_run()._get_summary().replace("\n", " | "))
 
 	# Dying in a later room
 	release()

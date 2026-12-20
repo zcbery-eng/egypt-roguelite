@@ -2,12 +2,12 @@ extends "res://tests/test_case.gd"
 ## Patrol, chase, attack, stagger and defeat.
 
 var p: Player
-var w: UndeadWarrior
-var l: UndeadWarrior
-const ST := UndeadWarrior.State
+var w: Enemy
+var l: Enemy
+const ST := Enemy.State
 
 
-func st(e: UndeadWarrior) -> String:
+func st(e: Enemy) -> String:
 	return ST.keys()[e._state]
 
 
@@ -23,7 +23,7 @@ func fresh(x: float, y: float = 960.0) -> void:
 	await ticks(2)
 
 
-func until(e: UndeadWarrior, s: int, limit: int = 300) -> int:
+func until(e: Enemy, s: int, limit: int = 300) -> int:
 	for i in limit:
 		if e._state == s: return i
 		await physics_frame
@@ -153,13 +153,54 @@ func run() -> void:
 	w.global_position.x = 1000
 	await ticks(3)
 	check("gives up when player is far", w._state == ST.PATROL, st(w))
-	# Chasing warrior stays on its ledge
+	# Chasing warrior drops down after the player
 	await fresh(1600, 780)
 	await until(l, ST.CHASE)
 	p.global_position = Vector2(1200, 960)
 	p.velocity = Vector2.ZERO
+	p.hurtbox.grant_invulnerability(99.0)
 	await ticks(150)
-	check("chase stops at ledge", l.position.y < 781 and l.position.x >= 1300, "%s %s" % [l.position, st(l)])
+	check("follows the player off a ledge", l.position.y > 950, "%s %s" % [l.position, st(l)])
+	p.health.take_damage(999)
+	p._state = Player.State.DEAD
+	var landed_x: float = l.position.x
+	l._enter_state(ST.PATROL)
+	var turns: int = 0
+	var way: float = l._facing
+	lo = INF
+	hi = -INF
+	for i in 110:
+		await physics_frame
+		if l._facing != way: turns += 1
+		way = l._facing
+		lo = minf(lo, l.position.x)
+		hi = maxf(hi, l.position.x)
+	check("then patrols where it landed", turns <= 3 and lo > landed_x - 150 and hi < landed_x + 150 and hi - lo > 50, "%d turns, %.0f to %.0f from %.0f" % [turns, lo, hi, landed_x])
+	# Not across a gap, or after a player on the same level
+	await fresh(1600, 780)
+	await until(l, ST.CHASE)
+	p.hurtbox.grant_invulnerability(99.0)
+	for i in 150:
+		p.global_position = Vector2(1200, 780)
+		p.velocity = Vector2.ZERO
+		await physics_frame
+	check("stays up when the player is not lower", l.position.y < 781, str(l.position))
+	# In the burial chamber: off the upper floor, then through the thin platform below it
+	var burial: Run = open_run(2)
+	await ticks(4)
+	p = burial.get_node("Player")
+	var upper: Enemy = burial.room.get_node("Enemies/WarriorUpperEnd")
+	for other: Node in burial.room.get_node("Enemies").get_children():
+		if other != upper: other.free()
+	p.hurtbox.grant_invulnerability(999.0)
+	p.global_position = Vector2(1050, 400)
+	await until(upper, ST.CHASE)
+	p.global_position = Vector2(400, 960)
+	p.velocity = Vector2.ZERO
+	for i in 400:
+		await physics_frame
+		if upper.position.y > 950: break
+	check("follows down a whole floor, through thin platforms", upper.position.y > 950, str(upper.position))
 	# Player on the ledge above: floor warrior does not jitter or reach
 	await fresh(1250)
 	await until(w, ST.CHASE)

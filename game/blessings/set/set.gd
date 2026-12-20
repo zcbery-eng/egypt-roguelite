@@ -1,5 +1,6 @@
 extends BlessingEffect
-## The air dash cuts every enemy it passes through. It still does not protect.
+## The air dash cuts every enemy it passes through. Touching them is harmless
+## during the dash, but their attacks still hit.
 
 @export var attack: AttackData
 
@@ -15,3 +16,4 @@ func _physics_process(_delta: float) -> void:
 			_hitbox.begin_swing(attack, player.get_facing())
 		_hitbox.strike()
 	_was_dashing = is_dashing
+	player.hurtbox.ignores_contact = is_dashing

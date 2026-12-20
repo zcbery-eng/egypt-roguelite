@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: approved. Milestones 9 and 10 are built. Milestone 10 needs to be played by hand.
+Status: approved. Milestones 9 to 11 are built. Milestone 11 needs to be played by hand.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -40,7 +40,7 @@ Each milestone is playable and evaluated before the next begins.
 - Example: "After a dodge, your next heavy attack staggers any enemy."
 - Done when two runs with different rewards feel different to play.
 
-### Milestone 11: Second Enemy
+### Milestone 11: Second Enemy (built, being evaluated)
 - One enemy that asks for a different answer than the undead warrior, such as a low, fast scarab swarm.
 - Share code between enemies only where both really need it.
 - Done when mixed groups make players change tactics.
@@ -84,12 +84,14 @@ These depend on runs being fun first:
 - Defeating every enemy in a room earns its reward.
 - Rewards are blessings from Egyptian gods. Healing is one of them, so it is only sometimes offered.
 - First six: Sekhmet, Horus, Set, Sobek, Anubis and Isis.
+- The second enemy is a scarab swarm.
+- Touching an enemy does half of its attack damage, unless it is staggered.
+- Warriors follow the player down to lower floors. Swarms do not.
 
 ## OPEN DECISIONS
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
-| Which enemy is second? | Milestone 11 | Scarab swarm |
 | Which weapon is second? | Milestone 12 | Dual daggers |
 | How does the player get the second weapon? | Milestone 12 | Choose at the start of a run |
 | Who is the guardian? | Milestone 14 | An animated sarcophagus, saving the gods for later regions |

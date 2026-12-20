@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/scarab_rush.wav" id="2_rush"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="3_hit"]
+
+[resource]
+script = ExtResource("1_attack")
+damage = 8
+windup = 0.45
+active = 0.5
+recovery = 0.9
+hitbox_size = Vector2(120, 40)
+hitbox_offset = Vector2(10, -20)
+knockback = Vector2(260, -260)
+hit_stop = 0.05
+screen_shake = 6.0
+swing_sound = ExtResource("2_rush")
+hit_sound = ExtResource("3_hit")

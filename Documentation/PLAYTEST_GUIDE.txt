@@ -30,6 +30,7 @@ Quit            Alt + F4
 
 Hold jump to go higher. You cannot be hit at the start of a
 dodge, but an air dash does not protect you.
+Touching an enemy hurts, though less than its attack.
 Sounds are placeholders, so start with the volume low.
 
 PLEASE TELL US

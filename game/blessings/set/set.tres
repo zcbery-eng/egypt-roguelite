@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("1_data")
 god = "Set"
-description = "Your air dash cuts enemies it passes through. It still does not protect you."
+description = "Your air dash cuts enemies it passes through. Their attacks can still hit you."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")

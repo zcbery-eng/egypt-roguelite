@@ -191,11 +191,16 @@ Avoid building an unnecessarily complicated universal AI framework before multip
 
 ### Current Implementation
 
-- `UndeadWarrior` is the first enemy. Its behavior is one script with a small state machine: patrol, alert, chase, windup, strike, recover, staggered, dead.
-- `UndeadWarriorVisual` shows its sprite frames. It has no clock of its own: the warrior passes it the progress of the current state, so animations follow attack timing and pause during hit-stop.
-- It reuses `Health`, `Hurtbox`, `Hitbox` and `AttackData`. Extract shared enemy behavior only once a second enemy needs it.
+- `Enemy` (`enemies/enemy.gd`) is the shared ground enemy, with a small state machine: patrol, alert, chase, windup, strike, recover, staggered, dead.
+- `EnemyVisual` shows its sprite frames. It has no clock of its own: the enemy passes it the progress of the current state, so animations follow attack timing and pause during hit-stop.
+- It reuses `Health`, `Hurtbox`, `Hitbox` and `AttackData`. Every enemy sprite sheet must use the same seven rows.
+- The undead warrior uses `Enemy` as it is, with its own settings. `ScarabSwarm` extends it, changing only how it moves while attacking: it rushes forward and stops at walls and ledges.
+- The swarm's hurtbox is 44 pixels tall, taller than its body, so every khopesh attack reaches it. Its body, which hurts to touch, stays low enough to jump over.
+- With `follows_off_ledges` on (the undead warrior), a chasing enemy drops off ledges and through one-way platforms when the player is lower down. It patrols wherever it ends up. Patrolling enemies and swarms stay on their floor.
 - Stagger: an attack interrupts an enemy when its `stagger_power` is at least the enemy's `stagger_resistance`. Weaker hits deal damage without interrupting or knocking back. After recovering, an enemy is briefly immune (`stagger_immunity`), so repeated heavy attacks cannot lock it in place.
-- The warrior needs a clear view to notice the player or start a swing. Once chasing, it keeps going without one.
+- Touching an enemy costs `contact_damage_ratio` (half) of its attack's damage, through a second `Hitbox` marked `is_contact`. Staggered and defeated enemies are safe to touch. `Hurtbox.ignores_contact` turns it off; Set's air dash uses this.
+- The player's grounded attacks stop stepping forward just before an enemy (`PlayerCombat.is_enemy_ahead()`), so a combo never walks into contact damage.
+- An enemy needs a clear view to notice the player or start an attack. Once chasing, it keeps going without one.
 - Enemies find the player through the `player` group and emit `died` when defeated. The level decides what happens next.
 
 ## 7. LEVEL ARCHITECTURE

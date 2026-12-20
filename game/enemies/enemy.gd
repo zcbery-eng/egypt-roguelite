@@ -1,9 +1,10 @@
-class_name UndeadWarrior
+class_name Enemy
 extends CharacterBody2D
-## Basic melee enemy: patrols, notices the player, approaches and swings.
+## A ground enemy: patrols, notices the player, approaches and attacks.
 ##
-## The swing has a clear warning before it and an opening after it. Attacks with
-## enough stagger power interrupt it; weaker hits only deal damage.
+## The attack has a clear warning before it and an opening after it. Hits with
+## enough stagger power interrupt it; weaker ones only deal damage. The undead
+## warrior uses this script as it is. Extend it for other ways of attacking.
 
 signal died
 
@@ -12,12 +13,19 @@ enum State { PATROL, ALERT, CHASE, WINDUP, STRIKE, RECOVER, STAGGERED, DEAD }
 const GRAVITY: float = 3000.0
 const FRICTION: float = 2400.0
 const FLASH_TIME: float = 0.1
+## Feet closer in height than this count as the same floor.
+const FLOOR_TOLERANCE: float = 10.0
+const ONE_WAY_PLATFORM_LAYER: int = 2
+## Far enough into a one-way platform to fall through it.
+const DROP_THROUGH_DISTANCE: float = 4.0
 const CORPSE_TIME: float = 1.0
 ## The collapse finishes early and the remains lie still until removed.
 const COLLAPSE_TIME: float = 0.6
 
 @export var attack: AttackData
-## Attacks with at least this much stagger power interrupt the warrior.
+## Damage for touching the enemy, as a share of its attack's damage.
+@export_range(0.0, 1.0, 0.05) var contact_damage_ratio: float = 0.5
+## Attacks with at least this much stagger power interrupt the enemy.
 @export var stagger_resistance: int = 2
 @export var stagger_duration: float = 0.6
 ## After recovering from a stagger, how long it cannot be staggered again.
@@ -31,6 +39,9 @@ const COLLAPSE_TIME: float = 0.6
 @export var chase_speed: float = 230.0
 ## How far it wanders to each side of where it was placed.
 @export var patrol_distance: float = 140.0
+## Drops off ledges and through one-way platforms while chasing a player who is
+## lower down. Never on patrol.
+@export var follows_off_ledges: bool = false
 
 @export_group("Awareness")
 ## Horizontal and vertical distance at which it notices the player.
@@ -39,7 +50,7 @@ const COLLAPSE_TIME: float = 0.6
 @export var give_up_range: Vector2 = Vector2(650, 300)
 ## Pause between noticing the player and giving chase.
 @export var alert_time: float = 0.35
-## Distance at which it starts its swing.
+## Distance at which it starts its attack.
 @export var attack_range: Vector2 = Vector2(110, 90)
 
 var _state: State = State.PATROL
@@ -52,18 +63,22 @@ var _facing: float = -1.0
 var _player: Player
 
 @onready var health: Health = $Health
+## Middle of its patrol.
 @onready var _home_x: float = global_position.x
+@onready var _home_y: float = global_position.y
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _hitbox: Hitbox = $Hitbox
+@onready var _contact_hitbox: Hitbox = $ContactHitbox
 @onready var _ledge_check: RayCast2D = $LedgeCheck
 @onready var _sight_check: RayCast2D = $SightCheck
-@onready var _visual: UndeadWarriorVisual = $Visual
+@onready var _visual: EnemyVisual = $Visual
 @onready var _alert_label: Label = $AlertLabel
 
 
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Player
 	_hurtbox.hit_received.connect(_on_hit_received)
+	_set_up_contact()
 	_set_facing(_facing)
 	_enter_state(State.PATROL)
 	_update_visual(0.0)
@@ -86,14 +101,28 @@ func _physics_process(delta: float) -> void:
 		State.CHASE:
 			_process_chase()
 		_:
-			velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
+			_move_in_timed_state(delta)
 			# Half a tick of tolerance rounds to the nearest whole tick.
 			if _state_timer < delta * 0.5:
 				_finish_timed_state()
 	if _state == State.STRIKE and _hitbox.strike():
 		_hit_stop_timer = attack.hit_stop
+	# Checked after the attack, so a hit by both counts as the attack.
+	elif _state not in [State.STAGGERED, State.DEAD] and _contact_hitbox.strike():
+		_hit_stop_timer = attack.hit_stop
 	move_and_slide()
 	_update_visual(delta)
+
+
+## Makes the whole body hurt to touch, based on the enemy's own attack.
+func _set_up_contact() -> void:
+	var body: CollisionShape2D = $CollisionShape2D
+	var contact := attack.duplicate() as AttackData
+	contact.damage = roundi(attack.damage * contact_damage_ratio)
+	contact.hitbox_size = (body.shape as RectangleShape2D).size
+	contact.hitbox_offset = body.position
+	contact.swing_sound = null
+	_contact_hitbox.begin_swing(contact, 1.0)
 
 
 func _process_patrol() -> void:
@@ -117,8 +146,16 @@ func _process_chase() -> void:
 		return
 	# Wait underneath a player it cannot reach instead of jittering.
 	var is_below_or_above: bool = absf(_player.global_position.x - global_position.x) < 10.0
-	var should_wait: bool = is_below_or_above or _is_blocked_ahead()
+	var is_blocked: bool = _is_wall_ahead() if _can_drop_to_player() else _is_blocked_ahead()
+	var should_wait: bool = is_below_or_above or is_blocked
 	velocity.x = 0.0 if should_wait else _facing * chase_speed
+	if is_below_or_above and _can_drop_to_player() and _is_on_one_way_platform():
+		global_position.y += DROP_THROUGH_DISTANCE
+
+
+## Movement in every state except patrol and chase. Override for moving attacks.
+func _move_in_timed_state(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
 
 func _finish_timed_state() -> void:
@@ -139,6 +176,11 @@ func _finish_timed_state() -> void:
 func _enter_state(state: State) -> void:
 	_state = state
 	match state:
+		State.PATROL:
+			# After dropping to another floor, patrol where it ended up.
+			if absf(global_position.y - _home_y) > FLOOR_TOLERANCE:
+				_home_x = global_position.x
+				_home_y = global_position.y
 		State.ALERT:
 			_state_timer = alert_time
 			SoundEffect.play_from(self, alert_sound)
@@ -187,7 +229,7 @@ func _is_player_within(distance: Vector2) -> bool:
 	return offset.x <= distance.x and offset.y <= distance.y
 
 
-## False when a solid wall stands between the warrior and the player.
+## False when a solid wall stands between the enemy and the player.
 func _has_clear_view() -> bool:
 	_sight_check.target_position = _sight_check.to_local(_player.get_center())
 	_sight_check.force_raycast_update()
@@ -197,10 +239,28 @@ func _has_clear_view() -> bool:
 func _is_blocked_ahead() -> bool:
 	if not is_on_floor():
 		return false
-	if is_on_wall() and get_wall_normal().x * _facing < 0.0:
+	if _is_wall_ahead():
 		return true
 	_ledge_check.force_raycast_update()
 	return not _ledge_check.is_colliding()
+
+
+func _is_wall_ahead() -> bool:
+	return is_on_floor() and is_on_wall() and get_wall_normal().x * _facing < 0.0
+
+
+func _can_drop_to_player() -> bool:
+	return follows_off_ledges and _player.global_position.y > global_position.y + FLOOR_TOLERANCE
+
+
+func _is_on_one_way_platform() -> bool:
+	if not is_on_floor():
+		return false
+	for i: int in get_slide_collision_count():
+		var floor_body := get_slide_collision(i).get_collider() as CollisionObject2D
+		if floor_body != null and floor_body.get_collision_layer_value(ONE_WAY_PLATFORM_LAYER):
+			return true
+	return false
 
 
 func _face_player() -> void:
@@ -219,16 +279,16 @@ func _update_visual(delta: float) -> void:
 	_visual.set_status(_flash_timer > 0.0, _stagger_immunity_timer > 0.0 and _state != State.DEAD)
 	match _state:
 		State.WINDUP:
-			_visual.show_progress(UndeadWarriorVisual.SheetRow.WINDUP, _get_progress(attack.windup))
+			_visual.show_progress(EnemyVisual.SheetRow.WINDUP, _get_progress(attack.windup))
 		State.STRIKE:
-			_visual.show_progress(UndeadWarriorVisual.SheetRow.STRIKE, _get_progress(attack.active))
+			_visual.show_progress(EnemyVisual.SheetRow.STRIKE, _get_progress(attack.active))
 		State.RECOVER:
-			_visual.show_progress(UndeadWarriorVisual.SheetRow.RECOVER, _get_progress(attack.recovery))
+			_visual.show_progress(EnemyVisual.SheetRow.RECOVER, _get_progress(attack.recovery))
 		State.STAGGERED:
-			_visual.show_progress(UndeadWarriorVisual.SheetRow.STAGGER, _get_progress(stagger_duration))
+			_visual.show_progress(EnemyVisual.SheetRow.STAGGER, _get_progress(stagger_duration))
 		State.DEAD:
 			var elapsed: float = CORPSE_TIME - _state_timer
-			_visual.show_progress(UndeadWarriorVisual.SheetRow.DEATH, elapsed / COLLAPSE_TIME)
+			_visual.show_progress(EnemyVisual.SheetRow.DEATH, elapsed / COLLAPSE_TIME)
 		_:
 			if is_zero_approx(velocity.x):
 				_visual.show_idle(delta)
@@ -236,6 +296,6 @@ func _update_visual(delta: float) -> void:
 				_visual.show_walk(absf(velocity.x) * delta)
 
 
-## How far through the current timed state the warrior is, from 0.0 to 1.0.
+## How far through the current timed state the enemy is, from 0.0 to 1.0.
 func _get_progress(duration: float) -> float:
 	return 1.0 - _state_timer / duration

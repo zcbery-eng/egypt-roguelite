@@ -8,6 +8,10 @@ extends ShapeCast2D
 
 const WORLD_MASK: int = 1
 
+## For bodies that hurt to touch. Hits again as soon as a target can be hurt, and
+## pushes it away from the body.
+@export var is_contact: bool = false
+
 var _attack: AttackData
 var _direction: float = 1.0
 var _already_hit: Array[Hurtbox] = []
@@ -38,8 +42,14 @@ func strike() -> bool:
 			continue
 		if _is_behind_wall(hurtbox):
 			continue
-		_already_hit.append(hurtbox)
-		if hurtbox.receive_hit(_attack, _direction):
+		var direction: float = _direction
+		if is_contact:
+			if hurtbox.ignores_contact:
+				continue
+			direction = 1.0 if hurtbox.get_center().x >= global_position.x else -1.0
+		else:
+			_already_hit.append(hurtbox)
+		if hurtbox.receive_hit(_attack, direction):
 			has_landed = true
 	return has_landed
 

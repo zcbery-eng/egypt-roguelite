@@ -1,7 +1,7 @@
 extends "res://tests/route_test_case.gd"
 ## The tomb room: routes, walls, enemies and traps.
 
-const ST := UndeadWarrior.State
+const ST := Enemy.State
 
 
 func n(path: String) -> Node:
@@ -38,21 +38,21 @@ func run() -> void:
 	await fresh(true)
 	msg = await route([[850, 1000, 832], [1700], [1760, 1930, 800], [2020, 2200, 640], [2310, 2500, 640], [2800]])
 	check("platform route over the traps works", msg == "", msg)
-	# Warriors stay put and calm while the player waits at the entrance
+	# Enemies stay put and calm while the player waits at the entrance
 	await fresh(false)
 	var homes: Dictionary = {}
-	for w: UndeadWarrior in n("Enemies").get_children(): homes[w] = w.position
+	for w: Enemy in n("Enemies").get_children(): homes[w] = w.position
 	var worst: float = 0.0
 	var calm: bool = true
 	for i in 900:
 		await physics_frame
-		for w: UndeadWarrior in homes:
+		for w: Enemy in homes:
 			worst = maxf(worst, absf(w.position.y - homes[w].y))
 			if w._state != ST.PATROL: calm = false
-	check("five warriors patrol without falling", homes.size() == 5 and worst < 2 and calm, "%d, y drift %.1f" % [homes.size(), worst])
+	check("six enemies patrol without falling", homes.size() == 6 and worst < 2 and calm, "%d, y drift %.1f" % [homes.size(), worst])
 	check("entrance is safe", p.health.current == 100, "ok")
 	# Sight blocked by dividing wall, then clear on its side
-	var b: UndeadWarrior = n("Enemies/WarriorBehindWall")
+	var b: Enemy = n("Enemies/WarriorBehindWall")
 	b.global_position.x = 1330
 	b._home_x = 1330
 	p.global_position = Vector2(1560, 400)

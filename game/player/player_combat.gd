@@ -33,6 +33,7 @@ var _combo_step: int = 0
 var _combo_timer: float = 0.0
 
 @onready var _hitbox: Hitbox = $Hitbox
+@onready var _enemy_check: RayCast2D = $EnemyCheck
 
 
 func update_input(delta: float) -> void:
@@ -65,6 +66,13 @@ func can_chain_attack(delta: float) -> bool:
 
 func get_step_distance() -> float:
 	return _attack.step_distance
+
+
+## True when a step forward would touch an enemy.
+func is_enemy_ahead(direction: float) -> bool:
+	_enemy_check.target_position.x = absf(_enemy_check.target_position.x) * direction
+	_enemy_check.force_raycast_update()
+	return _enemy_check.is_colliding()
 
 
 func get_phase() -> Phase:

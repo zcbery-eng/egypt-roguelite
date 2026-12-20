@@ -215,6 +215,7 @@ func _process_attack(delta: float) -> void:
 	_apply_gravity(delta)
 	if is_on_floor() and velocity.y >= 0.0:
 		velocity.x = move_toward(velocity.x, 0.0, ground_deceleration * delta)
+		_stop_before_enemy()
 	else:
 		_apply_horizontal_movement(delta)
 
@@ -228,6 +229,13 @@ func _start_attack() -> void:
 	# Speed that ground deceleration turns into roughly the step distance.
 	var step_speed: float = sqrt(2.0 * ground_deceleration * combat.get_step_distance())
 	velocity.x = _facing * maxf(velocity.x * _facing, step_speed)
+	_stop_before_enemy()
+
+
+## Keeps an attack's own movement from running into the enemy it is aimed at.
+func _stop_before_enemy() -> void:
+	if velocity.x * _facing > 0.0 and combat.is_enemy_ahead(_facing):
+		velocity.x = 0.0
 
 
 func _process_hurt(delta: float) -> void:

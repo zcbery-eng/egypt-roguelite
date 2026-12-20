@@ -74,6 +74,7 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 - Gameplay decides timing. Frames follow the state's progress, so retuning an attack never desynchronizes its animation.
 - An attack needs a warning pose with a clearly different silhouette, a slash arc that matches its real reach, and a visible recovery.
 - Walk frames follow distance traveled, so feet do not slide.
+- Scarabs are lapis and gold, and turn red while gathering and rushing.
 - Hits flash the sprite white. A reddish tint means an enemy cannot be staggered.
 - A faded player cannot be hit.
 - Undead collapse into linen and sand. The player dissolves into spirit light and leaves the mask behind.
@@ -88,6 +89,7 @@ The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagg
 
 ```text
 node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warrior.png
+node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
 node Assets/pixel_art/player.js game/player/player.png
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png

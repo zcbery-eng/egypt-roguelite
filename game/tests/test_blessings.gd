@@ -1,11 +1,11 @@
 extends "res://tests/test_case.gd"
 ## Earning and choosing blessings, and what each one does.
 
-const ST := UndeadWarrior.State
+const ST := Enemy.State
 
 var p: Player
 var r: Run
-var w: UndeadWarrior
+var w: Enemy
 var choice: BlessingChoice
 var blessings: BlessingSet
 var enemy_hit: AttackData
@@ -43,7 +43,7 @@ func hit_player() -> bool:
 
 func defeat_all() -> void:
 	var heavy: AttackData = p.combat.weapon.heavy_attack
-	for enemy: UndeadWarrior in r.room.get_node("Enemies").get_children():
+	for enemy: Enemy in r.room.get_node("Enemies").get_children():
 		while not enemy.health.is_depleted():
 			enemy.get_node("Hurtbox").receive_hit(heavy, 1.0)
 

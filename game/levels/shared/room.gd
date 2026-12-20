@@ -23,7 +23,7 @@ var _enemies_left: int = 0
 
 func _ready() -> void:
 	_exit.body_entered.connect(_on_exit_entered)
-	for enemy: UndeadWarrior in _enemies.get_children():
+	for enemy: Enemy in _enemies.get_children():
 		_enemies_left += 1
 		enemy.died.connect(_on_enemy_died)
 

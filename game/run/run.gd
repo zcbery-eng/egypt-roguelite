@@ -141,6 +141,6 @@ func _finish(message: String, delay: float) -> void:
 
 func _get_summary() -> String:
 	var seconds: int = floori(_elapsed)
-	return "Tomb cleared in %d:%02d\nWarriors defeated: %d of %d" % [
+	return "Tomb cleared in %d:%02d\nEnemies defeated: %d of %d" % [
 		floori(seconds / 60.0), seconds % 60, _defeated_count, _enemy_count,
 	]

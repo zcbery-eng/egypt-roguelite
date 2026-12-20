@@ -12,7 +12,7 @@ func run() -> void:
 	await ticks(4)
 	var p: Player = current_scene.get_node("Player")
 	var hud: HealthBar = current_scene.get_node("PlayerHud/HealthBar")
-	var w: UndeadWarrior = run_scene.room.get_node("Enemies/WarriorGuard")
+	var w: Enemy = run_scene.room.get_node("Enemies/WarriorGuard")
 	var bar: HealthBar = w.get_node("HealthBar")
 	var other: HealthBar = run_scene.room.get_node("Enemies/WarriorShaft/HealthBar")
 	check("player bar shown and full at start", hud.visible and hud.get_fill_width() == 120, str(hud.get_fill_width()))

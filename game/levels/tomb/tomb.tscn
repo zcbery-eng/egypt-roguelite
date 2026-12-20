@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://levels/shared/one_way_platform.tscn" id="5_platform"]
 [ext_resource type="PackedScene" path="res://hazards/pulse_trap.tscn" id="6_trap"]
 [ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="7_warrior"]
+[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="scarab_swarm"]
 [ext_resource type="PackedScene" path="res://levels/tomb/torch.tscn" id="torch"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/back_wall.png" id="art_back_wall"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/painting_weighing.png" id="art_painting_weighing"]
@@ -378,7 +379,7 @@ position = Vector2(-78, -222)
 
 [node name="Enemies" type="Node2D" parent="."]
 
-[node name="WarriorLowerHall" parent="Enemies" instance=ExtResource("7_warrior")]
+[node name="SwarmLowerHall" parent="Enemies" instance=ExtResource("scarab_swarm")]
 position = Vector2(1450, 960)
 
 [node name="WarriorShaft" parent="Enemies" instance=ExtResource("7_warrior")]
@@ -386,6 +387,9 @@ position = Vector2(2950, 960)
 
 [node name="WarriorUpperHall" parent="Enemies" instance=ExtResource("7_warrior")]
 position = Vector2(2750, 400)
+
+[node name="SwarmUpperHall" parent="Enemies" instance=ExtResource("scarab_swarm")]
+position = Vector2(2500, 400)
 
 [node name="WarriorGuard" parent="Enemies" instance=ExtResource("7_warrior")]
 position = Vector2(2150, 220)

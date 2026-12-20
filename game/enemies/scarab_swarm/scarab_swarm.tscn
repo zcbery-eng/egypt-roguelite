@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/scarab_swarm/scarab_swarm.gd" id="1_swarm"]
+[ext_resource type="Resource" path="res://enemies/scarab_swarm/scarab_rush.tres" id="2_rush"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="5_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/scarab_alert.wav" id="6_alert"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/scarab_death.wav" id="7_death"]
+[ext_resource type="Texture2D" path="res://enemies/scarab_swarm/scarab_swarm.png" id="8_sheet"]
+[ext_resource type="Script" path="res://enemies/enemy_visual.gd" id="9_visual"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="10_flash"]
+[ext_resource type="Script" path="res://ui/health_bar.gd" id="11_bar"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(90, 30)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(100, 44)
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("10_flash")
+shader_parameter/is_flashing = false
+
+[node name="ScarabSwarm" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_swarm")
+attack = ExtResource("2_rush")
+stagger_resistance = 1
+stagger_duration = 0.5
+alert_sound = ExtResource("6_alert")
+death_sound = ExtResource("7_death")
+patrol_speed = 60.0
+chase_speed = 360.0
+notice_range = Vector2(480, 120)
+give_up_range = Vector2(700, 300)
+alert_time = 0.3
+attack_range = Vector2(250, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -48)
+scale = Vector2(3, 3)
+texture = ExtResource("8_sheet")
+hframes = 8
+vframes = 7
+script = ExtResource("9_visual")
+walk_frame_distance = 14.0
+strike_frames = 8
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 20
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+spark_color = Color(0.965, 0.839, 0.486, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -22)
+shape = SubResource("hurt_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+is_contact = true
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(54, -8)
+enabled = false
+target_position = Vector2(0, 24)
+collision_mask = 3
+
+[node name="SightCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -24)
+enabled = false
+
+[node name="AlertLabel" type="Label" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -124.0
+offset_right = 30.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 48
+text = "!"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="Node2D" parent="." node_paths=PackedStringArray("health")]
+z_index = 2
+position = Vector2(-24, -58)
+scale = Vector2(3, 3)
+script = ExtResource("11_bar")
+size = Vector2i(16, 2)
+health = NodePath("../Health")

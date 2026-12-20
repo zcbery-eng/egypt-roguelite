@@ -12,6 +12,8 @@ const BLOCK_SPARK_COLOR: Color = Color(0.37, 0.95, 0.89)
 
 ## Hits that will be stopped without any harm.
 var blocks_left: int = 0
+## True while touching enemies is harmless. Their attacks still hit.
+var ignores_contact: bool = false
 
 var _invulnerability_timer: float = 0.0
 

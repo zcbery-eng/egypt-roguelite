@@ -1,11 +1,11 @@
 extends "res://tests/test_case.gd"
 ## Undead warrior frames match its state.
 
-const ST := UndeadWarrior.State
-const AN := UndeadWarriorVisual.SheetRow
+const ST := Enemy.State
+const AN := EnemyVisual.SheetRow
 var p: Player
-var w: UndeadWarrior
-var v: UndeadWarriorVisual
+var w: Enemy
+var v: EnemyVisual
 
 
 func fresh(x: float) -> void:
