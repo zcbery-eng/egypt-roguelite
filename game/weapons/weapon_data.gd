@@ -1,8 +1,9 @@
 class_name WeaponData
-extends Resource
+extends CardData
 ## Read-only definition of a weapon.
 
-@export var display_name: String = ""
+## The player holding this weapon. Every sheet uses the rows in PlayerVisual.
+@export var player_sheet: Texture2D
 ## Light attacks in order. Needs at least one.
 @export var light_combo: Array[AttackData] = []
 @export var heavy_attack: AttackData

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_data")
-god = "Sobek"
+title = "Sobek"
 description = "The first hit you take in each room does no damage."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")

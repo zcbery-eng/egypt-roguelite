@@ -41,7 +41,7 @@ func leave_room() -> int:
 	var paused_for: int = 0
 	for i in 300:
 		await physics_frame
-		if (get_run().get_node("BlessingChoice") as CanvasLayer).visible:
+		if (get_run().get_node("CardChoice") as CanvasLayer).visible:
 			await tap("jump")
 		if paused:
 			paused_for += 1

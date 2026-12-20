@@ -10,15 +10,23 @@ const FADE_IN_TIME: float = 0.2
 const CHOICE_FADE: float = 0.8
 const CHOICE_COUNT: int = 3
 const NOTICE_TIME: float = 3.0
+const CHOICE_FADE_IN_TIME: float = 0.25
 const DEATH_DELAY: float = 2.0
 const RESULT_TIME: float = 4.0
 
 ## Rooms in the order they are played.
 @export var rooms: Array[PackedScene] = []
+## Weapons to choose from at the start. Up to three.
+@export var weapons: Array[WeaponData] = []
 ## Every blessing that can be offered.
 @export var blessing_pool: Array[BlessingData] = []
 ## Which room to begin in. Change it to try a later room; 0 is the normal start.
 @export var start_room: int = 0
+## Skips the weapon choice and starts with this one. -1 asks, the normal start.
+@export var start_weapon: int = -1
+
+## Remembered between runs, so trying again takes one press.
+static var _last_weapon: int = 0
 
 var room: Room
 var _room_index: int = 0
@@ -31,7 +39,7 @@ var _is_locked: bool = false
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Player/FollowCamera
 @onready var _blessings: BlessingSet = $Player/Blessings
-@onready var _blessing_choice: BlessingChoice = $BlessingChoice
+@onready var _card_choice: CardChoice = $CardChoice
 @onready var _notice_label: Label = $ResultLayer/NoticeLabel
 @onready var _fade: ColorRect = $FadeLayer/Fade
 @onready var _result_label: Label = $ResultLayer/ResultLabel
@@ -40,6 +48,10 @@ var _is_locked: bool = false
 func _ready() -> void:
 	_player.died.connect(_on_player_died)
 	_open_room(start_room)
+	if start_weapon >= 0:
+		_player.combat.equip(weapons[start_weapon])
+	else:
+		_choose_weapon()
 
 
 func _physics_process(delta: float) -> void:
@@ -49,6 +61,16 @@ func _physics_process(delta: float) -> void:
 
 func get_room_index() -> int:
 	return _room_index
+
+
+func _choose_weapon() -> void:
+	get_tree().paused = true
+	_fade.color.a = CHOICE_FADE
+	_last_weapon = await _card_choice.choose("Choose your weapon", weapons, _last_weapon)
+	_player.combat.equip(weapons[_last_weapon])
+	# Still paused, so the press that chose does not also jump or attack.
+	await _fade_to(0.0, CHOICE_FADE_IN_TIME)
+	get_tree().paused = false
 
 
 func _open_room(index: int) -> void:
@@ -103,7 +125,8 @@ func _offer_blessings() -> void:
 	options.shuffle()
 	options.resize(mini(options.size(), CHOICE_COUNT))
 	await _fade_to(CHOICE_FADE, FADE_OUT_TIME)
-	_blessings.grant(await _blessing_choice.choose(options))
+	var index: int = await _card_choice.choose("Choose a blessing", options)
+	_blessings.grant(options[index])
 
 
 func _fade_to(alpha: float, duration: float) -> void:

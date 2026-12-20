@@ -1,6 +1,6 @@
-class_name BlessingCard
+class_name ChoiceCard
 extends Control
-## One blessing on offer. Shows itself raised and bright while selected.
+## One card on offer. Shows itself raised and bright while selected.
 
 signal pointed_at
 signal clicked
@@ -9,7 +9,7 @@ const SELECTED_LIFT: float = 12.0
 
 @onready var _frame: Sprite2D = $Frame
 @onready var _icon: Sprite2D = $Icon
-@onready var _god_label: Label = $GodLabel
+@onready var _title_label: Label = $TitleLabel
 @onready var _description_label: Label = $DescriptionLabel
 @onready var _top: float = position.y
 
@@ -24,10 +24,10 @@ func _gui_input(event: InputEvent) -> void:
 		clicked.emit()
 
 
-func show_blessing(blessing: BlessingData) -> void:
-	_icon.texture = blessing.icon
-	_god_label.text = blessing.god
-	_description_label.text = blessing.description
+func show_card(card: CardData) -> void:
+	_icon.texture = card.icon
+	_title_label.text = card.title
+	_description_label.text = card.description
 
 
 func set_selected(is_selected: bool) -> void:

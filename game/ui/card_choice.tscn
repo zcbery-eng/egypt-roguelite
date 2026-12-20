@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://blessings/blessing_choice.gd" id="1_choice"]
-[ext_resource type="PackedScene" path="res://blessings/blessing_card.tscn" id="2_card"]
+[ext_resource type="Script" path="res://ui/card_choice.gd" id="1_choice"]
+[ext_resource type="PackedScene" path="res://ui/choice_card.tscn" id="2_card"]
 
-[node name="BlessingChoice" type="CanvasLayer"]
+[node name="CardChoice" type="CanvasLayer"]
 process_mode = 3
 layer = 2
 script = ExtResource("1_choice")
@@ -16,7 +16,7 @@ offset_bottom = 260.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
 theme_override_font_sizes/font_size = 52
-text = "Choose a blessing"
+text = ""
 horizontal_alignment = 1
 
 

@@ -6,6 +6,7 @@ extends Node2D
 ## moves during it. This node only advances the attack itself.
 
 signal hit_landed(attack: AttackData)
+signal weapon_changed
 
 enum Phase { NONE, WINDUP, ACTIVE, RECOVERY }
 
@@ -34,6 +35,13 @@ var _combo_timer: float = 0.0
 
 @onready var _hitbox: Hitbox = $Hitbox
 @onready var _enemy_check: RayCast2D = $EnemyCheck
+
+
+func equip(new_weapon: WeaponData) -> void:
+	stop()
+	next_heavy = null
+	weapon = new_weapon
+	weapon_changed.emit()
 
 
 func update_input(delta: float) -> void:
@@ -68,9 +76,9 @@ func get_step_distance() -> float:
 	return _attack.step_distance
 
 
-## True when a step forward would touch an enemy.
-func is_enemy_ahead(direction: float) -> bool:
-	_enemy_check.target_position.x = absf(_enemy_check.target_position.x) * direction
+## True when an enemy is closer than this, measured from the player's center.
+func is_enemy_ahead(direction: float, distance: float) -> bool:
+	_enemy_check.target_position.x = distance * direction
 	_enemy_check.force_raycast_update()
 	return _enemy_check.is_colliding()
 

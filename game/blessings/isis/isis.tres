@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_data")
-god = "Isis"
+title = "Isis"
 description = "Restores 40 health now."
 icon = ExtResource("2_icon")
 heal = 40

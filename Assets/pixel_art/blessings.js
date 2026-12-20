@@ -26,4 +26,4 @@ for(const s of [0,1]){const x=s*W,edge=s?'Y':'g',inner=s?'G':'z';
  for(const [cx,cy] of [[2,2],[W-9,2],[2,H-9],[W-9,H-9]]){card.rect(x+cx,cy,7,7,'K');card.rect(x+cx+1,cy+1,5,5,s?'B':'b');card.rect(x+cx+2,cy+2,3,3,s?'T':'t');}
  for(let i=14;i<W-14;i+=6)card.rect(x+i,10,3,2,s?'B':'b');
  card.rect(x+20,86,W-40,1,inner);card.rect(x+W/2-2,85,4,3,s?'T':'t');}
-card.save(OUT+'card.png');
+card.save(process.argv[2]+'/ui/card.png');

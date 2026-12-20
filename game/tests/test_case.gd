@@ -45,12 +45,15 @@ func release() -> void:
 
 
 ## Starts a run in the given room: 0 antechamber, 1 tomb, 2 burial chamber.
-func open_run(room_index: int = 0) -> Run:
+## Weapons: 0 khopesh, 1 daggers, -1 shows the choice.
+func open_run(room_index: int = 0, weapon_index: int = 0) -> Run:
 	release()
+	paused = false
 	if current_scene != null:
 		current_scene.free()
 	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	new_run.start_room = room_index
+	new_run.start_weapon = weapon_index
 	root.add_child(new_run)
 	current_scene = new_run
 	return new_run

@@ -10,8 +10,8 @@ not digitally signed. If you trust the person who sent it to you, choose
 "More info", then "Run anyway".
 
 GOAL
-Go through the lit passages to the last room, then enter the turquoise
-portal there.
+Choose a weapon, go through the lit passages to the last room, and enter
+the turquoise portal there.
 Your health does not refill between rooms. If you die, you start again
 from the first room.
 Defeat every enemy in a room and you may choose a blessing at its door.
@@ -37,7 +37,8 @@ PLEASE TELL US
 1. What killed you, and did you see it coming?
 2. Was anything confusing?
 3. Did running, jumping and fighting feel good? What felt off?
-4. Which attacks did you use most, and why?
+4. Which weapon do you prefer, and why? Please try both.
+   Which attacks did you use most?
 5. Which blessings did you choose, and did they change how you played?
 6. Did you want to play again after finishing?
 7. Did anything break or look wrong?

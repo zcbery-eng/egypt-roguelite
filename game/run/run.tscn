@@ -9,8 +9,11 @@
 [ext_resource type="PackedScene" path="res://ui/player_hud.tscn" id="7_hud"]
 [ext_resource type="Script" path="res://blessings/blessing_set.gd" id="8_set"]
 [ext_resource type="Script" path="res://blessings/blessing_icons.gd" id="9_icons"]
-[ext_resource type="PackedScene" path="res://blessings/blessing_choice.tscn" id="10_choice"]
+[ext_resource type="PackedScene" path="res://ui/card_choice.tscn" id="10_choice"]
 [ext_resource type="Script" path="res://blessings/blessing_data.gd" id="11_data"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="12_weapon"]
+[ext_resource type="Resource" path="res://weapons/khopesh/khopesh.tres" id="khopesh"]
+[ext_resource type="Resource" path="res://weapons/daggers/daggers.tres" id="daggers"]
 [ext_resource type="Resource" path="res://blessings/sekhmet/sekhmet.tres" id="sekhmet"]
 [ext_resource type="Resource" path="res://blessings/horus/horus.tres" id="horus"]
 [ext_resource type="Resource" path="res://blessings/set/set.tres" id="set"]
@@ -21,6 +24,7 @@
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
 rooms = Array[PackedScene]([ExtResource("2_antechamber"), ExtResource("3_tomb"), ExtResource("4_burial")])
+weapons = Array[ExtResource("12_weapon")]([ExtResource("khopesh"), ExtResource("daggers")])
 blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis")])
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
@@ -48,7 +52,7 @@ position = Vector2(117, 108)
 script = ExtResource("9_icons")
 blessings = NodePath("../../Player/Blessings")
 
-[node name="BlessingChoice" parent="." instance=ExtResource("10_choice")]
+[node name="CardChoice" parent="." instance=ExtResource("10_choice")]
 
 [node name="ResultLayer" type="CanvasLayer" parent="."]
 

@@ -50,6 +50,8 @@ var _flash_timer: float = 0.0
 
 func _ready() -> void:
 	_player.hit_taken.connect(_on_hit_taken)
+	_combat.weapon_changed.connect(_show_weapon)
+	_show_weapon()
 
 
 ## Runs after the player's own update, because children update after parents.
@@ -112,6 +114,10 @@ func _show_air() -> void:
 func _show_progress(row: int, frame_count: int, progress: float, first_frame: int = 0) -> void:
 	var index: int = clampi(int(progress * frame_count), 0, frame_count - 1)
 	frame_coords = Vector2i(first_frame + index, row)
+
+
+func _show_weapon() -> void:
+	texture = _combat.weapon.player_sheet
 
 
 func _on_hit_taken(_attack: AttackData) -> void:

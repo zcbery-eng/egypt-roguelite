@@ -1,7 +1,11 @@
 // Draws the player's sprite sheet: one animation per row, 128x104 frames.
-// Usage: node player.js <output.png> [preview.png]
+// Usage: node player.js <khopesh|daggers> <output.png> [preview.png]
+// Every weapon has its own sheet with the same rows and frame counts.
 const {PixelCanvas}=require('./pixel_canvas.js');
 const {khopesh}=require('./khopesh.js');
+const {dagger}=require('./dagger.js');
+const WEAPON=process.argv[2];
+if(!['khopesh','daggers'].includes(WEAPON))throw new Error('Choose khopesh or daggers');
 const {HEAD}=require('./jackal_mask.js');
 const FW=128,FH=104,TOP=16,COLS=8,GROUND=62,CX=36; // the body is drawn around x=36, feet on y=62
 const SKIN=['N','N','n'],DARK=['n','m','m'],GOLD=['Y','G','g'],DULL=['g','g','z'];
@@ -31,18 +35,18 @@ function slash(c,{reach,from,to,thick,fading,px=43,py=34,R=reach-(px-CX)}){
   for(let r=R-w;r<=R;r+=.4){const X=Math.round(px+r*Math.cos(a)),Y=Math.round(py+r*Math.sin(a));if(fading&&((X+Y)&1))continue;c.px(X,Y,r>R-1.5?'w':r>R-w*.45?'T':'C');}}
 }
 // Everything is relative to the standing pose. x: lean at the chest, y: crouch.
-function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],blade=-28,flip=1,farHand=[29,46],sway=0,tail={},arc=null,fade=0,maskOnly=false,below=false}){
+function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],blade=-28,flip=1,farHand=[29,46],farBlade=155,sway=0,tail={},arc=null,fade=0,maskOnly=false,below=false}){
  const c=new PixelCanvas(FW,FH,FW/2-CX,TOP,below?Infinity:GROUND),hipX=x*.4;
  if(maskOnly)c.map(30,GROUND-12,HEAD.slice(4));
  else{
   scarf(c,31+x,30+y,tail);
   const sx=31+x,sy=32+y,ex=mix(sx,farHand[0],.5)-2,ey=mix(sy,farHand[1],.5)+1;
-  c.limb(sx,sy,ex,ey,4,4,DARK,false);c.limb(ex,ey,...farHand,4,3,DARK,false);c.limb(mix(ex,farHand[0],.5),mix(ey,farHand[1],.5),mix(ex,farHand[0],.8),mix(ey,farHand[1],.8),4,4,DULL,false);c.rect(farHand[0]-2,farHand[1],4,3,'m');
+  c.limb(sx,sy,ex,ey,4,4,DARK,false);c.limb(ex,ey,...farHand,4,3,DARK,false);c.limb(mix(ex,farHand[0],.5),mix(ey,farHand[1],.5),mix(ex,farHand[0],.8),mix(ey,farHand[1],.8),4,4,DULL,false);if(WEAPON==='daggers')dagger(c,farHand[0],farHand[1]+1,farBlade,true);c.rect(farHand[0]-2,farHand[1],4,3,'m');
   leg(c,[33+hipX,48+y],far,false);leg(c,[40+hipX,48+y],near,true);
   c.map(28,32+y,TORSO,j=>x*(1-.6*j/8));c.map(28,40+y,KILT,j=>hipX+sway*j/9);c.map(28,29+y,COLLAR,()=>x);
   c.map(28+x+headX,13+y+headY,HEAD);
   c.rect(31+x,29+y,10,2,'C');c.rect(31+x,31+y,9,1,'t');c.rect(30+x,30+y,2,2,'c');
-  khopesh(c,hand[0],hand[1],blade,flip);
+  if(WEAPON==='daggers')dagger(c,hand[0],hand[1],blade);else khopesh(c,hand[0],hand[1],blade,flip);
   const ax=43+x,ay=34+y,raised=hand[1]<ay,bx=mix(ax,hand[0],.5)+(raised?3:-1),by=mix(ay,hand[1],.5)+(raised?1:2);
   c.limb(ax,ay,bx,by,5,5,SKIN,false);c.limb(bx,by,...hand,4,4,SKIN,false);c.limb(mix(bx,hand[0],.35),mix(by,hand[1],.35),mix(bx,hand[0],.7),mix(by,hand[1],.7),5,5,GOLD,false);
   c.rect(hand[0]-2,hand[1]-2,4,4,'N');c.rect(hand[0]-2,hand[1]+1,4,1,'n');
@@ -53,7 +57,7 @@ function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],bla
   for(let j=0;j<FH;j++)for(let i=0;i<FW;i++)if(c.a[j][i]&&!maskOnly){const r=noise(i>>1,j>>1);if(r<fade)c.a[j][i]=null;else if(r<fade+.2)c.a[j][i]='T';}
   for(let i=0;i<26;i++){const X=22+noise(i,1)*30,Y=58-noise(i,2)*(20+fade*38);c.px(X,Y,i%3?'T':'w');if(i%2)c.px(X,Y+1,'C');}
  }
- if(arc)slash(c,arc);
+ if(arc)[arc].flat().forEach(a=>slash(c,a));
  return c;
 }
 const TAU=Math.PI*2,AIR={near:[46,56],far:[29,58]};
@@ -122,9 +126,50 @@ const downLight=[
  {x:4,y:2,headX:1,headY:2,hand:[39,58],blade:112,farHand:[20,36],sway:2,tail:{slope:-.6,phase:2,length:22},arc:{...sweep,to:138,fading:true}},
  {x:3,y:1,headY:1,hand:[38,57],blade:125,farHand:[21,38],sway:2,tail:{slope:-.5,phase:3}},
  {x:2,hand:[48,50],blade:60,farHand:[22,40],tail:{slope:-.4,phase:4}}].map(f=>({...f,...under}));
-const ROWS=[idle,run,air,dodge,light1,light2,light3,heavy,...[light1,light2,light3,heavy].map(airborne),hurt,death,airDash,downLight];
+const KHOPESH=[light1,light2,light3,heavy,downLight];
+// Daggers: near hand, off hand, both hands crossing, a two-handed lunge, and a downward stab
+const cut={reach:32,thick:10};
+const stab1=[
+ {x:2,y:2,hand:[47,32],blade:-70,near:[47,62],far:[26,62],farHand:[35,44],farBlade:-25,tail:{slope:.45}},
+ {x:7,y:3,headX:1,hand:[58,37],blade:2,near:[52,62],far:[24,62],farHand:[31,42],farBlade:-35,sway:-2,tail:back,arc:{...cut,from:-34,to:26}},
+ {x:8,y:3,headX:1,hand:[57,42],blade:24,near:[52,62],far:[24,62],farHand:[32,41],farBlade:-40,sway:-3,tail:{...back,phase:1},arc:{...cut,from:-34,to:30,fading:true}},
+ {x:6,y:3,headX:1,hand:[53,44],blade:20,near:[51,62],far:[25,62],farHand:[34,41],farBlade:-40,sway:-1,tail:{slope:.3,phase:2}},
+ {x:4,y:2,hand:[50,42],blade:-10,near:[48,62],far:[26,62],farHand:[33,43],farBlade:-25,tail:{slope:.4,phase:3}}];
+const stab2=[
+ {x:5,y:3,headX:1,hand:[49,44],blade:-15,near:[50,62],far:[25,62],farHand:[40,47],farBlade:30,tail:{slope:.35}},
+ {x:9,y:3,headX:1,hand:[43,42],blade:-40,near:[53,62],far:[23,62],farHand:[59,37],farBlade:-4,sway:-3,tail:back,arc:{...cut,from:30,to:-24}},
+ {x:9,y:2,headX:1,hand:[42,41],blade:-45,near:[53,62],far:[23,62],farHand:[57,31],farBlade:-34,sway:-3,tail:{...back,phase:1},arc:{...cut,from:30,to:-28,fading:true}},
+ {x:6,y:2,headX:1,hand:[45,42],blade:-40,near:[51,62],far:[25,62],farHand:[48,33],farBlade:-40,sway:-1,tail:{slope:.3,phase:2}},
+ {x:3,y:1,hand:[49,42],blade:-30,near:[48,62],far:[26,62],farHand:[36,42],farBlade:-25,tail:{slope:.45,phase:3}}];
+const cross=[
+ {x:1,y:2,hand:[49,26],blade:-75,near:[47,62],farHand:[41,27],farBlade:-95,tail:{slope:.5}},
+ {x:-1,y:4,hand:[46,21],blade:-110,near:[47,62],far:[24,62],farHand:[37,24],farBlade:-125,tail:{slope:.6,phase:1}},
+ {x:10,y:6,headX:1,hand:[60,42],blade:18,near:[56,62],far:[21,62],farHand:[60,36],farBlade:-18,sway:-4,tail:{slope:.02,length:28},arc:[{reach:38,from:-40,to:30,thick:11},{reach:38,from:40,to:-30,thick:11}]},
+ {x:11,y:7,headX:1,hand:[58,48],blade:36,near:[56,62],far:[21,62],farHand:[58,33],farBlade:-34,sway:-5,tail:{slope:.05,length:28,phase:1},arc:[{reach:38,from:-40,to:34,thick:11,fading:true},{reach:38,from:40,to:-34,thick:11,fading:true}]},
+ {x:10,y:7,headX:1,headY:1,hand:[56,50],blade:30,near:[55,62],far:[21,62],farHand:[52,36],farBlade:-25,sway:-3,tail:{slope:.25,phase:2}},
+ {x:7,y:5,headX:1,hand:[54,48],blade:14,near:[53,62],far:[23,62],farHand:[42,42],farBlade:-20,sway:-1,tail:{slope:.4,phase:3}},
+ {x:3,y:2,hand:[52,44],blade:-10,near:[48,62],far:[26,62],farHand:[32,45],tail:{slope:.5,phase:4}}];
+const lunge=[
+ {x:3,y:7,hand:[42,44],blade:-8,near:[50,62],far:[24,62],farHand:[34,45],farBlade:-8,tail:{slope:.3}},
+ {x:8,y:9,headX:1,hand:[41,46],blade:-4,near:[54,62],far:[20,62],farHand:[35,47],farBlade:-4,sway:-3,tail:{slope:.05,length:28,phase:1}},
+ {x:11,y:9,headX:2,hand:[46,45],blade:0,near:[57,62],far:[17,62],farHand:[42,46],farBlade:0,sway:-5,tail:{slope:-.05,length:32,phase:2}},
+ {x:15,y:9,headX:2,hand:[64,42],blade:0,near:[60,62],far:[15,62],farHand:[64,37],farBlade:0,sway:-6,tail:{slope:-.08,length:34,wave:1},arc:{reach:43,from:-15,to:15,thick:22,py:40}},
+ {x:15,y:10,headX:2,hand:[64,43],blade:2,near:[60,62],far:[15,62],farHand:[63,38],farBlade:-2,sway:-6,tail:{slope:-.05,length:34,phase:1},arc:{reach:43,from:-15,to:18,thick:22,py:40,fading:true}},
+ {x:14,y:10,headX:2,headY:1,hand:[61,46],blade:8,near:[59,62],far:[17,62],farHand:[57,42],farBlade:4,sway:-4,tail:{slope:.15,phase:2}},
+ {x:10,y:8,headX:1,headY:1,hand:[57,47],blade:6,near:[55,62],far:[21,62],farHand:[46,45],farBlade:0,sway:-2,tail:{slope:.35,phase:3}},
+ {x:4,y:4,headX:1,hand:[53,45],blade:-8,near:[49,62],far:[25,62],farHand:[33,47],tail:{slope:.5,phase:4}}];
+const point={px:38,py:48,R:33,from:60,to:122,thick:15};
+const downStab=[
+ {x:2,y:-2,hand:[51,34],blade:60,farHand:[33,32],farBlade:70,tail:{slope:-.3,length:20}},
+ {x:4,y:3,headX:1,headY:2,hand:[46,58],blade:86,farHand:[36,57],farBlade:94,sway:1,tail:{slope:-.6,phase:1,length:22},arc:point},
+ {x:4,y:3,headX:1,headY:2,hand:[45,59],blade:90,farHand:[36,58],farBlade:92,sway:2,tail:{slope:-.6,phase:2,length:22},arc:{...point,fading:true}},
+ {x:3,y:1,headY:1,hand:[46,54],blade:80,farHand:[34,52],farBlade:96,sway:2,tail:{slope:-.5,phase:3}},
+ {x:2,hand:[49,48],blade:40,farHand:[30,46],farBlade:60,tail:{slope:-.4,phase:4}}].map(f=>({...f,...under}));
+const DAGGERS=[stab1,stab2,cross,lunge,downStab];
+const [first,second,third,strong,down]=WEAPON==='daggers'?DAGGERS:KHOPESH;
+const ROWS=[idle,run,air,dodge,first,second,third,strong,...[first,second,third,strong].map(airborne),hurt,death,airDash,down];
 const sheet=new PixelCanvas(FW*COLS,FH*ROWS.length);
 ROWS.forEach((frames,r)=>frames.forEach((p,i)=>sheet.stamp(draw(p),i*FW,r*FH)));
-sheet.save(process.argv[2]);
-if(process.argv[3])sheet.save(process.argv[3],{scale:2,background:'2a2420'});
+sheet.save(process.argv[3]);
+if(process.argv[4])sheet.save(process.argv[4],{scale:2,background:'2a2420'});
 console.log('rows',ROWS.length,'frames',ROWS.map(r=>r.length).join(','),'total',ROWS.flat().length);

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_data")
-god = "Sekhmet"
+title = "Sekhmet"
 description = "After a dodge, your next heavy attack hits 50% harder and staggers any enemy."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")

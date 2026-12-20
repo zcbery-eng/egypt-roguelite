@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hos7s4g4s5l4"
-path="res://.godot/imported/card.png-1858723bce9f6c4486fb5eda6cbc66c0.ctex"
+uid="uid://5rreccdl7jym"
+path="res://.godot/imported/icon.png-64523397c1981e1749bbd541177fb205.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://blessings/card.png"
-dest_files=["res://.godot/imported/card.png-1858723bce9f6c4486fb5eda6cbc66c0.ctex"]
+source_file="res://weapons/khopesh/icon.png"
+dest_files=["res://.godot/imported/icon.png-64523397c1981e1749bbd541177fb205.ctex"]
 
 [params]
 

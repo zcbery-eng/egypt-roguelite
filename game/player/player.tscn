@@ -11,7 +11,6 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder/land.wav" id="9_land"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/dodge.wav" id="10_dodge"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/player_hurt.wav" id="11_hurt"]
-[ext_resource type="Texture2D" path="res://player/player.png" id="12_sheet"]
 [ext_resource type="Script" path="res://player/player_visual.gd" id="13_visual"]
 [ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="14_flash"]
 [ext_resource type="Script" path="res://player/player_dodge.gd" id="15_dodge"]
@@ -39,7 +38,6 @@ texture_filter = 1
 material = SubResource("flash")
 position = Vector2(0, -81)
 scale = Vector2(3, 3)
-texture = ExtResource("12_sheet")
 hframes = 8
 vframes = 16
 script = ExtResource("13_visual")

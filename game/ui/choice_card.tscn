@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://blessings/blessing_card.gd" id="1_card"]
-[ext_resource type="Texture2D" path="res://blessings/card.png" id="2_frame"]
+[ext_resource type="Script" path="res://ui/choice_card.gd" id="1_card"]
+[ext_resource type="Texture2D" path="res://ui/card.png" id="2_frame"]
 
-[node name="BlessingCard" type="Control"]
+[node name="ChoiceCard" type="Control"]
 custom_minimum_size = Vector2(360, 450)
 offset_right = 360.0
 offset_bottom = 450.0
@@ -21,7 +21,7 @@ texture_filter = 1
 position = Vector2(180, 116)
 scale = Vector2(6, 6)
 
-[node name="GodLabel" type="Label" parent="."]
+[node name="TitleLabel" type="Label" parent="."]
 offset_left = 24.0
 offset_top = 188.0
 offset_right = 336.0

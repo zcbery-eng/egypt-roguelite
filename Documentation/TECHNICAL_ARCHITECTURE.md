@@ -51,7 +51,7 @@ egypt-roguelite/
 └── game/                Godot project root (res://)
     ├── project.godot
     ├── run/             The run: main scene, room order, transitions, results
-    ├── blessings/       Rewards: choice screen, shared scripts, one folder per god
+    ├── blessings/       Rewards: shared scripts, one folder per god
     ├── player/          Player scene, movement and attack scripts
     ├── combat/          Shared health, hitbox, hurtbox and attack data
     ├── weapons/         Weapon data, one folder per weapon
@@ -59,7 +59,7 @@ egypt-roguelite/
     ├── camera/          Follow camera, placed under the player in each level
     ├── hazards/         Traps
     ├── audio/           Sound playback and placeholder sounds
-    ├── ui/              Health bars and the player's display
+    ├── ui/              Health bars, the player's display and the card choice screen
     ├── tests/           Automated checks. Left out of builds.
     └── levels/
         ├── shared/      Room script and pieces used by several levels
@@ -154,6 +154,10 @@ The architecture should eventually support:
 ### Current Implementation
 
 - `WeaponData` holds a weapon's light combo (any number of attacks, in order), its heavy attack and an optional downward light attack. `AttackData` holds one attack's damage, timing, reach, forward step, knockback, hit-stop, and when a dodge or another attack can interrupt it. Both are read-only; never store run or swing state in them.
+- Each weapon also has a `player_sheet`: the whole player drawn holding it. All sheets share the same rows and frame counts, so `PlayerVisual` only swaps the texture. Change weapons with `PlayerCombat.equip()`.
+- To add a weapon, create its `.tres` and sheet, then add it to `weapons` in `run.tscn`. The choice screen fits three.
+- `CardChoice` (`ui/card_choice.gd`) offers any `CardData`: a title, text and icon. `WeaponData` and `BlessingData` both extend it.
+- A run starts with a weapon choice. Set `start_weapon` on `Run` to skip it while testing.
 - `Player` decides when an attack may start or be interrupted. `PlayerCombat` runs the attack.
 - `PlayerVisual` shows the player's sprite frames. It only reads from `Player` and `PlayerCombat` and never affects them. `AttackData.animation` names the animation an attack uses; a new name must be added to `PlayerVisual.ATTACKS`.
 - `Hitbox` hits each `Hurtbox` once per swing, and `Hurtbox` passes damage to `Health`. Enemies should reuse all three.
@@ -238,7 +242,7 @@ Procedural generation is not part of the first prototype.
 - Room order is the `rooms` list on `Run`: antechamber, tomb, burial chamber. Set `start_room` to try a later room, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
 - Defeating every enemy in a room, except the last room, earns a choice of three blessings at its exit. Nothing is offered otherwise.
-- `BlessingData` is a read-only card: god, text, icon, and a heal or an effect. `BlessingSet`, on the player, holds the ones gathered in this run.
+- `BlessingData` is a read-only card with a heal or an effect. Its title is the god's name. `BlessingSet`, on the player, holds the ones gathered in this run.
 - A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `Hurtbox.blocks_left`, `Health.heal()`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.
 - To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
 - Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the last room. If the room order changes, swap them. Milestone 13 (random order) will need `Run` to choose instead.

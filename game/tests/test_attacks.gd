@@ -170,7 +170,7 @@ func run() -> void:
 	await ticks(140)
 	check("defeated dummy recovers", hp("DummySingle") == 100, str(hp("DummySingle")))
 	var res: WeaponData = load("res://weapons/khopesh/khopesh.tres")
-	check("weapon data unchanged", res.light_combo[0].damage == 10 and res.heavy_attack.damage == 25, res.display_name)
+	check("weapon data unchanged", res.light_combo[0].damage == 10 and res.heavy_attack.damage == 25, res.title)
 	# Real device events
 	for c: Array in [[KEY_J, 0, 0, 90], [KEY_K, 0, 0, 75], [0, MOUSE_BUTTON_LEFT, 0, 90], [0, MOUSE_BUTTON_RIGHT, 0, 75], [0, 0, JOY_BUTTON_X, 90], [0, 0, JOY_BUTTON_Y, 75]]:
 		await reset(600)

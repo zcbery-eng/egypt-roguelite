@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="2_weapon"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="3_swing_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="4_swing_heavy"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="5_hit_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="6_hit_heavy"]
+[ext_resource type="Texture2D" path="res://player/player_daggers.png" id="7_sheet"]
+[ext_resource type="Texture2D" path="res://weapons/daggers/icon.png" id="8_icon"]
+
+[sub_resource type="Resource" id="near_cut"]
+resource_name = "Near Cut"
+script = ExtResource("1_attack")
+damage = 7
+windup = 0.05
+active = 0.07
+recovery = 0.14
+dodge_cancel_delay = 0.0
+chain_delay = 0.02
+hitbox_size = Vector2(80, 90)
+hitbox_offset = Vector2(56, -65)
+step_distance = 14.0
+knockback = Vector2(120, 0)
+hit_stop = 0.03
+animation = &"light_1"
+screen_shake = 2.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="off_cut"]
+resource_name = "Off-hand Cut"
+script = ExtResource("1_attack")
+damage = 7
+windup = 0.05
+active = 0.07
+recovery = 0.14
+dodge_cancel_delay = 0.0
+chain_delay = 0.02
+hitbox_size = Vector2(80, 90)
+hitbox_offset = Vector2(56, -65)
+step_distance = 14.0
+knockback = Vector2(120, 0)
+hit_stop = 0.03
+animation = &"light_2"
+screen_shake = 2.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="cross_cut"]
+resource_name = "Cross Cut (finisher)"
+script = ExtResource("1_attack")
+damage = 15
+windup = 0.09
+active = 0.08
+recovery = 0.24
+dodge_cancel_delay = 0.05
+chain_delay = 0.24
+hitbox_size = Vector2(98, 110)
+hitbox_offset = Vector2(65, -65)
+step_distance = 20.0
+knockback = Vector2(360, -100)
+hit_stop = 0.07
+animation = &"light_3"
+screen_shake = 6.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+stagger_power = 2
+
+[sub_resource type="Resource" id="lunge"]
+resource_name = "Lunge"
+script = ExtResource("1_attack")
+damage = 18
+windup = 0.18
+active = 0.1
+recovery = 0.32
+dodge_cancel_delay = 0.1
+chain_delay = 0.32
+hitbox_size = Vector2(110, 80)
+hitbox_offset = Vector2(75, -55)
+step_distance = 90.0
+knockback = Vector2(450, -180)
+hit_stop = 0.08
+animation = &"heavy"
+screen_shake = 8.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+stagger_power = 2
+
+[sub_resource type="Resource" id="down_stab"]
+resource_name = "Down Stab"
+script = ExtResource("1_attack")
+damage = 8
+windup = 0.06
+active = 0.14
+recovery = 0.12
+dodge_cancel_delay = 0.0
+chain_delay = 0.02
+hitbox_size = Vector2(90, 80)
+hitbox_offset = Vector2(6, 16)
+step_distance = 0.0
+knockback = Vector2(160, 0)
+hit_stop = 0.04
+animation = &"down_light"
+screen_shake = 2.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[resource]
+script = ExtResource("2_weapon")
+title = "Dual Daggers"
+description = "Short reach and a fast five-hit flurry. The heavy attack lunges forward."
+icon = ExtResource("8_icon")
+player_sheet = ExtResource("7_sheet")
+light_combo = Array[ExtResource("1_attack")]([SubResource("near_cut"), SubResource("off_cut"), SubResource("near_cut"), SubResource("off_cut"), SubResource("cross_cut")])
+heavy_attack = SubResource("lunge")
+down_attack = SubResource("down_stab")

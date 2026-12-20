@@ -6,7 +6,7 @@ const ST := Enemy.State
 var p: Player
 var r: Run
 var w: Enemy
-var choice: BlessingChoice
+var choice: CardChoice
 var blessings: BlessingSet
 var enemy_hit: AttackData
 
@@ -16,7 +16,7 @@ func start(god: String = "", room_index: int = 0) -> void:
 	r = open_run(room_index)
 	await ticks(3)
 	p = r.get_node("Player")
-	choice = r.get_node("BlessingChoice")
+	choice = r.get_node("CardChoice")
 	blessings = r.get_node("Player/Blessings")
 	w = r.room.get_node("Enemies").get_child(0)
 	if room_index == 0:
@@ -134,8 +134,9 @@ func check_choice() -> void:
 	defeat_all()
 	check("clearing the room is announced", was_hidden and notice.visible, notice.text)
 	check("clearing the room earns a choice", await leave() and paused, "ok")
-	var offered: Array[BlessingData] = choice._options.duplicate()
-	var names: Array = offered.map(func(b: BlessingData) -> String: return b.god)
+	var offered: Array[BlessingData] = []
+	offered.assign(choice._options)
+	var names: Array = offered.map(func(b: BlessingData) -> String: return b.title)
 	check("the notice makes way for the choice", not notice.visible, "ok")
 	check("three different blessings, no healing at full health", offered.size() == 3 and names.all(func(n: String) -> bool: return names.count(n) == 1 and n != "Isis"), str(names))
 	await tap("jump")
@@ -152,7 +153,7 @@ func check_choice() -> void:
 	check("left wraps around to the last card", choice._selected == 2, str(choice._selected))
 	await tap("jump")
 	check("play continues in the next room", await wait_for_room(1) and not choice.visible, "ok")
-	check("the selected blessing is received", blessings.owned.size() == 1 and blessings.owned[0] == offered[2], blessings.owned[0].god)
+	check("the selected blessing is received", blessings.owned.size() == 1 and blessings.owned[0] == offered[2], blessings.owned[0].title)
 	check("its medallion is shown", r.get_node("PlayerHud/BlessingIcons").get_child_count() == 1, "ok")
 	check("accepting does not also jump", p.is_on_floor(), str(p.position.y))
 
@@ -162,7 +163,7 @@ func check_choice() -> void:
 	await leave()
 	check("owned blessings are not offered again", blessings.owned[0] not in choice._options and choice._options.size() == 3, "ok")
 	await ticks(30)
-	var card: BlessingCard = choice.get_node("Card2")
+	var card: ChoiceCard = choice.get_node("Card2")
 	var expected: BlessingData = choice._options[1]
 	for pressed: bool in [true, false]:
 		var click := InputEventMouseButton.new()
@@ -171,7 +172,7 @@ func check_choice() -> void:
 		click.position = card.get_global_rect().get_center()
 		click.global_position = click.position
 		root.push_input(click, true)
-	check("clicking a card picks it", await wait_for_room(2) and expected in blessings.owned, expected.god)
+	check("clicking a card picks it", await wait_for_room(2) and expected in blessings.owned, expected.title)
 	var isis: BlessingData = load("res://blessings/isis/isis.tres")
 	p.health.take_damage(10)
 	check("healing can be offered when hurt", blessings.can_offer(isis) or isis in blessings.owned, "ok")

@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: approved. Milestones 9 to 11 are built. Milestone 11 needs to be played by hand.
+Status: approved. Milestones 9 to 12 are built. Milestone 12 needs to be played by hand.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -45,7 +45,7 @@ Each milestone is playable and evaluated before the next begins.
 - Share code between enemies only where both really need it.
 - Done when mixed groups make players change tactics.
 
-### Milestone 12: Second Weapon
+### Milestone 12: Second Weapon (built, being evaluated)
 - One weapon with a clearly different rhythm from the khopesh, such as dual daggers.
 - Done when testers disagree about which weapon is better.
 
@@ -85,6 +85,7 @@ These depend on runs being fun first:
 - Rewards are blessings from Egyptian gods. Healing is one of them, so it is only sometimes offered.
 - First six: Sekhmet, Horus, Set, Sobek, Anubis and Isis.
 - The second enemy is a scarab swarm.
+- The second weapon is dual daggers. The player chooses a weapon at the start of each run.
 - Touching an enemy does half of its attack damage, unless it is staggered.
 - Warriors follow the player down to lower floors. Swarms do not.
 
@@ -92,6 +93,4 @@ These depend on runs being fun first:
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
-| Which weapon is second? | Milestone 12 | Dual daggers |
-| How does the player get the second weapon? | Milestone 12 | Choose at the start of a run |
 | Who is the guardian? | Milestone 14 | An animated sarcophagus, saving the gods for later regions |

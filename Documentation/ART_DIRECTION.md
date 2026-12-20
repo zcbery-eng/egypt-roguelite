@@ -79,7 +79,7 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 - A faded player cannot be hit.
 - Undead collapse into linen and sand. The player dissolves into spirit light and leaves the mask behind.
 
-The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagger and 5 death frames. The player has 76 frames; every attack also has an airborne version.
+The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagger and 5 death frames. The player has 76 frames; every attack also has an airborne version. Each weapon has its own player sheet with the same rows and frame counts.
 
 ## 5. FILES
 
@@ -90,7 +90,9 @@ The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagg
 ```text
 node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warrior.png
 node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
-node Assets/pixel_art/player.js game/player/player.png
+node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
+node Assets/pixel_art/player.js daggers game/player/player_daggers.png
+node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png
 ```

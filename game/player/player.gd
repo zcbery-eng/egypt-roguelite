@@ -17,6 +17,8 @@ enum State { MOVE, DODGE, AIR_DASH, ATTACK, HURT, DEAD }
 
 ## Slower landings, such as stepping off a low ledge, make no sound.
 const MIN_LANDING_SPEED: float = 500.0
+## How near an attack may bring the player to an enemy, from center to its edge.
+const ENEMY_GAP: float = 36.0
 const ONE_WAY_PLATFORM_LAYER: int = 2
 ## How long one-way platforms are ignored after dropping through one.
 const DROP_THROUGH_TIME: float = 0.15
@@ -234,7 +236,9 @@ func _start_attack() -> void:
 
 ## Keeps an attack's own movement from running into the enemy it is aimed at.
 func _stop_before_enemy() -> void:
-	if velocity.x * _facing > 0.0 and combat.is_enemy_ahead(_facing):
+	# Looks one tick ahead, so fast lunges stop in time too.
+	var distance: float = ENEMY_GAP + absf(velocity.x) * get_physics_process_delta_time()
+	if velocity.x * _facing > 0.0 and combat.is_enemy_ahead(_facing, distance):
 		velocity.x = 0.0
 
 
