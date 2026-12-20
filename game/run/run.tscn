@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://levels/tomb/antechamber.tscn" id="2_antechamber"]
 [ext_resource type="PackedScene" path="res://levels/tomb/tomb.tscn" id="3_tomb"]
 [ext_resource type="PackedScene" path="res://levels/tomb/burial_chamber.tscn" id="4_burial"]
+[ext_resource type="PackedScene" path="res://levels/tomb/trap_hall.tscn" id="trap_hall"]
+[ext_resource type="PackedScene" path="res://levels/tomb/shaft.tscn" id="shaft"]
+[ext_resource type="PackedScene" path="res://levels/tomb/arena.tscn" id="arena"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="6_camera"]
 [ext_resource type="PackedScene" path="res://ui/player_hud.tscn" id="7_hud"]
@@ -23,7 +26,9 @@
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
-rooms = Array[PackedScene]([ExtResource("2_antechamber"), ExtResource("3_tomb"), ExtResource("4_burial")])
+first_room = ExtResource("2_antechamber")
+middle_rooms = Array[PackedScene]([ExtResource("trap_hall"), ExtResource("shaft"), ExtResource("3_tomb"), ExtResource("arena")])
+last_room = ExtResource("4_burial")
 weapons = Array[ExtResource("12_weapon")]([ExtResource("khopesh"), ExtResource("daggers")])
 blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis")])
 

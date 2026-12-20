@@ -14,8 +14,16 @@ const CHOICE_FADE_IN_TIME: float = 0.25
 const DEATH_DELAY: float = 2.0
 const RESULT_TIME: float = 4.0
 
-## Rooms in the order they are played.
-@export var rooms: Array[PackedScene] = []
+## Always the first room.
+@export var first_room: PackedScene
+## Rooms that can come in between, easiest first. A run keeps their order.
+@export var middle_rooms: Array[PackedScene] = []
+## How many middle rooms a run uses.
+@export var middle_count: int = 2
+## Always the last room.
+@export var last_room: PackedScene
+## Plays exactly these rooms instead of choosing. For testing; empty is normal.
+@export var fixed_rooms: Array[PackedScene] = []
 ## Weapons to choose from at the start. Up to three.
 @export var weapons: Array[WeaponData] = []
 ## Every blessing that can be offered.
@@ -28,6 +36,8 @@ const RESULT_TIME: float = 4.0
 ## Remembered between runs, so trying again takes one press.
 static var _last_weapon: int = 0
 
+## This run's rooms, in the order they are played.
+var rooms: Array[PackedScene] = []
 var room: Room
 var _room_index: int = 0
 var _elapsed: float = 0.0
@@ -47,6 +57,7 @@ var _is_locked: bool = false
 
 func _ready() -> void:
 	_player.died.connect(_on_player_died)
+	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
 	_open_room(start_room)
 	if start_weapon >= 0:
 		_player.combat.equip(weapons[start_weapon])
@@ -61,6 +72,19 @@ func _physics_process(delta: float) -> void:
 
 func get_room_index() -> int:
 	return _room_index
+
+
+## The first room, some middle rooms at random from easiest to hardest, and the last.
+func _pick_rooms() -> Array[PackedScene]:
+	var picks: Array = range(middle_rooms.size())
+	picks.shuffle()
+	picks = picks.slice(0, mini(middle_count, picks.size()))
+	picks.sort()
+	var picked: Array[PackedScene] = [first_room]
+	for index: int in picks:
+		picked.append(middle_rooms[index])
+	picked.append(last_room)
+	return picked
 
 
 func _choose_weapon() -> void:

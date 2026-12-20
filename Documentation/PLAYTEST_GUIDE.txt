@@ -1,7 +1,7 @@
 EGYPTIAN ROGUELITE - PLAYTEST
 
-Thank you for testing! This is an early prototype with three rooms.
-It should take about 10 minutes.
+Thank you for testing! This is an early prototype. A run has four rooms, and the two in the
+middle change from run to run. It should take about 15 minutes.
 
 STARTING
 Double-click EgyptRoguelite.exe. It opens in full screen.

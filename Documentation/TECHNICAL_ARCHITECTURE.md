@@ -241,6 +241,10 @@ Procedural generation is not part of the first prototype.
 - Dying, or leaving the last room, reloads the run scene. That discards all run data.
 - Room order is the `rooms` list on `Run`: antechamber, tomb, burial chamber. Set `start_room` to try a later room, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
+- `Run` builds each run from `first_room`, `middle_count` rooms picked from `middle_rooms`, and `last_room`. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
+- The trap hall, shaft and arena are written by a layout script rather than by hand, so their scenes have short generated IDs. Editing them in Godot is fine.
+- `test_rooms.gd` walks each middle room from entrance to exit. Give a new room a route there.
+- Rooms may put their exits in the same spot. On the first tick after a room change the new exit can report the player from where they left the old room, so `Room` asks physics afresh before counting the exit as reached.
 - Defeating every enemy in a room, except the last room, earns a choice of three blessings at its exit. Nothing is offered otherwise.
 - `BlessingData` is a read-only card with a heal or an effect. Its title is the god's name. `BlessingSet`, on the player, holds the ones gathered in this run.
 - A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `Hurtbox.blocks_left`, `Health.heal()`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.

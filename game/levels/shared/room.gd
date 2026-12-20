@@ -47,5 +47,21 @@ func _on_enemy_died() -> void:
 		cleared.emit()
 
 
-func _on_exit_entered(_body: Node2D) -> void:
-	exit_reached.emit()
+func _on_exit_entered(body: Node2D) -> void:
+	if _is_in_exit(body):
+		exit_reached.emit()
+
+
+# Asks physics afresh. Rooms change while paused, and on the first tick after,
+# the exit can report the player from where they left the previous room. Rooms
+# may share an exit spot, so that would end the new room at once.
+func _is_in_exit(body: Node2D) -> bool:
+	var shape: CollisionShape2D = $Exit/CollisionShape2D
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape.shape
+	query.transform = shape.global_transform
+	query.collision_mask = _exit.collision_mask
+	for hit: Dictionary in get_world_2d().direct_space_state.intersect_shape(query):
+		if hit.collider == body:
+			return true
+	return false

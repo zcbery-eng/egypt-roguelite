@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: approved. Milestones 9 to 12 are built. Milestone 12 needs to be played by hand.
+Status: approved. Milestones 9 to 13 are built. Milestone 13 needs to be played by hand.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -49,7 +49,7 @@ Each milestone is playable and evaluated before the next begins.
 - One weapon with a clearly different rhythm from the khopesh, such as dual daggers.
 - Done when testers disagree about which weapon is better.
 
-### Milestone 13: Varied Runs
+### Milestone 13: Varied Runs (built, being evaluated)
 - A pool of about six handcrafted rooms. Each run picks some of them in a random order, with harder rooms later.
 - Simple ordering only. Branching maps and secret rooms come later.
 - Done when every possible order can be completed.
@@ -86,6 +86,7 @@ These depend on runs being fun first:
 - First six: Sekhmet, Horus, Set, Sobek, Anubis and Isis.
 - The second enemy is a scarab swarm.
 - The second weapon is dual daggers. The player chooses a weapon at the start of each run.
+- A run is the antechamber, two of four middle rooms in rising difficulty, then the burial chamber. The middle rooms are the trap hall, the shaft, the tomb and the arena.
 - Touching an enemy does half of its attack damage, unless it is staggered.
 - Warriors follow the player down to lower floors. Swarms do not.
 

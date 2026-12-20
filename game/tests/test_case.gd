@@ -44,9 +44,10 @@ func release() -> void:
 		Input.action_release(action)
 
 
-## Starts a run in the given room: 0 antechamber, 1 tomb, 2 burial chamber.
+## Starts a run in the given room. Unless rooms are given, the run is always the
+## antechamber, the tomb and the burial chamber: 0, 1 and 2.
 ## Weapons: 0 khopesh, 1 daggers, -1 shows the choice.
-func open_run(room_index: int = 0, weapon_index: int = 0) -> Run:
+func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] = []) -> Run:
 	release()
 	paused = false
 	if current_scene != null:
@@ -54,6 +55,8 @@ func open_run(room_index: int = 0, weapon_index: int = 0) -> Run:
 	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	new_run.start_room = room_index
 	new_run.start_weapon = weapon_index
+	for name: String in (rooms if not rooms.is_empty() else ["antechamber", "tomb", "burial_chamber"]):
+		new_run.fixed_rooms.append(load("res://levels/tomb/%s.tscn" % name))
 	root.add_child(new_run)
 	current_scene = new_run
 	return new_run
