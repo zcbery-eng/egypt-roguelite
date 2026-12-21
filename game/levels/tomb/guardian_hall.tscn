@@ -1,0 +1,225 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/shared/room.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/back_wall.png" id="r2"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/painting_weighing.png" id="r3"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/painting_sun.png" id="r4"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/column_tall.png" id="r5"]
+[ext_resource type="PackedScene" path="res://levels/tomb/torch.tscn" id="r6"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/floor.png" id="r7"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/wall.png" id="r8"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/ceiling.png" id="r9"]
+[ext_resource type="PackedScene" path="res://levels/shared/one_way_platform.tscn" id="r10"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/doorway_shut.png" id="r11"]
+[ext_resource type="PackedScene" path="res://levels/tomb/portal_doorway.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://enemies/tomb_guardian/tomb_guardian.tscn" id="r13"]
+
+[sub_resource type="RectangleShape2D" id="shape_Floor"]
+size = Vector2(2880, 120)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_RightWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_Ceiling"]
+size = Vector2(2688, 96)
+
+[sub_resource type="RectangleShape2D" id="shape_Exit"]
+size = Vector2(80, 180)
+
+[node name="GuardianHall" type="Node2D"]
+script = ExtResource("r1")
+bounds = Rect2i(0, 0, 2880, 1080)
+sealed_until_cleared = true
+
+[node name="Background" type="Node2D" parent="."]
+
+
+[node name="Border" type="Polygon2D" parent="Background"]
+color = Color(0.2, 0.153, 0.11, 1)
+polygon = PackedVector2Array(-64, -64, 2944, -64, 2944, 1144, -64, 1144)
+
+[node name="Wall" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 360)
+
+[node name="Painting1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(600, 250)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Painting2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1260, 200)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Painting3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1960, 250)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Column1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(406, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Column2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1006, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Column3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1700, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Column4" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(2380, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Torch1" parent="Background" instance=ExtResource("r6")]
+position = Vector2(760, 560)
+
+[node name="Torch2" parent="Background" instance=ExtResource("r6")]
+position = Vector2(1400, 500)
+
+[node name="Torch3" parent="Background" instance=ExtResource("r6")]
+position = Vector2(2060, 560)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 960)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(1440, 60)
+shape = SubResource("shape_Floor")
+
+[node name="Visual" type="Sprite2D" parent="Floor"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 40)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_LeftWall")
+
+[node name="Visual" type="Sprite2D" parent="LeftWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2784, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_RightWall")
+
+[node name="Visual" type="Sprite2D" parent="RightWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r8")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(96, 18)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2(1344, 48)
+shape = SubResource("shape_Ceiling")
+
+[node name="Visual" type="Sprite2D" parent="Ceiling"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r9")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 896, 32)
+
+[node name="LedgeLeft" parent="." instance=ExtResource("r10")]
+position = Vector2(420, 700)
+
+[node name="LedgeRight" parent="." instance=ExtResource("r10")]
+position = Vector2(2200, 700)
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(240, 960)
+
+[node name="Doorway" type="Sprite2D" parent="Entrance"]
+texture_filter = 1
+position = Vector2(-78, -222)
+scale = Vector2(3, 3)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(2640, 960)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+position = Vector2(0, -90)
+shape = SubResource("shape_Exit")
+
+[node name="Doorway" parent="Exit" instance=ExtResource("r12")]
+position = Vector2(-78, -222)
+
+[node name="Seal" type="Sprite2D" parent="Exit"]
+texture_filter = 1
+position = Vector2(-78, -222)
+scale = Vector2(3, 3)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Enemies" type="Node2D" parent="."]
+
+
+[node name="Guardian" parent="Enemies" instance=ExtResource("r13")]
+position = Vector2(1800, 960)

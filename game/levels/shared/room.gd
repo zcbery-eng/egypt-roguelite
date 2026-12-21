@@ -9,10 +9,15 @@ signal enemy_defeated
 ## Every enemy has been defeated.
 signal cleared
 
+const SEAL_FADE_TIME: float = 0.8
+
 ## The area the camera may show. At least 1920x1080.
 @export var bounds: Rect2i = Rect2i(0, 0, 1920, 1080)
 ## Direction the player faces on arrival. 1.0 is right, -1.0 is left.
 @export var entrance_facing: float = 1.0
+## The exit opens only once every enemy is defeated. Its Seal node, if any,
+## covers the doorway until then.
+@export var sealed_until_cleared: bool = false
 
 var _enemies_left: int = 0
 
@@ -23,9 +28,12 @@ var _enemies_left: int = 0
 
 func _ready() -> void:
 	_exit.body_entered.connect(_on_exit_entered)
-	for enemy: Enemy in _enemies.get_children():
+	# Anything here with a died signal counts, bosses included.
+	for enemy: Node in _enemies.get_children():
 		_enemies_left += 1
 		enemy.died.connect(_on_enemy_died)
+	if _exit.has_node("Seal"):
+		(_exit.get_node("Seal") as CanvasItem).visible = is_sealed()
 
 
 func get_entrance_position() -> Vector2:
@@ -40,16 +48,31 @@ func is_cleared() -> bool:
 	return _enemies_left == 0
 
 
+func is_sealed() -> bool:
+	return sealed_until_cleared and not is_cleared()
+
+
 func _on_enemy_died() -> void:
 	_enemies_left -= 1
 	enemy_defeated.emit()
 	if is_cleared():
 		cleared.emit()
+		if sealed_until_cleared:
+			_unseal()
 
 
 func _on_exit_entered(body: Node2D) -> void:
-	if _is_in_exit(body):
+	if _is_in_exit(body) and not is_sealed():
 		exit_reached.emit()
+
+
+func _unseal() -> void:
+	if _exit.has_node("Seal"):
+		var seal: CanvasItem = _exit.get_node("Seal")
+		create_tween().tween_property(seal, "modulate:a", 0.0, SEAL_FADE_TIME)
+	# Someone already standing in the doorway goes through.
+	for body: Node2D in _exit.get_overlapping_bodies():
+		_on_exit_entered(body)
 
 
 # Asks physics afresh. Rooms change while paused, and on the first tick after,

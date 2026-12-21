@@ -49,9 +49,9 @@ func check_order() -> void:
 	for i in 300:
 		var picked: Array[PackedScene] = run_scene._pick_rooms()
 		var middle: Array = picked.slice(1, 3).map(func(r: PackedScene) -> int: return run_scene.middle_rooms.find(r))
-		is_valid = is_valid and picked.size() == 4 and picked[0] == run_scene.first_room and picked[3] == run_scene.last_room and middle[0] < middle[1]
+		is_valid = is_valid and picked.size() == 5 and picked[0] == run_scene.first_room and picked.slice(3) == run_scene.last_rooms and middle[0] < middle[1]
 		seen[middle] = true
-	check("every run: antechamber, two rooms in rising difficulty, burial chamber", is_valid, "ok")
+	check("every run: antechamber, two rooms in rising difficulty, burial chamber, guardian's hall", is_valid, "ok")
 	check("all six pairs of middle rooms happen", seen.size() == 6, str(seen.keys()))
 	# A real run, as the game starts it
 	var normal: Run = (load("res://run/run.tscn") as PackedScene).instantiate()
@@ -60,7 +60,7 @@ func check_order() -> void:
 	current_scene.free()
 	current_scene = normal
 	await ticks(3)
-	check("a normal run has four rooms", normal.rooms.size() == 4 and normal.get_room_index() == 0, str(normal.rooms.size()))
+	check("a normal run has five rooms", normal.rooms.size() == 5 and normal.get_room_index() == 0, str(normal.rooms.size()))
 
 
 func check_room(room_name: String) -> void:

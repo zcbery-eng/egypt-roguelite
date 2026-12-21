@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: approved. Milestones 9 to 13 are built. Milestone 13 needs to be played by hand.
+Status: approved. Milestones 9 to 14 are built. Milestone 14 needs to be played by hand, then Stage 2 is evaluated.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -54,7 +54,7 @@ Each milestone is playable and evaluated before the next begins.
 - Simple ordering only. Branching maps and secret rooms come later.
 - Done when every possible order can be completed.
 
-### Milestone 14: Tomb Guardian
+### Milestone 14: Tomb Guardian (built, being evaluated)
 - One boss with a few readable attacks and a second phase, ending the run.
 - Done when players lose to it, understand why, and try again.
 
@@ -89,9 +89,10 @@ These depend on runs being fun first:
 - A run is the antechamber, two of four middle rooms in rising difficulty, then the burial chamber. The middle rooms are the trap hall, the shaft, the tomb and the arena.
 - Touching an enemy does half of its attack damage, unless it is staggered.
 - Warriors follow the player down to lower floors. Swarms do not.
+- The guardian is an animated sarcophagus, fought in its own hall after the burial chamber. Below half health it breaks open and the mummy-king inside fights on.
 
 ## OPEN DECISIONS
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
-| Who is the guardian? | Milestone 14 | An animated sarcophagus, saving the gods for later regions |
+| Is a five-room run too long? | Stage 2 evaluation | Cut to one middle room if runs pass about 10 minutes |

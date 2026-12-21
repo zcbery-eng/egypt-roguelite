@@ -20,8 +20,8 @@ const RESULT_TIME: float = 4.0
 @export var middle_rooms: Array[PackedScene] = []
 ## How many middle rooms a run uses.
 @export var middle_count: int = 2
-## Always the last room.
-@export var last_room: PackedScene
+## Always the last rooms, in this order.
+@export var last_rooms: Array[PackedScene] = []
 ## Plays exactly these rooms instead of choosing. For testing; empty is normal.
 @export var fixed_rooms: Array[PackedScene] = []
 ## Weapons to choose from at the start. Up to three.
@@ -74,7 +74,7 @@ func get_room_index() -> int:
 	return _room_index
 
 
-## The first room, some middle rooms at random from easiest to hardest, and the last.
+## The first room, some middle rooms at random from easiest to hardest, and the last ones.
 func _pick_rooms() -> Array[PackedScene]:
 	var picks: Array = range(middle_rooms.size())
 	picks.shuffle()
@@ -83,7 +83,7 @@ func _pick_rooms() -> Array[PackedScene]:
 	var picked: Array[PackedScene] = [first_room]
 	for index: int in picks:
 		picked.append(middle_rooms[index])
-	picked.append(last_room)
+	picked.append_array(last_rooms)
 	return picked
 
 

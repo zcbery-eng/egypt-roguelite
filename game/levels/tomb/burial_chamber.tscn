@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://levels/tomb/art/floor.png" id="art_floor"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/wall.png" id="art_wall"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/ceiling.png" id="art_ceiling"]
-[ext_resource type="PackedScene" path="res://levels/tomb/portal_doorway.tscn" id="portal_doorway"]
+[ext_resource type="PackedScene" path="res://levels/tomb/passage_doorway.tscn" id="passage_doorway"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/doorway_shut.png" id="art_doorway_shut"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/painting_weighing.png" id="art_painting_weighing"]
 [ext_resource type="Texture2D" path="res://levels/tomb/art/painting_sun.png" id="art_painting_sun"]
@@ -278,7 +278,7 @@ monitorable = false
 position = Vector2(0, -90)
 shape = SubResource("shape_Exit")
 
-[node name="Doorway" parent="Exit" instance=ExtResource("portal_doorway")]
+[node name="Doorway" parent="Exit" instance=ExtResource("passage_doorway")]
 position = Vector2(-78, -222)
 
 [node name="Enemies" type="Node2D" parent="."]

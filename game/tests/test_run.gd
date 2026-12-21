@@ -115,7 +115,7 @@ func run() -> void:
 					is_calm = false
 		check("room %d: entrance is safe and enemies stay put" % index, is_calm and p.health.current == 100, "%d enemies" % homes.size())
 		var has_portal: bool = get_run().room.has_node("Exit/Doorway/Portal")
-		check("room %d: only the last door is a portal" % index, has_portal == (index == get_run().rooms.size() - 1), str(has_portal))
+		check("room %d: a plain door; the portal is in the guardian's hall" % index, not has_portal, str(has_portal))
 		var area: Rect2i = get_run().room.bounds
 		check("room %d fills the screen" % index, area.size.x >= 1920 and area.size.y >= 1080, str(area))
 

@@ -206,6 +206,10 @@ Avoid building an unnecessarily complicated universal AI framework before multip
 - The player's grounded attacks stop stepping forward just before an enemy (`PlayerCombat.is_enemy_ahead()`), so a combo never walks into contact damage.
 - An enemy needs a clear view to notice the player or start an attack. Once chasing, it keeps going without one.
 - Enemies find the player through the `player` group and emit `died` when defeated. The level decides what happens next.
+- `TombGuardian` (`enemies/tomb_guardian/`) is the boss. It does not extend `Enemy`: it never patrols, chases or staggers. It reuses `Health`, `Hurtbox`, `Hitbox` and `AttackData`, and has its own states: asleep, waking, rest, then one attack (hop slam, swipe, swarm release, and once freed a charge), with an opening after each.
+- Below half health it breaks open: briefly invulnerable, then it swaps to the mummy-king's sheet and smaller body, leaves the empty coffin as a sprite, and divides its times by `freed_speed`. Its two sheets use their own rows (`ANIMATIONS`), not `EnemyVisual`'s.
+- Slams send a `Shockwave` along the floor each way, which ends at walls. While charging, only its front hurts, so a dodge through it can clear its back.
+- Its `BossBar` (`ui/boss_bar.tscn`) shows its name and health across the top of the screen once it wakes. Its swarms die with it.
 
 ## 7. LEVEL ARCHITECTURE
 
@@ -239,17 +243,18 @@ Procedural generation is not part of the first prototype.
 
 - `run/run.tscn` is the main scene. `Run` keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
 - Dying, or leaving the last room, reloads the run scene. That discards all run data.
-- Room order is the `rooms` list on `Run`: antechamber, tomb, burial chamber. Set `start_room` to try a later room, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
+- Set `start_room` on `Run` to try a later room of a run, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
-- `Run` builds each run from `first_room`, `middle_count` rooms picked from `middle_rooms`, and `last_room`. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
-- The trap hall, shaft and arena are written by a layout script rather than by hand, so their scenes have short generated IDs. Editing them in Godot is fine.
+- `Run` builds each run from `first_room`, `middle_count` rooms picked from `middle_rooms`, and `last_rooms`: the burial chamber, then the guardian's hall. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
+- The trap hall, shaft, arena and guardian's hall are written by a layout script rather than by hand, so their scenes have short generated IDs. Editing them in Godot is fine.
 - `test_rooms.gd` walks each middle room from entrance to exit. Give a new room a route there.
 - Rooms may put their exits in the same spot. On the first tick after a room change the new exit can report the player from where they left the old room, so `Room` asks physics afresh before counting the exit as reached.
+- Anything in a room's `Enemies` node with a `died` signal counts toward clearing it. With `sealed_until_cleared` (the guardian's hall), the exit does nothing until the room is cleared; its `Exit/Seal` sprite then fades away.
 - Defeating every enemy in a room, except the last room, earns a choice of three blessings at its exit. Nothing is offered otherwise.
 - `BlessingData` is a read-only card with a heal or an effect. Its title is the god's name. `BlessingSet`, on the player, holds the ones gathered in this run.
 - A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `Hurtbox.blocks_left`, `Health.heal()`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.
 - To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
-- Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the last room. If the room order changes, swap them. Milestone 13 (random order) will need `Run` to choose instead.
+- Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the guardian's hall, which is always last.
 - Test rooms still contain their own player and restart themselves.
 - Each solid is a body with a collision shape and a `Visual` sprite anchored to the same corner. Change both when resizing one. Long pieces repeat their texture through the sprite's region, measured in art pixels (one third of screen pixels).
 - Tomb-only art is in `levels/tomb/art/`. `Background` holds the far wall, columns, paintings and torches, and has no collision.

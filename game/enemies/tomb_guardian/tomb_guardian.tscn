@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/tomb_guardian/tomb_guardian.gd" id="1_guardian"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="5_hitbox"]
+[ext_resource type="Texture2D" path="res://enemies/tomb_guardian/sarcophagus.png" id="6_sealed"]
+[ext_resource type="Texture2D" path="res://enemies/tomb_guardian/mummy_king.png" id="7_freed"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="8_flash"]
+[ext_resource type="PackedScene" path="res://ui/boss_bar.tscn" id="9_bar"]
+[ext_resource type="PackedScene" path="res://enemies/tomb_guardian/shockwave.tscn" id="10_wave"]
+[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="11_swarm"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="12_swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="13_hit"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/trap_strike.wav" id="14_slam"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/warrior_alert.wav" id="15_wake"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/warrior_death.wav" id="16_death"]
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("2_attack")
+damage = 20
+windup = 0.7
+active = 0.1
+recovery = 0.6
+hitbox_size = Vector2(320, 150)
+hitbox_offset = Vector2(0, -75)
+knockback = Vector2(500, -400)
+hit_stop = 0.08
+screen_shake = 14.0
+hit_sound = ExtResource("13_hit")
+
+[sub_resource type="Resource" id="swipe"]
+script = ExtResource("2_attack")
+damage = 18
+windup = 0.6
+active = 0.12
+recovery = 0.8
+hitbox_size = Vector2(270, 240)
+hitbox_offset = Vector2(165, -130)
+knockback = Vector2(550, -250)
+hit_stop = 0.08
+screen_shake = 10.0
+swing_sound = ExtResource("12_swing")
+hit_sound = ExtResource("13_hit")
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("2_attack")
+damage = 20
+windup = 0.6
+active = 2.0
+recovery = 0.0
+hitbox_size = Vector2(100, 200)
+hitbox_offset = Vector2(40, -100)
+knockback = Vector2(700, -350)
+hit_stop = 0.08
+screen_shake = 12.0
+swing_sound = ExtResource("12_swing")
+hit_sound = ExtResource("13_hit")
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("2_attack")
+damage = 8
+knockback = Vector2(380, -200)
+hit_stop = 0.05
+screen_shake = 6.0
+hit_sound = ExtResource("13_hit")
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("8_flash")
+shader_parameter/is_flashing = false
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(120, 300)
+
+[node name="TombGuardian" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_guardian")
+slam = SubResource("slam")
+swipe = SubResource("swipe")
+charge_attack = SubResource("charge")
+contact = SubResource("contact")
+shockwave_scene = ExtResource("10_wave")
+summon_scene = ExtResource("11_swarm")
+freed_sheet = ExtResource("7_freed")
+wake_sound = ExtResource("15_wake")
+slam_sound = ExtResource("14_slam")
+break_sound = ExtResource("14_slam")
+death_sound = ExtResource("16_death")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -150)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -168)
+scale = Vector2(3, 3)
+texture = ExtResource("6_sealed")
+hframes = 4
+vframes = 10
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 400
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+spark_color = Color(1, 0.82, 0.35, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -150)
+shape = SubResource("body_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+is_contact = true
+
+[node name="BossBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("9_bar")]
+health = NodePath("../Health")

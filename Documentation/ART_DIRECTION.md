@@ -90,6 +90,7 @@ The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagg
 ```text
 node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warrior.png
 node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
+node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png
 node Assets/pixel_art/weapons.js game

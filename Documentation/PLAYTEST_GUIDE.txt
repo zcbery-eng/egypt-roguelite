@@ -1,7 +1,8 @@
 EGYPTIAN ROGUELITE - PLAYTEST
 
-Thank you for testing! This is an early prototype. A run has four rooms, and the two in the
-middle change from run to run. It should take about 15 minutes.
+Thank you for testing! This is an early prototype. A run has five rooms, and the two in the
+middle change from run to run. It ends with a fight against the tomb's
+guardian. It should take about 15 to 20 minutes.
 
 STARTING
 Double-click EgyptRoguelite.exe. It opens in full screen.
@@ -10,8 +11,8 @@ not digitally signed. If you trust the person who sent it to you, choose
 "More info", then "Run anyway".
 
 GOAL
-Choose a weapon, go through the lit passages to the last room, and enter
-the turquoise portal there.
+Choose a weapon, go through the lit passages to the guardian's hall,
+defeat the guardian, and enter the turquoise portal behind it.
 Your health does not refill between rooms. If you die, you start again
 from the first room.
 Defeat every enemy in a room and you may choose a blessing at its door.
@@ -42,3 +43,5 @@ PLEASE TELL US
 5. Which blessings did you choose, and did they change how you played?
 6. Did you want to play again after finishing?
 7. Did anything break or look wrong?
+8. The guardian: did you understand its attacks? How many tries did it
+   take, and did you want another try after losing?
