@@ -19,6 +19,8 @@ enum State { MOVE, DODGE, AIR_DASH, ATTACK, HURT, DEAD }
 const MIN_LANDING_SPEED: float = 500.0
 ## How near an attack may bring the player to an enemy, from center to its edge.
 const ENEMY_GAP: float = 36.0
+## Slower crossings of a water surface, such as wading, make no splash.
+const MIN_SPLASH_SPEED: float = 250.0
 const ONE_WAY_PLATFORM_LAYER: int = 2
 ## How long one-way platforms are ignored after dropping through one.
 const DROP_THROUGH_TIME: float = 0.15
@@ -71,6 +73,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_input_timers(delta)
 	_update_drop_through(delta)
+	_update_water()
 	if is_on_floor():
 		dodge.restore_air_dash()
 	match _state:
@@ -102,6 +105,7 @@ func enter_room(entrance: Vector2, facing: float) -> void:
 	_state = State.MOVE
 	_hit_stop_timer = 0.0
 	jump.clear()
+	jump.water = null
 	_facing = facing
 	velocity = Vector2.ZERO
 	global_position = entrance
@@ -116,6 +120,11 @@ func bounce(height: float) -> void:
 ## Middle of the body, in global coordinates.
 func get_center() -> Vector2:
 	return hurtbox.get_center()
+
+
+## True when at least half of the body is under water.
+func is_in_water() -> bool:
+	return jump.water != null
 
 
 func is_dodging() -> bool:
@@ -330,6 +339,16 @@ func _update_drop_through(delta: float) -> void:
 		set_collision_mask_value(ONE_WAY_PLATFORM_LAYER, true)
 
 
+func _update_water() -> void:
+	var water: Water = Water.at(self, get_center())
+	if water == jump.water:
+		return
+	var crossed: Water = water if water != null else jump.water
+	jump.water = water
+	if absf(velocity.y) >= MIN_SPLASH_SPEED:
+		crossed.splash(global_position.x)
+
+
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y = jump.apply_gravity(velocity.y, not (is_hurt() or is_dead()), delta)
@@ -366,11 +385,12 @@ func _apply_horizontal_movement(delta: float) -> void:
 	# is_on_floor() is still true on the tick a jump starts, so check velocity too.
 	var is_airborne: bool = not is_on_floor() or velocity.y < 0.0
 	var rate: float
-	if is_boosted and is_airborne:
+	var top_speed: float = max_speed * (jump.water.speed_scale if is_in_water() else 1.0)
+	if is_boosted and is_airborne and not is_in_water():
 		rate = dodge.dodge_jump_slowdown
 	elif is_on_floor():
 		var is_speeding_up: bool = direction != 0.0 and direction * velocity.x >= 0.0
 		rate = ground_acceleration if is_speeding_up else ground_deceleration
 	else:
 		rate = air_acceleration if direction != 0.0 else air_deceleration
-	velocity.x = move_toward(velocity.x, direction * max_speed, rate * delta)
+	velocity.x = move_toward(velocity.x, direction * top_speed, rate * delta)

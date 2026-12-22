@@ -58,6 +58,12 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 | Heavy structure | `#443425` `#33271c` `#241b14` |
 | Columns | `#3a2e23` `#2b221a` `#1f1814` |
 | Far wall | `#221b17` `#1c1613` `#16110f` |
+| Temple: wet stone | `#a3b8a2` `#6f9187` `#4a6c69` `#2f4a4c` |
+| Temple: structure | `#2a4346` `#1f3336` `#172629` `#0e181b` |
+| Temple: columns | `#20393e` `#192c31` |
+| Temple: far wall | `#14242b` `#111d23` `#0c161b` |
+
+The temple follows the same rules in cold colors: pale wet stone to stand on, turquoise lamps instead of torches. Water is drawn in front of everything in it, but warnings above enemies stay in front of the water.
 | Wall paintings | `#3d2c1d` `#1d3436` `#3c201c` |
 | Danger and flame | `#ff9a3c` `#e8483c` `#a82a38` |
 
@@ -97,6 +103,7 @@ node Assets/pixel_art/player.js spear game/player/player_spear.png
 node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/tomb.js game
+node Assets/pixel_art/temple.js game
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png
 node Assets/pixel_art/fonts.js game
 node Assets/pixel_art/pause_menu.js game

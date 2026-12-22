@@ -18,6 +18,10 @@ const PALETTE={
  h:'3a2e23',i:'2b221a',j:'1f1814',            // columns
  u:'3d2c1d',v:'1d3436',q:'3c201c',            // faded wall paintings
  F:'ff9a3c',P:'e8483c',                       // flame, danger
+ A:'a3b8a2',I:'6f9187',J:'4a6c69',M:'2f4a4c',            // wet stone you can stand on
+ O:'2a4346',Q:'1f3336',U:'172629',V:'0e181b',            // temple structure
+ X:'14242b',x:'111d23',y:'0c161b',                       // temple far wall
+ o:'20393e',p:'192c31',                                  // temple columns
  w:'ffffff'};
 class PixelCanvas{
  // Drawing coordinates are shifted by (ox, oy). Nothing is drawn below `ground`.

@@ -29,7 +29,8 @@ func hop(from_x: float, to_x: float, to_y: float) -> bool:
 	if not await walk(from_x): return false
 	Input.action_press("jump")
 	var left: bool = false
-	for i in 70:
+	# Long enough for a slow jump under water
+	for i in 130:
 		steer(to_x)
 		await physics_frame
 		if not p.is_on_floor(): left = true

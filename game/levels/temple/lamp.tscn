@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://levels/temple/art/lamp.png" id="1_lamp"]
+
+[sub_resource type="Gradient" id="glow_colors"]
+offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.3, 0.2, 0.75, 0.75, 0.16, 0.1, 0.5, 0.6, 0.06, 0.05, 0.3, 0.45, 0)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("glow_colors")
+width = 48
+height = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="AtlasTexture" id="flame_1"]
+atlas = ExtResource("1_lamp")
+region = Rect2(0, 0, 16, 28)
+
+[sub_resource type="AtlasTexture" id="flame_2"]
+atlas = ExtResource("1_lamp")
+region = Rect2(16, 0, 16, 28)
+
+[sub_resource type="AtlasTexture" id="flame_3"]
+atlas = ExtResource("1_lamp")
+region = Rect2(32, 0, 16, 28)
+
+[sub_resource type="AtlasTexture" id="flame_4"]
+atlas = ExtResource("1_lamp")
+region = Rect2(48, 0, 16, 28)
+
+[sub_resource type="SpriteFrames" id="flames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("flame_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("flame_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("flame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("flame_4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Lamp" type="Node2D"]
+texture_filter = 1
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("additive")
+position = Vector2(0, -24)
+scale = Vector2(12, 12)
+texture = SubResource("glow")
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("flames")
+autoplay = "default"

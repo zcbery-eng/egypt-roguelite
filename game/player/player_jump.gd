@@ -21,6 +21,9 @@ extends Node
 ## How long before landing a jump press is remembered.
 @export_range(0.0, 0.5, 0.01) var jump_buffer_time: float = 0.1
 
+## The water the player is in, or null. Its settings replace the ones above.
+var water: Water
+
 var _coyote_timer: float = 0.0
 var _buffer_timer: float = 0.0
 ## Rising from a bounce, whose height does not depend on holding jump.
@@ -48,6 +51,8 @@ func can_jump(is_grounded: bool) -> bool:
 
 
 func get_jump_velocity() -> float:
+	if water != null:
+		return -2.0 * water.jump_height / water.time_to_peak
 	return -2.0 * jump_height / time_to_peak
 
 
@@ -60,14 +65,17 @@ func start_bounce(height: float) -> float:
 
 ## Vertical velocity after gravity. Without control, holding jump has no effect.
 func apply_gravity(vertical_velocity: float, has_control: bool, delta: float) -> float:
-	var gravity: float = 2.0 * jump_height / (time_to_fall * time_to_fall)
+	var gravity: float = _get_fall_gravity()
 	if vertical_velocity >= 0.0:
 		_is_bouncing = false
 	else:
 		gravity = _get_rise_gravity()
 		if has_control and not _is_bouncing and not Input.is_action_pressed("jump"):
 			gravity *= jump_release_gravity_multiplier
-	return minf(vertical_velocity + gravity * delta, max_fall_speed)
+	if water != null and vertical_velocity > water.max_fall_speed:
+		return move_toward(vertical_velocity, water.max_fall_speed, water.drag * delta)
+	var limit: float = water.max_fall_speed if water != null else max_fall_speed
+	return minf(vertical_velocity + gravity * delta, limit)
 
 
 ## Forgets a remembered press and ledge, so one press never does two things.
@@ -81,5 +89,13 @@ func clear_coyote() -> void:
 	_coyote_timer = 0.0
 
 
+func _get_fall_gravity() -> float:
+	if water != null:
+		return 2.0 * water.jump_height / (water.time_to_fall * water.time_to_fall)
+	return 2.0 * jump_height / (time_to_fall * time_to_fall)
+
+
 func _get_rise_gravity() -> float:
+	if water != null:
+		return 2.0 * water.jump_height / (water.time_to_peak * water.time_to_peak)
 	return 2.0 * jump_height / (time_to_peak * time_to_peak)

@@ -135,7 +135,7 @@ func _process_patrol() -> void:
 	var is_leaving_area: bool = absf(offset) > patrol_distance and offset * _facing > 0.0
 	if is_leaving_area or _is_blocked_ahead():
 		_set_facing(-_facing)
-	velocity.x = _facing * patrol_speed
+	velocity.x = _facing * patrol_speed * _get_speed_scale()
 
 
 func _process_chase() -> void:
@@ -150,9 +150,15 @@ func _process_chase() -> void:
 	var is_below_or_above: bool = absf(_player.global_position.x - global_position.x) < 10.0
 	var is_blocked: bool = _is_wall_ahead() if _can_drop_to_player() else _is_blocked_ahead()
 	var should_wait: bool = is_below_or_above or is_blocked
-	velocity.x = 0.0 if should_wait else _facing * chase_speed
+	velocity.x = 0.0 if should_wait else _facing * chase_speed * _get_speed_scale()
 	if is_below_or_above and _can_drop_to_player() and _is_on_one_way_platform():
 		global_position.y += DROP_THROUGH_DISTANCE
+
+
+## Water slows walking enemies as much as it slows the player.
+func _get_speed_scale() -> float:
+	var water: Water = Water.at(self, _hurtbox.get_center())
+	return water.speed_scale if water != null else 1.0
 
 
 ## Movement in every state except patrol and chase. Override for moving attacks.

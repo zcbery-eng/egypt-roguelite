@@ -65,6 +65,7 @@ egypt-roguelite/
     ├── ui/              Health bars, the player's display, card choice and pause menu
     ├── tests/           Automated checks. Left out of builds.
     └── levels/
+        ├── temple/      The Sunken Temple: its rooms, lamp and art
         ├── shared/      Room script and pieces used by several levels
         ├── tomb/        The tomb's three rooms and their art
         └── test/        Movement, combat and enemy test rooms and their props
@@ -263,7 +264,10 @@ Procedural generation is not part of the first prototype.
 - Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the guardian's hall, which is always last.
 - Test rooms still contain their own player and restart themselves.
 - Each solid is a body with a collision shape and a `Visual` sprite anchored to the same corner. Change both when resizing one. Long pieces repeat their texture through the sprite's region, measured in art pixels (one third of screen pixels).
-- Tomb-only art is in `levels/tomb/art/`. `Background` holds the far wall, columns, paintings and torches, and has no collision.
+- `Water` (`levels/shared/water.tscn`) is a pool: set its position to the left end of the surface and its `size`. The player and enemies ask `Water.at()` every tick whether their middle is under water, so nothing has to be undone when a room changes. Its movement settings replace the player's, so normal movement stays as tuned.
+- In water, a jump reaches 380 pixels instead of 220. A ledge the player must climb out to needs a step no more than 200 pixels below it.
+- Play one temple room on its own with `levels/test/water_test.tscn`, a run with only that room.
+- Tomb-only art is in `levels/tomb/art/`, temple art in `levels/temple/art/`. `Background` holds the far wall, columns, paintings and torches, and has no collision.
 - Every required jump is possible with a normal jump. Keep it that way: dodge-jump and air-dash reach is for optional paths only.
 - Test rooms place the follow camera under the player and set its limits. In a run, the camera takes its limits from the room.
 

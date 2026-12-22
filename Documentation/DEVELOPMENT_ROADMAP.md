@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 19 are built and being evaluated.
+Status: Stages 1 to 3 are built and being evaluated. Stage 4 is approved, starting with Milestone 20.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -93,17 +93,72 @@ Each milestone is playable and evaluated before the next begins.
 - About four new blessings, some of them bought at the shrine.
 - Done when players who have unlocked them build runs that were not possible before.
 
-Then make a new playtest build and evaluate the stage question before planning Stage 4.
+Added afterwards: a pause menu with saved settings, and the game's own fonts.
+
+The stage question still needs answers from outside testers.
+
+## STAGE 4: THE SUNKEN TEMPLE
+
+**Question to answer:** does a second region make players want to get further, and do they make real choices on the way?
+
+**Target:** beating the tomb guardian opens the way to a flooded temple with its own look, hazard, enemies and boss. A full run takes about 15 minutes. Afterwards, both regions gain choices, secrets and weapon upgrades.
+
+The stage has two parts, so it can stop after the first and still be complete. Each milestone is playable and evaluated before the next begins.
+
+### Part one: the region
+
+#### Milestone 20: Water (complete)
+- One flooded temple room, played on its own at first, that settles the region's look and how water feels.
+- In deep water the player moves slower, falls slower and jumps higher. Attacks and dodges still work. There is no drowning.
+- Done when moving through water is different but never annoying.
+
+#### Milestone 21: The Temple in a Run
+- About four temple rooms, built around water at different heights. A run uses two of them.
+- Defeating the tomb guardian opens a portal to the temple instead of ending the run. Until Milestone 23, the last temple room ends it.
+- The tomb keeps its length. Longer runs are preferred.
+- Done when every possible order can be completed, and a full run stays under about 20 minutes.
+
+#### Milestone 22: Temple Enemies
+- A crocodile that lies in the water with only its eyes showing, then lunges at players who come close.
+- A temple priest that attacks from a distance with slow bolts of water. It is the first enemy to do so, and asks the player to close in.
+- Done when groups of both, on and off the water, make players change tactics.
+
+#### Milestone 23: Temple Boss
+- One boss in a hall where the water rises and falls, with a few readable attacks and a second phase.
+- Done when players lose to it, understand why, and try again.
+
+Evaluate the region before starting part two.
+
+### Part two: choices along the way
+
+#### Milestone 24: Choice of Doors
+- Some rooms end in two doors. Each shows what its next room offers: a blessing, extra ankhs, healing or a weapon upgrade.
+- Two doors at most, always leading to the same place in the end. No map.
+- Done when players stop to think at the doors, and do not always pick the same kind.
+
+#### Milestone 25: Weapon Upgrades
+- About three enchantments for the weapon in hand, such as fire that keeps burning, lost at the end of the run like blessings. One at a time.
+- They work with every weapon and change how fights go, not just the damage.
+- Done when an enchantment changes which blessings a player wants.
+
+#### Milestone 26: Secrets
+- Cracked walls that break when hit, hiding ankhs, healing or an enchantment. About one in every second room.
+- They are always marked by a visible crack, and never needed to finish a room.
+- Done when players start looking for them.
+
+#### Milestone 27: Sound and Music
+- Replace the placeholder sounds, and add music for the sanctuary, each region and the bosses.
+- The pause menu gets separate volumes for music and sound.
+- Done when a session with sound on feels better than one with it off.
 
 ## LEFT FOR LATER
 
 These depend on runs being fun first:
 
 - Permanent stat upgrades, weapon upgrades and a sanctuary that grows.
-- Branching maps, secret rooms and shortcuts.
-- Other regions, more weapons and more bosses.
+- Branching maps with a view of the route, and shortcuts.
+- A third region, more weapons and more bosses.
 - Story, characters and dialogue.
-- Final music and sound.
 
 ## TECHNICAL CHANGES STAGE 2 NEEDS
 
@@ -119,6 +174,15 @@ These depend on runs being fun first:
 - **Checks must never touch a player's save (Milestone 16).** Done. They use their own save file.
 - **Unlocks (Milestone 17).** Done for blessings, the air dash and weapons. Blessings that need it, such as Set, must not be offered without it.
 
+## TECHNICAL CHANGES STAGE 4 NEEDS
+
+- **Regions (Milestone 21).** `Run` holds one flat list of rooms. Move the first, middle and last rooms into a `RegionData` Resource, and give `Run` a list of regions. Everything on the player already carries over.
+- **Water (Milestone 20).** An area placed in rooms. `Player` and `PlayerJump` read its settings, so the numbers for normal movement do not change.
+- **Attacks from a distance (Milestone 22).** Reuse `Projectile`.
+- **Boss code (Milestone 23).** Share code with `TombGuardian` only where both really need it.
+- **Two exits (Milestone 24).** Rooms currently have exactly one `Exit`. The route checks must cover both doors.
+- **Enchantments (Milestone 25).** Build on `BlessingEffect` and `DamageBonuses`. Never change shared weapon data.
+
 ## DECIDED
 
 - Players do not need to defeat every enemy to leave a room.
@@ -132,7 +196,8 @@ These depend on runs being fun first:
 - Touching an enemy does half of its attack damage, unless it is staggered.
 - Warriors follow the player down to lower floors. Swarms do not.
 - The guardian is an animated sarcophagus, fought in its own hall after the burial chamber. Below half health it breaks open and the mummy-king inside fights on.
-- Stage 3 is a hub with permanent unlocks. A second region comes later.
+- Stage 3 is a hub with permanent unlocks. The second region, the Sunken Temple, is Stage 4.
+- Longer runs are preferred, so the tomb keeps five rooms when the temple is added.
 - Permanent unlocks are new options, not stat upgrades.
 - The air dash becomes an unlock.
 - The currency is called ankhs. Players keep all of it when they die.
@@ -145,4 +210,8 @@ These depend on runs being fun first:
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
-| Is a five-room run too long? | Stage 2 evaluation | Cut to one middle room if runs pass about 10 minutes |
+| Who is the temple boss? Sobek already gives a blessing | Milestone 23 | A giant crocodile sacred to Sobek, so the god stays an ally |
+| Does the player heal between regions? | Milestone 21 | Yes, about a third of full health |
+| Can players start at the temple once they have reached it? | Milestone 21 | No. Every run starts in the tomb; reconsider if testers tire of it |
+| Do blessings and prices need changing for longer runs? | Milestone 21 | Keep prices, and check how fast ankhs add up |
+| Where do music and sounds come from? | Milestone 27 | Free licensed files for music, scripted sounds for effects |
