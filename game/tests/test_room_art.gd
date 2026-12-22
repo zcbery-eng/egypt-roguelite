@@ -2,8 +2,9 @@ extends "res://tests/test_case.gd"
 ## Art lines up with collision, and trap frames match its danger.
 
 func run() -> void:
-	for index in 3:
-		open_run(index)
+	var rooms: Array[String] = ["antechamber", "tomb", "burial_chamber", "temple/colonnade", "temple/cistern", "temple/well"]
+	for index in rooms.size():
+		open_run(index, 0, rooms)
 		for i in 3: await physics_frame
 		# Art of each solid covers its collision box to within one art pixel
 		var off: String = ""
@@ -16,7 +17,9 @@ func run() -> void:
 			n += 1
 			var is_platform: bool = shape.one_way_collision
 			if absf(r.position.x - box.position.x) > 3 or absf(r.end.x - box.end.x) > 3 or absf(r.position.y - box.position.y) > 3: off += body.name + " "
-			if not is_platform and absf(r.end.y - box.end.y) > 3: off += body.name + "(bottom) "
+			# Weeds may hang below a ceiling
+			var hangs_lower: bool = body.name == "Ceiling" and r.end.y > box.end.y
+			if not is_platform and not hangs_lower and absf(r.end.y - box.end.y) > 3: off += body.name + "(bottom) "
 		check("art matches collision edges in room %d" % index, off == "" and n >= 6, "%d solids %s" % [n, off])
 	open_run(1)
 	for i in 3: await physics_frame

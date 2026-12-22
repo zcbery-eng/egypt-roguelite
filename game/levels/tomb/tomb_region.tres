@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://run/region_data.gd" id="region_data"]
+[ext_resource type="PackedScene" path="res://levels/tomb/antechamber.tscn" id="antechamber"]
+[ext_resource type="PackedScene" path="res://levels/tomb/trap_hall.tscn" id="trap_hall"]
+[ext_resource type="PackedScene" path="res://levels/tomb/shaft.tscn" id="shaft"]
+[ext_resource type="PackedScene" path="res://levels/tomb/tomb.tscn" id="tomb"]
+[ext_resource type="PackedScene" path="res://levels/tomb/arena.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://levels/tomb/burial_chamber.tscn" id="burial_chamber"]
+[ext_resource type="PackedScene" path="res://levels/tomb/guardian_hall.tscn" id="guardian_hall"]
+
+[resource]
+script = ExtResource("region_data")
+display_name = "The Tomb"
+first_room = ExtResource("antechamber")
+middle_rooms = Array[PackedScene]([ExtResource("trap_hall"), ExtResource("shaft"), ExtResource("tomb"), ExtResource("arena")])
+last_rooms = Array[PackedScene]([ExtResource("burial_chamber"), ExtResource("guardian_hall")])

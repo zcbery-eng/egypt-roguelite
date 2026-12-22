@@ -95,10 +95,10 @@ func run() -> void:
 		if label.visible:
 			break
 	release()
-	check("last exit shows a result for the whole run", label.text.contains("Tomb cleared") and label.text.contains("0 of 13"), label.text.replace("\n", " | "))
+	check("last exit shows a result for the whole run", label.text.contains("Run complete") and label.text.contains("0 of 13"), label.text.replace("\n", " | "))
 	p.health.take_damage(999)
 	p.died.emit()
-	check("dying afterwards does not replace it", label.text.contains("Tomb cleared"), "ok")
+	check("dying afterwards does not replace it", label.text.contains("Run complete"), "ok")
 	check("then the player returns to the sanctuary, with full health", await wait_for_sanctuary() and p.health.current == 100, str(p.health.current))
 
 	# Every room greets the player calmly

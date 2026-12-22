@@ -280,5 +280,5 @@ func check_victory() -> void:
 		if label.visible:
 			break
 	release()
-	check("the open portal ends the run", label.visible and label.text.contains("Tomb cleared"), label.text.replace("\n", " | "))
+	check("the open portal ends the run", label.visible and label.text.contains("Run complete"), label.text.replace("\n", " | "))
 

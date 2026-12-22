@@ -9,6 +9,7 @@ signal enemy_defeated(enemy: Node2D)
 ## Every enemy has been defeated.
 signal cleared
 
+const PORTAL_DOORWAY: PackedScene = preload("res://levels/tomb/portal_doorway.tscn")
 const SEAL_FADE_TIME: float = 0.8
 
 ## The area the camera may show. At least 1920x1080.
@@ -50,6 +51,20 @@ func is_cleared() -> bool:
 
 func is_sealed() -> bool:
 	return sealed_until_cleared and not is_cleared()
+
+
+## Makes the exit the way out of its region.
+func show_portal() -> void:
+	var doorway: Node2D = _exit.get_node("Doorway")
+	if doorway.has_node("Portal"):
+		return
+	var portal := PORTAL_DOORWAY.instantiate() as Node2D
+	portal.position = doorway.position
+	_exit.remove_child(doorway)
+	doorway.queue_free()
+	portal.name = "Doorway"
+	_exit.add_child(portal)
+	_exit.move_child(portal, 0)
 
 
 func _on_enemy_died(enemy: Node2D) -> void:

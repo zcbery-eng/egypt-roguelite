@@ -60,3 +60,5 @@ const surface=new PixelCanvas(64,64);
 for(let f=0;f<8;f++)for(let x=0;x<64;x++){const a=f/8*Math.PI*2,y=3.5+Math.sin(x/64*Math.PI*4+a)*1.1+Math.sin(x/64*Math.PI*6-a)*.7,top=Math.round(y);
  for(let j=top;j<8;j++)surface.px(x,f*8+j,j===top?((x+f*3)%16<5?'w':'T'):j===top+1?'C':'t');}
 surface.save(SHARED+'water_surface.png');
+// --- Plain bricks for below the stone, where a ledge goes deeper than that ---
+const under=new PixelCanvas(128,96);bricks(under,0,0,128,96,32,12,DARK);save(under,'brick');

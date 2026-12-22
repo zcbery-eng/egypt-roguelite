@@ -67,7 +67,7 @@ egypt-roguelite/
     └── levels/
         ├── temple/      The Sunken Temple: its rooms, lamp and art
         ├── shared/      Room script and pieces used by several levels
-        ├── tomb/        The tomb's three rooms and their art
+        ├── tomb/        The tomb: its rooms, doorways and art
         └── test/        Movement, combat and enemy test rooms and their props
 ```
 
@@ -250,7 +250,7 @@ Procedural generation is not part of the first prototype.
 - Dying, or leaving the last room, shows the result and returns to the sanctuary. The run scene is freed, which discards all run data.
 - Set `start_room` on `Run` to try a later room of a run, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
-- `Run` builds each run from `first_room`, `middle_count` rooms picked from `middle_rooms`, and `last_rooms`: the burial chamber, then the guardian's hall. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
+- `Run` plays its `regions` in order. Each is a `RegionData` file (`levels/tomb/tomb_region.tres`, `levels/temple/temple_region.tres`) that picks its own rooms: an optional `first_room`, `middle_count` rooms from `middle_rooms`, and `last_rooms`. To add a room, add it to its region's file. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
 - The trap hall, shaft, arena and guardian's hall are written by a layout script rather than by hand, so their scenes have short generated IDs. Editing them in Godot is fine.
 - `test_rooms.gd` walks each middle room from entrance to exit. Give a new room a route there.
 - Rooms may put their exits in the same spot. On the first tick after a room change the new exit can report the player from where they left the old room, so `Room` asks physics afresh before counting the exit as reached.
@@ -261,7 +261,9 @@ Procedural generation is not part of the first prototype.
 - Extra damage goes through the player's `DamageBonuses`. Give it to every `Hitbox` or `Projectile` that strikes for the player, so blessings also count hits made by other blessings.
 - `Projectile` (`combat/projectile.gd`) is an attack that travels on its own: the guardian's shockwave and Ra's blade of sunlight.
 - To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
-- Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the guardian's hall, which is always last.
+- Exits use `passage_doorway.tscn`, except in the guardian's hall, which has its own portal. The last room of each region gets the portal instead: `Run` calls `Room.show_portal()`, since the order differs each run.
+- Entering a new region restores a third of full health (`REGION_HEAL`) and shows the region's name. Nothing else heals automatically during a run.
+- To try the temple directly, set `start_room` to 5 on `Run`: the tomb is rooms 0 to 4.
 - Test rooms still contain their own player and restart themselves.
 - Each solid is a body with a collision shape and a `Visual` sprite anchored to the same corner. Change both when resizing one. Long pieces repeat their texture through the sprite's region, measured in art pixels (one third of screen pixels).
 - `Water` (`levels/shared/water.tscn`) is a pool: set its position to the left end of the surface and its `size`. The player and enemies ask `Water.at()` every tick whether their middle is under water, so nothing has to be undone when a room changes. Its movement settings replace the player's, so normal movement stays as tuned.

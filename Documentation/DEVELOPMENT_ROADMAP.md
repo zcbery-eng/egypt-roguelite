@@ -112,7 +112,7 @@ The stage has two parts, so it can stop after the first and still be complete. E
 - In deep water the player moves slower, falls slower and jumps higher. Attacks and dodges still work. There is no drowning.
 - Done when moving through water is different but never annoying.
 
-#### Milestone 21: The Temple in a Run
+#### Milestone 21: The Temple in a Run (complete)
 - About four temple rooms, built around water at different heights. A run uses two of them.
 - Defeating the tomb guardian opens a portal to the temple instead of ending the run. Until Milestone 23, the last temple room ends it.
 - The tomb keeps its length. Longer runs are preferred.
@@ -205,13 +205,13 @@ These depend on runs being fun first:
 - The shrine sells the air dash (60 ankhs), Anubis (100), the spear (150), Set (120, after the air dash), Thoth (100) and Osiris (150). Clearing a whole run earns 100 to 122. Everything else, including the khopesh and the daggers, is there from the start.
 - Four more blessings: Ra and Bastet from the start, Thoth and Osiris from the shrine. Osiris prevents one death per run.
 - The third weapon is a spear: the longest reach, but slow and narrow, with less damage over time than the khopesh.
+- Reaching a new region heals a third of full health.
 
 ## OPEN DECISIONS
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
 | Who is the temple boss? Sobek already gives a blessing | Milestone 23 | A giant crocodile sacred to Sobek, so the god stays an ally |
-| Does the player heal between regions? | Milestone 21 | Yes, about a third of full health |
 | Can players start at the temple once they have reached it? | Milestone 21 | No. Every run starts in the tomb; reconsider if testers tire of it |
 | Do blessings and prices need changing for longer runs? | Milestone 21 | Keep prices, and check how fast ankhs add up |
 | Where do music and sounds come from? | Milestone 27 | Free licensed files for music, scripted sounds for effects |

@@ -9,6 +9,15 @@ const ROUTES: Dictionary[String, Array] = {
 		[1050, 850, 0], [750, 500, -160], [550, 780, -320], [850, 1080, -480], [1150, 1420, -640],
 	],
 	"trap_hall": [[1780, 1950, 800], [2050, 2230, 640], [2330, 2530, 800], [3400]],
+	"temple/colonnade": [[1400], [1660], [1740, 1980, 960], [2380], [2700], [2900, 3120, 960], [3480, 3680, 900]],
+	"temple/cistern": [
+		[2000], [2160, 2300, 1380], [2450, 2455, 1220], [2450, 2455, 1080], [2390, 2050, 1180], [1400, 1264, 960],
+		[1264, 1080, 800], [980, 780, 640], [830, 1000, 500], [1130, 1360, 600], [2040, 2176, 380], [2176, 2340, 380],
+	],
+	"temple/well": [
+		[690], [1050], [1290], [1050], [1440], [1640, 1640, 1700], [1720, 2080, 1420],
+		[2050, 1880, 1140], [1900, 2150, 900], [2190, 2340, 720],
+	],
 	"arena": [[1200, 1400, 780], [1550, 1900, 800], [2000, 2200, 640], [2450], [2640]],
 }
 
@@ -46,17 +55,18 @@ func run() -> void:
 
 
 func check_order() -> void:
-	var run_scene: Run = open_run()
-	var names: Array = run_scene.middle_rooms.map(func(r: PackedScene) -> String: return r.resource_path.get_file().get_basename())
+	open_run()
+	var tomb: RegionData = load("res://levels/tomb/tomb_region.tres")
+	var names: Array = tomb.middle_rooms.map(func(r: PackedScene) -> String: return r.resource_path.get_file().get_basename())
 	check("middle rooms, easiest first", names == ["trap_hall", "shaft", "tomb", "arena"], str(names))
 	var seen: Dictionary = {}
 	var is_valid: bool = true
 	for i in 300:
-		var picked: Array[PackedScene] = run_scene._pick_rooms()
-		var middle: Array = picked.slice(1, 3).map(func(r: PackedScene) -> int: return run_scene.middle_rooms.find(r))
-		is_valid = is_valid and picked.size() == 5 and picked[0] == run_scene.first_room and picked.slice(3) == run_scene.last_rooms and middle[0] < middle[1]
+		var picked: Array[PackedScene] = tomb.pick_rooms()
+		var middle: Array = picked.slice(1, 3).map(func(r: PackedScene) -> int: return tomb.middle_rooms.find(r))
+		is_valid = is_valid and picked.size() == 5 and picked[0] == tomb.first_room and picked.slice(3) == tomb.last_rooms and middle[0] < middle[1]
 		seen[middle] = true
-	check("every run: antechamber, two rooms in rising difficulty, burial chamber, guardian's hall", is_valid, "ok")
+	check("every tomb: antechamber, two rooms in rising difficulty, burial chamber, guardian's hall", is_valid, "ok")
 	check("all six pairs of middle rooms happen", seen.size() == 6, str(seen.keys()))
 	# A real run, as the game starts it
 	var normal: Run = (load("res://run/run.tscn") as PackedScene).instantiate()
@@ -64,7 +74,7 @@ func check_order() -> void:
 	current_scene.free()
 	current_scene = normal
 	await ticks(3)
-	check("a normal run has five rooms", normal.rooms.size() == 5 and normal.get_room_index() == 0, str(normal.rooms.size()))
+	check("a normal run has five tomb rooms and two temple rooms", normal.rooms.size() == 7 and normal.get_room_index() == 0, str(normal.rooms.size()))
 
 
 func check_room(room_name: String) -> void:

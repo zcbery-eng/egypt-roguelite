@@ -12,6 +12,9 @@ const FADE_IN_TIME: float = 0.2
 const CHOICE_FADE: float = 0.8
 const CHOICE_COUNT: int = 3
 const NOTICE_TIME: float = 3.0
+## Share of full health restored on the way into the next region.
+const REGION_HEAL: float = 1.0 / 3.0
+const CLEAR_NOTICE: String = "The room is clear. A blessing waits at the door."
 const DEATH_DELAY: float = 2.0
 const RESULT_TIME: float = 4.0
 const RETURN_FADE_TIME: float = 0.4
@@ -24,14 +27,8 @@ const DROP_HEIGHT: float = 50.0
 const DROP_SPREAD: float = 260.0
 const DROP_RISE: Vector2 = Vector2(450, 750)
 
-## Always the first room.
-@export var first_room: PackedScene
-## Rooms that can come in between, easiest first. A run keeps their order.
-@export var middle_rooms: Array[PackedScene] = []
-## How many middle rooms a run uses.
-@export var middle_count: int = 2
-## Always the last rooms, in this order.
-@export var last_rooms: Array[PackedScene] = []
+## Played in this order. The last one ends the run.
+@export var regions: Array[RegionData] = []
 ## Plays exactly these rooms instead of choosing. For testing; empty is normal.
 @export var fixed_rooms: Array[PackedScene] = []
 ## Every blessing that can be offered.
@@ -45,6 +42,8 @@ static var chosen_weapon: WeaponData
 ## This run's rooms, in the order they are played.
 var rooms: Array[PackedScene] = []
 var room: Room
+## Regions by the index of their first room. Empty when playing fixed_rooms.
+var _region_starts: Dictionary[int, RegionData] = {}
 var _room_index: int = 0
 var _elapsed: float = 0.0
 var _enemy_count: int = 0
@@ -59,6 +58,7 @@ var _is_locked: bool = false
 @onready var _card_choice: CardChoice = $CardChoice
 @onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _notice_label: Label = $ResultLayer/NoticeLabel
+@onready var _notice_timer: Timer = $ResultLayer/NoticeTimer
 @onready var _fade: ColorRect = $FadeLayer/Fade
 @onready var _result_label: Label = $ResultLayer/ResultLabel
 
@@ -68,7 +68,11 @@ func _ready() -> void:
 	Settings.load_once()
 	_pause_menu.run_abandoned.connect(_on_run_abandoned)
 	_player.died.connect(_on_player_died)
-	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
+	_notice_timer.timeout.connect(_notice_label.hide)
+	if fixed_rooms.is_empty():
+		_pick_rooms()
+	else:
+		rooms = fixed_rooms.duplicate()
 	_open_room(start_room)
 	_player.dodge.air_dash_enabled = Progress.is_unlocked(Progress.AIR_DASH)
 	if chosen_weapon != null:
@@ -92,17 +96,15 @@ func get_room_index() -> int:
 	return _room_index
 
 
-## The first room, some middle rooms at random from easiest to hardest, and the last ones.
-func _pick_rooms() -> Array[PackedScene]:
-	var picks: Array = range(middle_rooms.size())
-	picks.shuffle()
-	picks = picks.slice(0, mini(middle_count, picks.size()))
-	picks.sort()
-	var picked: Array[PackedScene] = [first_room]
-	for index: int in picks:
-		picked.append(middle_rooms[index])
-	picked.append_array(last_rooms)
-	return picked
+func _pick_rooms() -> void:
+	for region: RegionData in regions:
+		_region_starts[rooms.size()] = region
+		rooms.append_array(region.pick_rooms())
+
+
+## Rooms come in a different order each run, so only the run knows which is last.
+func _is_region_end(index: int) -> bool:
+	return not _region_starts.is_empty() and (index + 1 == rooms.size() or _region_starts.has(index + 1))
 
 
 func _open_room(index: int) -> void:
@@ -117,6 +119,8 @@ func _open_room(index: int) -> void:
 	add_child(room)
 	# First in the tree, so the player is drawn in front.
 	move_child(room, 0)
+	if _is_region_end(index):
+		room.show_portal()
 	_enemy_count += room.get_enemy_count()
 	_player.enter_room(room.get_entrance_position(), room.entrance_facing)
 	_blessings.enter_room()
@@ -142,9 +146,16 @@ func _change_room(index: int) -> void:
 		await _offer_blessings()
 	await _fade_to(1.0, FADE_OUT_TIME)
 	_open_room(index)
+	if _region_starts.has(index):
+		_enter_region(_region_starts[index])
 	get_tree().paused = false
 	_is_locked = false
 	_fade_to(0.0, FADE_IN_TIME)
+
+
+func _enter_region(region: RegionData) -> void:
+	_player.health.heal(ceili(_player.health.max_health * REGION_HEAL))
+	_show_notice(region.display_name)
 
 
 func _has_next_room() -> bool:
@@ -216,9 +227,13 @@ func _on_room_cleared() -> void:
 		drop.call_in()
 	if not _has_next_room() or _get_offers().is_empty():
 		return
+	_show_notice(CLEAR_NOTICE)
+
+
+func _show_notice(text: String) -> void:
+	_notice_label.text = text
 	_notice_label.show()
-	await get_tree().create_timer(NOTICE_TIME, false).timeout
-	_notice_label.hide()
+	_notice_timer.start(NOTICE_TIME)
 
 
 func _on_player_died() -> void:
@@ -253,6 +268,6 @@ func _finish(message: String, delay: float) -> void:
 
 func _get_summary() -> String:
 	var seconds: int = floori(_elapsed)
-	return "Tomb cleared in %d:%02d\nEnemies defeated: %d of %d" % [
+	return "Run complete in %d:%02d\nEnemies defeated: %d of %d" % [
 		floori(seconds / 60.0), seconds % 60, _defeated_count, _enemy_count,
 	]

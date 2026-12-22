@@ -53,6 +53,7 @@ func release() -> void:
 
 ## Starts a run in the given room. Unless rooms are given, the run is always the
 ## antechamber, the tomb and the burial chamber: 0, 1 and 2.
+## Tomb rooms by name, others with their folder, such as "temple/well".
 ## Weapons: 0 khopesh, 1 daggers, 2 spear.
 func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] = []) -> Run:
 	release()
@@ -66,7 +67,7 @@ func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] =
 	var weapon: String = ["khopesh", "daggers", "spear"][weapon_index]
 	Run.chosen_weapon = load("res://weapons/%s/%s.tres" % [weapon, weapon])
 	for name: String in (rooms if not rooms.is_empty() else ["antechamber", "tomb", "burial_chamber"]):
-		new_run.fixed_rooms.append(load("res://levels/tomb/%s.tscn" % name))
+		new_run.fixed_rooms.append(load("res://levels/%s.tscn" % (name if "/" in name else "tomb/" + name)))
 	root.add_child(new_run)
 	current_scene = new_run
 	return new_run

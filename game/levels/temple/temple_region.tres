@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RegionData" format=3]
+
+[ext_resource type="Script" path="res://run/region_data.gd" id="region_data"]
+[ext_resource type="PackedScene" path="res://levels/temple/colonnade.tscn" id="colonnade"]
+[ext_resource type="PackedScene" path="res://levels/temple/flooded_hall.tscn" id="flooded_hall"]
+[ext_resource type="PackedScene" path="res://levels/temple/cistern.tscn" id="cistern"]
+[ext_resource type="PackedScene" path="res://levels/temple/well.tscn" id="well"]
+
+[resource]
+script = ExtResource("region_data")
+display_name = "The Sunken Temple"
+middle_rooms = Array[PackedScene]([ExtResource("colonnade"), ExtResource("flooded_hall"), ExtResource("cistern"), ExtResource("well")])

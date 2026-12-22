@@ -1,13 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://run/run.gd" id="1_run"]
-[ext_resource type="PackedScene" path="res://levels/tomb/antechamber.tscn" id="2_antechamber"]
-[ext_resource type="PackedScene" path="res://levels/tomb/tomb.tscn" id="3_tomb"]
-[ext_resource type="PackedScene" path="res://levels/tomb/burial_chamber.tscn" id="4_burial"]
-[ext_resource type="PackedScene" path="res://levels/tomb/trap_hall.tscn" id="trap_hall"]
-[ext_resource type="PackedScene" path="res://levels/tomb/shaft.tscn" id="shaft"]
-[ext_resource type="PackedScene" path="res://levels/tomb/arena.tscn" id="arena"]
-[ext_resource type="PackedScene" path="res://levels/tomb/guardian_hall.tscn" id="guardian_hall"]
+[ext_resource type="Script" path="res://run/region_data.gd" id="region_data"]
+[ext_resource type="Resource" path="res://levels/tomb/tomb_region.tres" id="tomb_region"]
+[ext_resource type="Resource" path="res://levels/temple/temple_region.tres" id="temple_region"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="6_camera"]
 [ext_resource type="PackedScene" path="res://ui/player_hud.tscn" id="7_hud"]
@@ -30,9 +26,7 @@
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
-first_room = ExtResource("2_antechamber")
-middle_rooms = Array[PackedScene]([ExtResource("trap_hall"), ExtResource("shaft"), ExtResource("3_tomb"), ExtResource("arena")])
-last_rooms = Array[PackedScene]([ExtResource("4_burial"), ExtResource("guardian_hall")])
+regions = Array[ExtResource("region_data")]([ExtResource("tomb_region"), ExtResource("temple_region")])
 blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis"), ExtResource("ra"), ExtResource("bastet"), ExtResource("thoth"), ExtResource("osiris")])
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
@@ -88,8 +82,10 @@ offset_bottom = 250.0
 theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
-text = "The room is clear. A blessing waits at the door."
 horizontal_alignment = 1
+
+[node name="NoticeTimer" type="Timer" parent="ResultLayer"]
+one_shot = true
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 is_in_run = true
