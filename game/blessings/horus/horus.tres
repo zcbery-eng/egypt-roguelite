@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("1_data")
 title = "Horus"
-description = "Landing a downward attack bounces you up and restores your air dash."
+description = "Downward attacks bounce you up and let you air dash again, if you can."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")

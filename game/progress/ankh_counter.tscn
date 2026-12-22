@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://progress/ankh.png" id="2_ankh"]
 
 [node name="AnkhCounter" type="Node2D"]
+process_mode = 3
 script = ExtResource("1_counter")
 
 [node name="Icon" type="Sprite2D" parent="."]

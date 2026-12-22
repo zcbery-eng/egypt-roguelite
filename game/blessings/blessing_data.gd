@@ -6,3 +6,5 @@ extends CardData
 @export var heal: int = 0
 ## Scene with a BlessingEffect root that lasts for the rest of the run. Optional.
 @export var effect: PackedScene
+## Id of the unlock that must be bought before it is offered. Empty for none.
+@export var unlock_id: StringName

@@ -67,6 +67,7 @@ func _ready() -> void:
 	_player.died.connect(_on_player_died)
 	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
 	_open_room(start_room)
+	_player.dodge.air_dash_enabled = Progress.is_unlocked(Progress.AIR_DASH)
 	if chosen_weapon != null:
 		_player.combat.equip(chosen_weapon)
 	_fade.color.a = 1.0
@@ -147,8 +148,14 @@ func _has_next_room() -> bool:
 	return _room_index + 1 < rooms.size()
 
 
+## Unlocked blessings the player could use now.
+func _get_offers() -> Array[BlessingData]:
+	return blessing_pool.filter(func(blessing: BlessingData) -> bool:
+		return Progress.is_unlocked(blessing.unlock_id) and _blessings.can_offer(blessing))
+
+
 func _offer_blessings() -> void:
-	var options: Array[BlessingData] = blessing_pool.filter(_blessings.can_offer)
+	var options: Array[BlessingData] = _get_offers()
 	if options.is_empty():
 		return
 	_notice_label.hide()
@@ -204,7 +211,7 @@ func _on_ankhs_collected(amount: int) -> void:
 func _on_room_cleared() -> void:
 	for drop: AnkhDrop in _get_drops():
 		drop.call_in()
-	if not _has_next_room():
+	if not _has_next_room() or _get_offers().is_empty():
 		return
 	_notice_label.show()
 	await get_tree().create_timer(NOTICE_TIME, false).timeout

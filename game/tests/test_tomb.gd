@@ -24,6 +24,11 @@ func light() -> AttackData:
 	return load("res://weapons/khopesh/khopesh.tres").heavy_attack
 
 
+# Every route must work for a new player, who has no air dash.
+func _init() -> void:
+	has_unlocks = false
+
+
 func run() -> void:
 	var up: Array = [[3180, 3360, 800], [3440, 3584, 640], [3500, 3360, 480], [3275, 3120, 400], [2360, 2200, 220], [1830], [1800, 1650, 240], [1560, 1448, 60], [1000]]
 	await fresh(true)

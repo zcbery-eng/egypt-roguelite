@@ -1,5 +1,6 @@
 // Draws the sanctuary: the ankh the player returns to, weapon stands, the
-// weapons resting on them, papyrus in a pot, and the ankh used as currency.
+// weapons resting on them, the shrine, papyrus in a pot, the ankh used as
+// currency, and the air dash's medallion.
 // Usage: node sanctuary.js <game folder>
 const {PixelCanvas}=require('./pixel_canvas.js');
 const {khopesh}=require('./khopesh.js'),{dagger}=require('./dagger.js');
@@ -43,3 +44,26 @@ plant.outline('K');plant.save(OUT+'papyrus.png');
 const coin=new PixelCanvas(11,15,1,1);
 coin.map(0,0,['..YYGG...','.YG..Gg..','.YG..Gg..','.YG..Gg..','..YGGg...','YYYTTGGGg','GGGtTGGgg','...YG....','...YG....','...YG....','...YG....','...YG....','..YYGg...']);
 coin.outline('K');require('fs').mkdirSync(GAME+'/progress',{recursive:true});coin.save(GAME+'/progress/ankh.png');
+// --- Shrine: a gilded cabinet, its doors open on a spirit light above an offering bowl ---
+const shrine=new PixelCanvas(64,74);
+plinth(shrine,1,62,62,12);for(let x=7;x<57;x+=6)shrine.rect(x,67,3,3,'B');
+// Cavetto roof with a winged sun
+shrine.rect(9,4,46,2,'Y');shrine.rect(10,6,44,3,'G');for(let x=11;x<53;x+=4)shrine.rect(x,6,2,3,'B');shrine.rect(12,9,40,2,'g');
+shrine.rect(13,11,38,51,'G');shrine.rect(13,11,2,51,'Y');shrine.rect(49,11,2,51,'g');
+for(let i=0;i<10;i++){shrine.px(30-i,14+(i>>2),'B');shrine.px(33+i,14+(i>>2),'B');shrine.px(30-i,15+(i>>2),'t');shrine.px(33+i,15+(i>>2),'t');}
+shrine.rect(30,13,4,4,'P');shrine.rect(31,13,2,1,'F');
+// Light inside, brightest behind the bowl
+for(let y=20;y<62;y++)for(let x=20;x<44;x++){const d=Math.hypot((x-31.5)/13,(y-46)/26)+((x+y)%2)*.1;shrine.px(x,y,d<.3?'T':d<.6?'C':d<.95?'t':'c');}
+shrine.rect(19,19,26,1,'z');shrine.rect(19,19,1,43,'z');shrine.rect(44,19,1,43,'z');
+// Doors folded back, each with a carved ankh
+for(const x of [2,51]){shrine.rect(x,17,11,45,'Z');shrine.rect(x,17,11,1,'Y');shrine.rect(x,17,1,45,x<9?'G':'z');shrine.rect(x+10,17,1,45,'z');
+ shrine.map(x+3,30,['.GGG.','.G.G.','.GGG.','GGGGG','..G..','..G..','..G..']);}
+// Offering bowl
+shrine.rect(29,54,6,8,'g');shrine.rect(27,60,10,2,'G');shrine.rect(23,49,18,2,'Y');shrine.rect(24,51,16,2,'G');shrine.rect(26,53,12,1,'g');
+shrine.map(27,43,['.YY..YY.','.YY..YY.','YYYYYYYY','..Y..Y..','..Y..Y..','..Y..Y..']);
+shrine.outline('K');shrine.save(OUT+'shrine.png');
+// --- Air dash medallion: a wing swept back by the wind ---
+const dash=new PixelCanvas(20,20);
+for(let y=0;y<20;y++)for(let x=0;x<20;x++){const d=Math.hypot(x-9.5,y-9.5);if(d<9.9)dash.px(x,y,d>8.9?'K':d>7.9?(x+y<17?'Y':'G'):'b');}
+dash.map(4,5,['.......HH...','.TTTTTHHHH..','........HHH.','..CCCCCHHHHH','........HHH.','.TTTTTHHHH..','.......HH...','............','...CCCC.....']);
+require('fs').mkdirSync(GAME+'/progress/unlocks',{recursive:true});dash.save(GAME+'/progress/unlocks/air_dash.png');

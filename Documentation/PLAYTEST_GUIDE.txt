@@ -20,7 +20,7 @@ Defeat every enemy in a room and you may choose a blessing at its door.
 It lasts until you die. You can also run past enemies and go without.
 Defeated enemies drop ankhs. Walk near them to pick them up, or clear the
 room to bring them all in. You keep them when you die or close the game.
-There is nothing to spend them on yet.
+Spend them at the shrine in the sanctuary on gifts that last forever.
 
 CONTROLS        Keyboard and mouse        Controller
 Move            A / D or arrow keys       Left stick or D-pad
@@ -28,10 +28,11 @@ Jump            Space                     A
 Dodge           Shift or C                B
 Light attack    J or left mouse           X
 Heavy attack    K or right mouse          Y
-Air dash        Dodge button in the air
+Air dash        Dodge button in the air (buy it at the shrine first)
 Down attack     Down + Light attack in the air
 Drop down       Down + Jump (gold platforms)
-Take a weapon   W or up arrow             Stick or D-pad up
+Take a weapon,
+use the shrine  W or up arrow             Stick or D-pad up
 Quit            Alt + F4
 
 Hold jump to go higher. You cannot be hit at the start of a
@@ -50,3 +51,5 @@ PLEASE TELL US
 7. Did anything break or look wrong?
 8. The guardian: did you understand its attacks? How many tries did it
    take, and did you want another try after losing?
+9. What did you buy at the shrine first? Did wanting something from it make
+   you start another run?

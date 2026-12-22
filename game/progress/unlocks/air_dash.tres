@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UnlockData" format=3]
+
+[ext_resource type="Script" path="res://progress/unlock_data.gd" id="1_unlock"]
+[ext_resource type="Script" path="res://ui/card_data.gd" id="2_card"]
+[ext_resource type="Texture2D" path="res://progress/unlocks/air_dash.png" id="3_icon"]
+
+[sub_resource type="Resource" id="card"]
+script = ExtResource("2_card")
+title = "Air Dash"
+description = "Dodge in the air to dash forward, once per jump. It does not protect you."
+icon = ExtResource("3_icon")
+
+[resource]
+script = ExtResource("1_unlock")
+id = &"air_dash"
+price = 60
+card = SubResource("card")

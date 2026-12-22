@@ -6,11 +6,13 @@ signal pointed_at
 signal clicked
 
 const SELECTED_LIFT: float = 12.0
+const UNAVAILABLE_COLOR: Color = Color(1.0, 0.42, 0.4)
 
 @onready var _frame: Sprite2D = $Frame
 @onready var _icon: Sprite2D = $Icon
 @onready var _title_label: Label = $TitleLabel
 @onready var _description_label: Label = $DescriptionLabel
+@onready var _note_label: Label = $NoteLabel
 @onready var _top: float = position.y
 
 
@@ -24,7 +26,10 @@ func _gui_input(event: InputEvent) -> void:
 		clicked.emit()
 
 
-func show_card(card: CardData) -> void:
+## The note appears below the card, in red when the card cannot be chosen.
+func show_card(card: CardData, note: String = "", is_available: bool = true) -> void:
+	_note_label.text = note
+	_note_label.modulate = Color.WHITE if is_available else UNAVAILABLE_COLOR
 	_icon.texture = card.icon
 	_title_label.text = card.title
 	_description_label.text = card.description

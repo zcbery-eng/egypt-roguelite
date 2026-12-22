@@ -7,6 +7,8 @@ const ACTIONS: Array[String] = [
 ]
 
 var save_path: String = "res://.godot/test_save_%d.json" % OS.get_process_id()
+## Whether runs start with everything from the shrine already bought.
+var has_unlocks: bool = true
 var _passed: int = 0
 var _failed: int = 0
 
@@ -57,6 +59,8 @@ func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] =
 		current_scene.free()
 	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	new_run.start_room = room_index
+	Progress.load_once()
+	Progress.unlocked.assign([&"air_dash", &"anubis", &"set"] if has_unlocks else [])
 	Run.chosen_weapon = load(["res://weapons/khopesh/khopesh.tres", "res://weapons/daggers/daggers.tres"][weapon_index])
 	for name: String in (rooms if not rooms.is_empty() else ["antechamber", "tomb", "burial_chamber"]):
 		new_run.fixed_rooms.append(load("res://levels/tomb/%s.tscn" % name))

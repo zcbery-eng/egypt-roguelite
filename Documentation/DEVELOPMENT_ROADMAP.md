@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 and 16 are built and being evaluated.
+Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 17 are built and being evaluated.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -79,7 +79,7 @@ Each milestone is playable and evaluated before the next begins.
 - The game saves it, along with the last weapon used. A missing or damaged save starts fresh instead of crashing.
 - Done when progress survives closing the game.
 
-### Milestone 17: First Unlocks
+### Milestone 17: First Unlocks (built, being evaluated)
 - A shrine in the sanctuary sells permanent unlocks.
 - First unlock: the air dash. New players start without it.
 - Some existing blessings start locked, so the shrine has more than one thing to offer.
@@ -117,7 +117,7 @@ These depend on runs being fun first:
 - **Scene flow (Milestone 15).** Done. Every run ends in the sanctuary, which is now the main scene.
 - **Permanent data (Milestone 16).** Done for ankhs and the last weapon; unlocks follow in Milestone 17. `Progress` is a class with shared values rather than an autoload. Run data stays on the run and is still discarded.
 - **Checks must never touch a player's save (Milestone 16).** Done. They use their own save file.
-- **Unlocks (Milestone 17).** Run filters its weapons and blessings by what is unlocked. The air dash already has an on/off setting. Blessings that need it, such as Set, must not be offered without it.
+- **Unlocks (Milestone 17).** Done for blessings and the air dash. Weapons follow in Milestone 18. Blessings that need it, such as Set, must not be offered without it.
 
 ## DECIDED
 
@@ -137,12 +137,11 @@ These depend on runs being fun first:
 - The air dash becomes an unlock.
 - The currency is called ankhs. Players keep all of it when they die.
 - Enemies drop ankhs on the ground. They fly to a nearby player, and clearing the room brings in the rest. Leaving an uncleared room loses the ones left behind.
+- The shrine sells the air dash (60 ankhs), Anubis (100) and Set (120, after the air dash). Clearing a whole run earns 100 to 122. Everything else, including both weapons, is there from the start.
 
 ## OPEN DECISIONS
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
 | Is a five-room run too long? | Stage 2 evaluation | Cut to one middle room if runs pass about 10 minutes |
-| Are the daggers available from the start? | Milestone 17 | Yes: keep the weapon choice in the first run |
-| Which blessings start locked? | Milestone 17 | Two of the six, never Isis, the only healing |
 | Which weapon is third? | Milestone 18 | The spear: its long reach differs most from the other two |

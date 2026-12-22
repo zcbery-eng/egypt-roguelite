@@ -32,6 +32,11 @@ func start(room_name: String, is_empty: bool) -> void:
 	await ticks(2)
 
 
+# Every route must work for a new player, who has no air dash.
+func _init() -> void:
+	has_unlocks = false
+
+
 func run() -> void:
 	await check_order()
 	for room_name: String in ROUTES:

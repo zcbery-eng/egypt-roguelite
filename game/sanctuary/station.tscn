@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sanctuary/station.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="reach"]
+size = Vector2(150, 120)
+
+[node name="Station" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("reach")
+
+[node name="Prompt" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Prompt"]
+offset_left = -240.0
+offset_top = -400.0
+offset_right = 240.0
+offset_bottom = -350.0
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Prompt"]
+offset_left = -240.0
+offset_top = -350.0
+offset_right = 240.0
+offset_bottom = -270.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="Prompt"]
+offset_left = -240.0
+offset_top = -262.0
+offset_right = 240.0
+offset_bottom = -226.0
+theme_override_colors/font_color = Color(0.373, 0.949, 0.886, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1

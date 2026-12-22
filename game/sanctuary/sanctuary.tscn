@@ -19,6 +19,9 @@
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="camera"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="take"]
 [ext_resource type="PackedScene" path="res://progress/ankh_counter.tscn" id="ankh_counter"]
+[ext_resource type="PackedScene" path="res://sanctuary/shrine.tscn" id="shrine"]
+[ext_resource type="PackedScene" path="res://ui/card_choice.tscn" id="card_choice"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/ankh_pickup.wav" id="buy"]
 
 [sub_resource type="Gradient" id="spirit_colors"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -135,14 +138,14 @@ centered = false
 
 [node name="Papyrus2" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(524, 747)
+position = Vector2(500, 747)
 scale = Vector2(3, 3)
 texture = ExtResource("papyrus")
 centered = false
 
 [node name="Papyrus3" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(1354, 747)
+position = Vector2(1394, 747)
 scale = Vector2(3, 3)
 texture = ExtResource("papyrus")
 centered = false
@@ -236,14 +239,17 @@ shape = SubResource("shape_Exit")
 [node name="Doorway" parent="Exit" instance=ExtResource("r10")]
 position = Vector2(-78, -222)
 
+[node name="Shrine" parent="." instance=ExtResource("shrine")]
+position = Vector2(760, 960)
+
 [node name="WeaponStands" type="Node2D" parent="."]
 
 [node name="Khopesh" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(860, 960)
+position = Vector2(1010, 960)
 weapon = ExtResource("khopesh")
 
 [node name="Daggers" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(1120, 960)
+position = Vector2(1240, 960)
 weapon = ExtResource("daggers")
 
 [node name="Player" parent="." instance=ExtResource("player")]
@@ -257,6 +263,7 @@ position = Vector2(420, 960)
 position = Vector2(48, 36)
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 0
 
 [node name="Fade" type="ColorRect" parent="FadeLayer"]
 anchors_preset = 15
@@ -264,6 +271,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="CardChoice" parent="." instance=ExtResource("card_choice")]
+
+[node name="BuySound" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("buy")
 
 [node name="TakeSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("take")

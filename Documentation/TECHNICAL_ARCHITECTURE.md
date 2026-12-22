@@ -52,7 +52,7 @@ egypt-roguelite/
     ├── project.godot
     ├── progress/        What is kept between runs: ankhs and their drops, saving
     ├── run/             The run: room order, transitions, results
-    ├── sanctuary/       The safe room between runs: main scene, weapon stands
+    ├── sanctuary/       The safe room between runs: main scene, weapon stands, shrine
     ├── blessings/       Rewards: shared scripts, one folder per god
     ├── player/          Player scene, movement and attack scripts
     ├── combat/          Shared health, hitbox, hurtbox and attack data
@@ -158,7 +158,7 @@ The architecture should eventually support:
 - `WeaponData` holds a weapon's light combo (any number of attacks, in order), its heavy attack and an optional downward light attack. `AttackData` holds one attack's damage, timing, reach, forward step, knockback, hit-stop, and when a dodge or another attack can interrupt it. Both are read-only; never store run or swing state in them.
 - Each weapon also has a `player_sheet`: the whole player drawn holding it. All sheets share the same rows and frame counts, so `PlayerVisual` only swaps the texture. Change weapons with `PlayerCombat.equip()`.
 - To add a weapon, create its `.tres`, sheet and `stand_sprite`, then add a `WeaponStand` for it to `sanctuary.tscn`.
-- `CardChoice` (`ui/card_choice.gd`) offers any `CardData`: a title, text and icon. `WeaponData` and `BlessingData` both extend it.
+- `CardChoice` (`ui/card_choice.gd`) offers any `CardData`: a title, text and icon. `choose_or_leave()` adds a note below each card, such as a price, and lets the player leave. `WeaponData` and `BlessingData` both extend it.
 - The player takes a weapon from a stand in the sanctuary by pressing up. The sanctuary passes it to the run in `Run.chosen_weapon` and saves its `id`. A run opened on its own uses the khopesh.
 - `Player` decides when an attack may start or be interrupted. `PlayerCombat` runs the attack.
 - `PlayerVisual` shows the player's sprite frames. It only reads from `Player` and `PlayerCombat` and never affects them. `AttackData.animation` names the animation an attack uses; a new name must be added to `PlayerVisual.ATTACKS`.
@@ -284,13 +284,18 @@ Progression should eventually be separated from temporary run data.
 
 ### Current Implementation
 
-- `Progress` (`progress/progress.gd`) holds what is kept between runs: ankhs and the last weapon. It is a class with shared values, not an autoload, so checks can choose its file before anything loads. Call `load_once()` before reading and `save()` after changing something.
+- `Progress` (`progress/progress.gd`) holds what is kept between runs: ankhs, unlocks and the last weapon. It is a class with shared values, not an autoload, so checks can choose its file before anything loads. Call `load_once()` before reading and `save()` after changing something.
 - It saves to `user://progress.json`, which on Windows is `%APPDATA%\Godot\app_userdata\Egyptian Roguelite`. Delete the file to start fresh.
 - Saving happens when a weapon is taken, on every room change, when a run ends and when the game closes. Stopping the game from Godot's editor skips the last one.
 - A new file is written first, then swapped in. A damaged save, or one from a newer version, is renamed to `progress.json.damaged` and progress starts fresh.
 - Raise `VERSION` only when old files can no longer be read, and convert them. Never change a weapon's `id` once released.
 - An enemy's `ankhs` value is what it drops in a run. `Run` scatters `AnkhDrop`s when the room reports the defeat, so enemies the guardian summons drop nothing. Ankhs count once collected.
 - Drops fly to a player who is near, and all of them do once the room is cleared. A cleared room always pays in full, even if the player leaves or dies first. Drops left in an uncleared room are lost.
+- `UnlockData` is something the shrine sells for good: an id, a price, the card that shows it and an optional earlier unlock it needs. `Progress.is_unlocked(id)` tells whether it is owned.
+- To sell a blessing, set its `unlock_id`, add an `UnlockData` in `progress/unlocks/` that uses the blessing as its card, and add that to `unlocks` in `shrine.tscn`. The shrine shows the first three that are not owned.
+- The air dash is the unlock `Progress.AIR_DASH`. `Run` and `Sanctuary` turn it on for their player; test rooms always have it.
+- In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press.
+- Checks start runs with everything unlocked. Set `has_unlocks = false` to play as a new player, as the room routes do.
 - Checks use their own save file in `.godot/`, set in `test_case.gd`. Base every check on it.
 
 ## 9. DATA-DRIVEN DESIGN

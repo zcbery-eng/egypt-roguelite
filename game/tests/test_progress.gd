@@ -60,6 +60,11 @@ func check_file() -> void:
 	reload()
 	check("saving again replaces the file", Progress.ankhs == 42 and not FileAccess.file_exists(save_path + ".new"), str(Progress.ankhs))
 
+	write('{"version": 1, "ankhs": 42, "weapon": "daggers"}')
+	reload()
+	check("a save from before the shrine still works", Progress.ankhs == 42 and Progress.unlocked.is_empty(), str(Progress.ankhs))
+	Progress.save()
+
 	var good: String = FileAccess.get_file_as_string(save_path)
 	var bad: Dictionary[String, String] = {
 		"empty": "",
@@ -67,6 +72,7 @@ func check_file() -> void:
 		"not an object": "[1, 2]",
 		"missing a value": '{"version": 1, "ankhs": 5}',
 		"wrong kind of value": '{"version": 1, "ankhs": "many", "weapon": "khopesh"}',
+		"wrong kind of unlock": '{"version": 1, "ankhs": 5, "weapon": "khopesh", "unlocked": [7]}',
 		"negative ankhs": '{"version": 1, "ankhs": -5, "weapon": "khopesh"}',
 		"from a newer version": '{"version": 2, "ankhs": 5, "weapon": "khopesh"}',
 	}

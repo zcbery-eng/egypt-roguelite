@@ -10,3 +10,4 @@ title = "Set"
 description = "Your air dash cuts enemies it passes through. Their attacks can still hit you."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")
+unlock_id = &"set"

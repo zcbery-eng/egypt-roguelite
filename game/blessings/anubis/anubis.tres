@@ -10,3 +10,4 @@ title = "Anubis"
 description = "Each enemy you defeat restores 6 health."
 icon = ExtResource("2_icon")
 effect = ExtResource("3_effect")
+unlock_id = &"anubis"
