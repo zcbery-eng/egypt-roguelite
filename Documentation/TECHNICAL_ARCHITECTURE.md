@@ -255,7 +255,9 @@ Procedural generation is not part of the first prototype.
 - Anything in a room's `Enemies` node with a `died` signal counts toward clearing it. With `sealed_until_cleared` (the guardian's hall), the exit does nothing until the room is cleared; its `Exit/Seal` sprite then fades away.
 - Defeating every enemy in a room, except the last room, earns a choice of three blessings at its exit. Nothing is offered otherwise.
 - `BlessingData` is a read-only card with a heal or an effect. Its title is the god's name. `BlessingSet`, on the player, holds the ones gathered in this run.
-- A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `Hurtbox.blocks_left`, `Health.heal()`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.
+- A lasting effect is a scene extending `BlessingEffect`. It listens to the player and may use these hooks: `PlayerCombat.next_heavy`, `PlayerCombat.swung`, `PlayerCombat.damage_bonuses`, `Hurtbox.blocks_left`, `Health.heal()`, `Health.last_stand`, `Player.bounce()`. It must not change shared weapon or attack data; duplicate it instead.
+- Extra damage goes through the player's `DamageBonuses`. Give it to every `Hitbox` or `Projectile` that strikes for the player, so blessings also count hits made by other blessings.
+- `Projectile` (`combat/projectile.gd`) is an attack that travels on its own: the guardian's shockwave and Ra's blade of sunlight.
 - To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
 - Each room scene picks its exit's look: `passage_doorway.tscn`, or `portal_doorway.tscn` for the guardian's hall, which is always last.
 - Test rooms still contain their own player and restart themselves.

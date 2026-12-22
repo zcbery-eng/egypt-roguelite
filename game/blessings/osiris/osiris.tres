@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlessingData" format=3]
+
+[ext_resource type="Script" path="res://blessings/blessing_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://blessings/osiris/icon.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://blessings/osiris/osiris.tscn" id="3_effect"]
+
+[resource]
+script = ExtResource("1_data")
+title = "Osiris"
+description = "Once per run, a blow that would kill you leaves you with 30 health."
+icon = ExtResource("2_icon")
+effect = ExtResource("3_effect")
+unlock_id = &"osiris"

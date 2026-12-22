@@ -146,8 +146,10 @@ func run() -> void:
 	# Dying in a later room
 	release()
 	await ticks(5)
-	# The walker accepted a random blessing. Sobek's would stop the last hit.
+	# The walker accepted a random blessing. Sobek's would stop the last hit,
+	# and Osiris's would survive it.
 	p.hurtbox.blocks_left = 0
+	p.health.last_stand = 0
 	p.health.take_damage(99)
 	p.get_node("Hurtbox").receive_hit(heavy, 1.0)
 	await ticks(3)

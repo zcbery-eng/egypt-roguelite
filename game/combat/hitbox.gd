@@ -12,6 +12,9 @@ const WORLD_MASK: int = 1
 ## pushes it away from the body.
 @export var is_contact: bool = false
 
+## Extra damage for hits made by the player. Optional.
+var bonuses: DamageBonuses
+
 var _attack: AttackData
 var _direction: float = 1.0
 var _already_hit: Array[Hurtbox] = []
@@ -49,8 +52,11 @@ func strike() -> bool:
 			direction = 1.0 if hurtbox.get_center().x >= global_position.x else -1.0
 		else:
 			_already_hit.append(hurtbox)
-		if hurtbox.receive_hit(_attack, direction):
+		var attack: AttackData = _attack if bonuses == null else bonuses.apply(_attack, hurtbox)
+		if hurtbox.receive_hit(attack, direction):
 			has_landed = true
+			if bonuses != null:
+				bonuses.hit_made.emit(hurtbox)
 	return has_landed
 
 

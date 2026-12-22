@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 18 are built and being evaluated.
+Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 19 are built and being evaluated.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -89,7 +89,7 @@ Each milestone is playable and evaluated before the next begins.
 - A weapon with a different rhythm from the khopesh and the daggers, bought at the shrine.
 - Done when testers want to buy it, and some keep using it.
 
-### Milestone 19: More Blessings
+### Milestone 19: More Blessings (built, being evaluated)
 - About four new blessings, some of them bought at the shrine.
 - Done when players who have unlocked them build runs that were not possible before.
 
@@ -137,7 +137,8 @@ These depend on runs being fun first:
 - The air dash becomes an unlock.
 - The currency is called ankhs. Players keep all of it when they die.
 - Enemies drop ankhs on the ground. They fly to a nearby player, and clearing the room brings in the rest. Leaving an uncleared room loses the ones left behind.
-- The shrine sells the air dash (60 ankhs), Anubis (100), the spear (150) and Set (120, after the air dash). Clearing a whole run earns 100 to 122. Everything else, including the khopesh and the daggers, is there from the start.
+- The shrine sells the air dash (60 ankhs), Anubis (100), the spear (150), Set (120, after the air dash), Thoth (100) and Osiris (150). Clearing a whole run earns 100 to 122. Everything else, including the khopesh and the daggers, is there from the start.
+- Four more blessings: Ra and Bastet from the start, Thoth and Osiris from the shrine. Osiris prevents one death per run.
 - The third weapon is a spear: the longest reach, but slow and narrow, with less damage over time than the khopesh.
 
 ## OPEN DECISIONS

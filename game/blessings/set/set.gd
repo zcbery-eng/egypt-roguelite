@@ -9,6 +9,10 @@ var _was_dashing: bool = false
 @onready var _hitbox: Hitbox = $Hitbox
 
 
+func begin() -> void:
+	_hitbox.bonuses = player.combat.damage_bonuses
+
+
 func _physics_process(_delta: float) -> void:
 	var is_dashing: bool = player.is_air_dashing()
 	if is_dashing:

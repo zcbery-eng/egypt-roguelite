@@ -5,6 +5,8 @@ extends Node2D
 ## Player decides when an attack may start or be interrupted and how the player
 ## moves during it. This node only advances the attack itself.
 
+## Emitted when an attack starts being able to hit, whether or not it does.
+signal swung(attack: AttackData)
 signal hit_landed(attack: AttackData)
 signal weapon_changed
 
@@ -21,6 +23,8 @@ const DOWN_INPUT_THRESHOLD: float = 0.5
 
 ## Used once in place of the weapon's next heavy attack, if set.
 var next_heavy: AttackData
+## Applies to everything that strikes for the player.
+var damage_bonuses := DamageBonuses.new()
 
 var _phase: Phase = Phase.NONE
 var _phase_timer: float = 0.0
@@ -35,6 +39,10 @@ var _combo_timer: float = 0.0
 
 @onready var _hitbox: Hitbox = $Hitbox
 @onready var _enemy_check: RayCast2D = $EnemyCheck
+
+
+func _ready() -> void:
+	_hitbox.bonuses = damage_bonuses
 
 
 func equip(new_weapon: WeaponData) -> void:
@@ -125,6 +133,7 @@ func advance(delta: float) -> void:
 		match _phase:
 			Phase.WINDUP:
 				_enter_phase(Phase.ACTIVE, _attack.active)
+				swung.emit(_attack)
 			Phase.ACTIVE:
 				_enter_phase(Phase.RECOVERY, _attack.recovery)
 			Phase.RECOVERY:

@@ -60,7 +60,7 @@ func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] =
 	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	new_run.start_room = room_index
 	Progress.load_once()
-	Progress.unlocked.assign([&"air_dash", &"anubis", &"spear", &"set"] if has_unlocks else [])
+	Progress.unlocked.assign([&"air_dash", &"anubis", &"spear", &"set", &"thoth", &"osiris"] if has_unlocks else [])
 	var weapon: String = ["khopesh", "daggers", "spear"][weapon_index]
 	Run.chosen_weapon = load("res://weapons/%s/%s.tres" % [weapon, weapon])
 	for name: String in (rooms if not rooms.is_empty() else ["antechamber", "tomb", "burial_chamber"]):

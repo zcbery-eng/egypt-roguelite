@@ -42,10 +42,10 @@ func awake(player_x: float = 600.0) -> void:
 			return
 
 
-func waves() -> Array[Shockwave]:
-	var found: Array[Shockwave] = []
+func waves() -> Array[Projectile]:
+	var found: Array[Projectile] = []
 	for child: Node in r.room.get_node("Enemies").get_children():
-		if child is Shockwave:
+		if child is Projectile:
 			found.append(child)
 	return found
 
@@ -97,13 +97,13 @@ func check_slam() -> void:
 			break
 	check("a hop lands where the player stood", absf(lands - 1100) < 40, "%.0f" % lands)
 	await ticks(2)
-	var found: Array[Shockwave] = waves()
+	var found: Array[Projectile] = waves()
 	check("the landing sends a shockwave each way", found.size() == 2 and found[0].direction != found[1].direction, str(found.size()))
 
 	# A wave reaching a player on the floor hurts once; jumping clears it
 	await fresh()
 	await awake(400)
-	var wave := (load("res://enemies/tomb_guardian/shockwave.tscn") as PackedScene).instantiate() as Shockwave
+	var wave := (load("res://enemies/tomb_guardian/shockwave.tscn") as PackedScene).instantiate() as Projectile
 	wave.direction = -1.0
 	wave.position = Vector2(1000, FLOOR_Y)
 	r.room.get_node("Enemies").add_child(wave)
@@ -114,7 +114,7 @@ func check_slam() -> void:
 		place(400)
 	check("a shockwave hurts a player standing in its way, once", p.health.current == 100 - damage, str(p.health.current))
 	p.health.restore()
-	var jumper := (load("res://enemies/tomb_guardian/shockwave.tscn") as PackedScene).instantiate() as Shockwave
+	var jumper := (load("res://enemies/tomb_guardian/shockwave.tscn") as PackedScene).instantiate() as Projectile
 	jumper.direction = -1.0
 	jumper.position = Vector2(1000, FLOOR_Y)
 	r.room.get_node("Enemies").add_child(jumper)

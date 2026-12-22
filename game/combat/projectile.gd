@@ -1,18 +1,21 @@
-class_name Shockwave
+class_name Projectile
 extends Node2D
-## A low wave of sand that runs along the floor from a slam. Jump over it.
+## An attack that travels on its own, through every target, until it meets a wall
+## or has gone far enough.
 
 const FRAME_TIME: float = 0.06
 const FRAMES: int = 4
-## Fades out over this much of its last distance.
-const FADE_DISTANCE: float = 200.0
 
 @export var attack: AttackData
 @export var speed: float = 650.0
 @export var max_distance: float = 1500.0
+## Fades out over this much of its last distance.
+@export var fade_distance: float = 200.0
 
 ## 1.0 runs right, -1.0 left. Set before adding it to the tree.
 var direction: float = 1.0
+## The player's bonuses, for something the player sent. Set it before adding too.
+var bonuses: DamageBonuses
 var _travelled: float = 0.0
 var _time: float = 0.0
 
@@ -22,6 +25,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	_hitbox.bonuses = bonuses
 	_hitbox.begin_swing(attack, direction)
 	_visual.flip_h = direction < 0.0
 	_wall_check.target_position.x = absf(_wall_check.target_position.x) * direction
@@ -38,4 +42,4 @@ func _physics_process(delta: float) -> void:
 	_hitbox.strike()
 	_time += delta
 	_visual.frame = int(_time / FRAME_TIME) % FRAMES
-	modulate.a = clampf((max_distance - _travelled) / FADE_DISTANCE, 0.0, 1.0)
+	modulate.a = clampf((max_distance - _travelled) / fade_distance, 0.0, 1.0)

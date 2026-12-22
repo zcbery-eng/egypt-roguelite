@@ -77,7 +77,7 @@ func check_buying() -> void:
 	check("the screen is clear again", (s.get_node("FadeLayer/Fade") as ColorRect).color.a == 0.0, "ok")
 
 	# Set only comes into view early once something else is bought
-	await open_sanctuary(500, [&"anubis"])
+	await open_sanctuary(800, [&"anubis"])
 	await use_shrine()
 	check("it says what is needed first", notes()[-1] == "Set: Needs Air Dash", str(notes()))
 	await press("move_left")
@@ -85,14 +85,14 @@ func check_buying() -> void:
 	check("a needed unlock comes first, whatever you can pay", Progress.unlocked == [&"anubis"], str(Progress.unlocked))
 	await press("move_right")
 	await press("jump")
-	check("buying pays the price", Progress.unlocked == [&"anubis", &"air_dash"] and Progress.ankhs == 440, str(Progress.ankhs))
-	check("and is saved at once", saved().unlocked == ["anubis", "air_dash"] and saved().ankhs == 440, str(saved()))
-	check("the counter follows while the shrine is open", (s.get_node("Hud/AnkhCounter/Label") as Label).text == "440", "ok")
-	check("the rest stay on offer", choice.visible and notes() == ["Spear: 150 ankhs", "Set: 120 ankhs"], str(notes()))
+	check("buying pays the price", Progress.unlocked == [&"anubis", &"air_dash"] and Progress.ankhs == 740, str(Progress.ankhs))
+	check("and is saved at once", saved().unlocked == ["anubis", "air_dash"] and saved().ankhs == 740, str(saved()))
+	check("the counter follows while the shrine is open", (s.get_node("Hud/AnkhCounter/Label") as Label).text == "740", "ok")
+	check("the rest stay on offer", choice.visible and notes() == ["Spear: 150 ankhs", "Set: 120 ankhs", "Thoth: 100 ankhs"], str(notes()))
 	await press("move_right")
-	await press("jump")
-	await press("jump")
-	check("buying everything closes the shrine", not paused and not choice.visible and Progress.unlocked.size() == 4 and Progress.ankhs == 170, "%s, %d" % [Progress.unlocked, Progress.ankhs])
+	for i in 4:
+		await press("jump")
+	check("buying everything closes the shrine", not paused and not choice.visible and Progress.unlocked.size() == 6 and Progress.ankhs == 220, "%s, %d" % [Progress.unlocked, Progress.ankhs])
 	check("the last press does not also jump", p.is_on_floor(), "ok")
 	check("the shrine says so", (s.get_node("Shrine/Prompt/HintLabel") as Label).text == "You own every gift", "ok")
 	await press("move_up")
@@ -119,7 +119,7 @@ func check_runs() -> void:
 	p = r.get_node("Player")
 	check("no air dash in a run either", not await can_air_dash(), "ok")
 	p.health.take_damage(50)
-	check("new players are offered four blessings", get_titles(r) == ["Sekhmet", "Horus", "Sobek", "Isis"], str(get_titles(r)))
+	check("new players are offered six blessings", get_titles(r) == ["Sekhmet", "Horus", "Sobek", "Isis", "Ra", "Bastet"], str(get_titles(r)))
 
 	# Everything they can get, at full health: the door must not promise a blessing
 	p.health.restore()
@@ -134,7 +134,7 @@ func check_runs() -> void:
 	await ticks(3)
 	p = r.get_node("Player")
 	p.health.take_damage(50)
-	check("unlocked blessings join the rest", get_titles(r).size() == 6, str(get_titles(r)))
+	check("unlocked blessings join the rest", get_titles(r).size() == 10, str(get_titles(r)))
 	check("the air dash works in a run", await can_air_dash(), "ok")
 
 	# The save must not promise things that do not exist

@@ -22,13 +22,17 @@
 [ext_resource type="Resource" path="res://blessings/sobek/sobek.tres" id="sobek"]
 [ext_resource type="Resource" path="res://blessings/anubis/anubis.tres" id="anubis"]
 [ext_resource type="Resource" path="res://blessings/isis/isis.tres" id="isis"]
+[ext_resource type="Resource" path="res://blessings/ra/ra.tres" id="ra"]
+[ext_resource type="Resource" path="res://blessings/bastet/bastet.tres" id="bastet"]
+[ext_resource type="Resource" path="res://blessings/thoth/thoth.tres" id="thoth"]
+[ext_resource type="Resource" path="res://blessings/osiris/osiris.tres" id="osiris"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
 first_room = ExtResource("2_antechamber")
 middle_rooms = Array[PackedScene]([ExtResource("trap_hall"), ExtResource("shaft"), ExtResource("3_tomb"), ExtResource("arena")])
 last_rooms = Array[PackedScene]([ExtResource("4_burial"), ExtResource("guardian_hall")])
-blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis")])
+blessing_pool = Array[ExtResource("11_data")]([ExtResource("sekhmet"), ExtResource("horus"), ExtResource("set"), ExtResource("sobek"), ExtResource("anubis"), ExtResource("isis"), ExtResource("ra"), ExtResource("bastet"), ExtResource("thoth"), ExtResource("osiris")])
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
 

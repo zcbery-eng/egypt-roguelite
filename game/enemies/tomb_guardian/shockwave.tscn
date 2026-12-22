@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://enemies/tomb_guardian/shockwave.gd" id="1_wave"]
+[ext_resource type="Script" path="res://combat/projectile.gd" id="1_wave"]
 [ext_resource type="Script" path="res://combat/attack_data.gd" id="2_attack"]
 [ext_resource type="Script" path="res://combat/hitbox.gd" id="3_hitbox"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="4_hit"]

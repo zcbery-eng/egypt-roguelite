@@ -49,6 +49,14 @@ func is_invulnerable() -> bool:
 	return _invulnerability_timer > 0.0
 
 
+## From a global point to the nearest part of the hit area. Zero inside it.
+func get_distance_to(point: Vector2) -> float:
+	var shape_owner: int = get_shape_owners()[0]
+	var area: Rect2 = shape_owner_get_shape(shape_owner, 0).get_rect()
+	var local: Vector2 = shape_owner_get_transform(shape_owner).affine_inverse() * to_local(point)
+	return local.distance_to(local.clamp(area.position, area.end))
+
+
 ## Middle of the hit area, in global coordinates.
 func get_center() -> Vector2:
 	return to_global(shape_owner_get_transform(get_shape_owners()[0]).origin)

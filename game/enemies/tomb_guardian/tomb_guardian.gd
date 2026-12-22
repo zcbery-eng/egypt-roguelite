@@ -305,7 +305,7 @@ func _hit_wall() -> void:
 
 
 func _send_shockwave(direction: float, gap: float) -> void:
-	var wave := shockwave_scene.instantiate() as Shockwave
+	var wave := shockwave_scene.instantiate() as Projectile
 	wave.direction = direction
 	wave.position = position + Vector2(direction * gap, 0.0)
 	get_parent().add_child.call_deferred(wave)
