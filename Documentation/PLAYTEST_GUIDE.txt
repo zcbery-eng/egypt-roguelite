@@ -33,12 +33,13 @@ Down attack     Down + Light attack in the air
 Drop down       Down + Jump (gold platforms)
 Take a weapon,
 use the shrine  W or up arrow             Stick or D-pad up
-Quit            Alt + F4
+Pause menu      Esc                       Start
+                (sound volume, full screen, give up the run, quit)
 
 Hold jump to go higher. You cannot be hit at the start of a
 dodge, but an air dash does not protect you.
 Touching an enemy hurts, though less than its attack.
-Sounds are placeholders, so start with the volume low.
+Sounds are placeholders. You can turn them down in the pause menu.
 
 PLEASE TELL US
 1. What killed you, and did you see it coming?

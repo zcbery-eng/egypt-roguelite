@@ -18,12 +18,14 @@ var _delay_timer: float = 0.0
 
 @onready var _title_label: Label = $Title
 @onready var _hint_label: Label = $Hint
+@onready var _leave_button: Button = $LeaveButton
 @onready var _cards: Array[ChoiceCard] = [$Card1, $Card2, $Card3]
 
 
 func _ready() -> void:
 	hide()
 	set_process(false)
+	_leave_button.pressed.connect(_leave)
 	for i: int in _cards.size():
 		_cards[i].pointed_at.connect(_select.bind(i))
 		_cards[i].clicked.connect(_confirm.bind(i))
@@ -58,7 +60,8 @@ func choose_or_leave(title: String, options: Array, notes: Array[String], is_ava
 
 func _ask(title: String, options: Array, notes: Array[String], is_available: Array[bool], can_leave: bool) -> int:
 	_title_label.text = title
-	_hint_label.text = "Left / Right to look, Jump to accept" + (", Dodge to leave" if can_leave else "")
+	_hint_label.text = "Left / Right and Jump, or click" + (". Dodge to leave" if can_leave else "")
+	_leave_button.visible = can_leave
 	_options.assign(options)
 	_is_available = is_available
 	_can_leave = can_leave

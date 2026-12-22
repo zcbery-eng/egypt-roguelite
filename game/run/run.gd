@@ -57,6 +57,7 @@ var _is_locked: bool = false
 @onready var _camera: FollowCamera = $Player/FollowCamera
 @onready var _blessings: BlessingSet = $Player/Blessings
 @onready var _card_choice: CardChoice = $CardChoice
+@onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _notice_label: Label = $ResultLayer/NoticeLabel
 @onready var _fade: ColorRect = $FadeLayer/Fade
 @onready var _result_label: Label = $ResultLayer/ResultLabel
@@ -64,6 +65,8 @@ var _is_locked: bool = false
 
 func _ready() -> void:
 	Progress.load_once()
+	Settings.load_once()
+	_pause_menu.run_abandoned.connect(_on_run_abandoned)
 	_player.died.connect(_on_player_died)
 	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
 	_open_room(start_room)
@@ -226,7 +229,19 @@ func _on_player_died() -> void:
 	_finish("You have fallen", DEATH_DELAY)
 
 
+## Skips the result: whoever gives up wants to be gone.
+func _on_run_abandoned() -> void:
+	_is_locked = true
+	_collect_cleared_room()
+	Progress.save()
+	await _fade_to(1.0, FADE_OUT_TIME)
+	get_tree().paused = false
+	get_tree().change_scene_to_file(SANCTUARY)
+
+
 func _finish(message: String, delay: float) -> void:
+	# The scene changes by itself soon, which must not happen while paused.
+	_pause_menu.is_enabled = false
 	Progress.save()
 	_result_label.text = "%s\nAnkhs earned: %d" % [message, _earned_ankhs]
 	_result_label.show()

@@ -61,7 +61,8 @@ egypt-roguelite/
     ├── camera/          Follow camera, placed under the player in each level
     ├── hazards/         Traps
     ├── audio/           Sound playback and placeholder sounds
-    ├── ui/              Health bars, the player's display and the card choice screen
+    ├── settings/        Volume and screen mode, saved apart from progress
+    ├── ui/              Health bars, the player's display, card choice and pause menu
     ├── tests/           Automated checks. Left out of builds.
     └── levels/
         ├── shared/      Room script and pieces used by several levels
@@ -299,7 +300,9 @@ Progression should eventually be separated from temporary run data.
 - A weapon needs a stand in the sanctuary. Until it is bought, the stand shows its shadow and points to the shrine.
 - In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press.
 - Checks start runs with everything unlocked. Set `has_unlocks = false` to play as a new player, as the room routes do.
-- Checks use their own save file in `.godot/`, set in `test_case.gd`. Base every check on it.
+- `Settings` (`settings/settings.gd`) holds volume and screen mode, in `user://settings.cfg`, apart from progress. The screen mode is saved only once the player picks one.
+- `PauseMenu` (`ui/pause_menu.tscn`) is in the run and the sanctuary. It opens only while nothing else has paused the game. Turn off `is_enabled` before a scene ends on a timer.
+- Checks use their own save and settings files in `.godot/`, set in `test_case.gd`. Base every check on it.
 
 ## 9. DATA-DRIVEN DESIGN
 

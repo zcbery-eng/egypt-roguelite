@@ -31,6 +31,7 @@ func _ready() -> void:
 	for stand: WeaponStand in _stands.get_children():
 		stand.taken.connect(_on_weapon_taken)
 	Progress.load_once()
+	Settings.load_once()
 	_equip(_get_last_weapon())
 	_apply_unlocks()
 	_shrine.used.connect(_on_shrine_used)

@@ -3,10 +3,11 @@ extends SceneTree
 ## overrides run(). See run_all.gd for how to run them.
 
 const ACTIONS: Array[String] = [
-	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack",
+	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack", "pause",
 ]
 
 var save_path: String = "res://.godot/test_save_%d.json" % OS.get_process_id()
+var settings_path: String = "res://.godot/test_settings_%d.cfg" % OS.get_process_id()
 ## Whether runs start with everything from the shrine already bought.
 var has_unlocks: bool = true
 var _passed: int = 0
@@ -14,8 +15,9 @@ var _failed: int = 0
 
 
 func _initialize() -> void:
-	# Never the player's own save. Each file runs in its own process, side by side.
+	# Never the player's own files. Each test runs in its own process, side by side.
 	Progress.use_file(save_path)
+	Settings.use_file(settings_path)
 	_run_and_quit()
 
 
@@ -76,7 +78,7 @@ func _run_and_quit() -> void:
 	# A run saves when it closes, so close it before cleaning up.
 	if current_scene != null:
 		current_scene.free()
-	for path: String in [save_path, save_path + ".damaged"]:
+	for path: String in [save_path, save_path + ".damaged", settings_path]:
 		DirAccess.remove_absolute(path)
 	print("%d passed, %d failed" % [_passed, _failed])
 	# Making no checks at all counts as a failure.
