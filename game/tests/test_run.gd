@@ -50,20 +50,20 @@ func leave_room() -> int:
 	return -1
 
 
-func wait_for_new_run() -> bool:
+func wait_for_sanctuary() -> bool:
 	var old: Node = current_scene
 	for i in 400:
 		await physics_frame
 		if current_scene != null and current_scene != old:
 			await ticks(3)
 			p = current_scene.get_node("Player")
-			return true
+			return current_scene is Sanctuary
 	return false
 
 
 func run() -> void:
 	var main: String = ProjectSettings.get_setting("application/run/main_scene")
-	check("F5 opens the run", main == "res://run/run.tscn", main)
+	check("F5 opens the sanctuary", main == "res://sanctuary/sanctuary.tscn", main)
 	await start(0, false)
 	check("starts in the first room, at its entrance", get_run().get_room_index() == 0 and absf(p.position.x - 240) < 1 and p.is_on_floor(), str(p.position))
 
@@ -99,7 +99,7 @@ func run() -> void:
 	p.health.take_damage(999)
 	p.died.emit()
 	check("dying afterwards does not replace it", label.text.contains("Tomb cleared"), "ok")
-	check("a new run follows, with full health", await wait_for_new_run() and get_run().get_room_index() == 0 and p.health.current == 100, str(p.health.current))
+	check("then the player returns to the sanctuary, with full health", await wait_for_sanctuary() and p.health.current == 100, str(p.health.current))
 
 	# Every room greets the player calmly
 	for index in 3:
@@ -153,4 +153,4 @@ func run() -> void:
 	await ticks(3)
 	label = get_run().get_node("ResultLayer/ResultLabel")
 	check("death shows a message", label.visible and label.text == "You have fallen", label.text)
-	check("death returns to the first room with full health", await wait_for_new_run() and get_run().get_room_index() == 0 and p.health.current == 100, "room %d, %d health" % [get_run().get_room_index(), p.health.current])
+	check("death returns to the sanctuary with full health", await wait_for_sanctuary() and p.health.current == 100, str(p.health.current))

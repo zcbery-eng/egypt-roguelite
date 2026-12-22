@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="6_hit_heavy"]
 [ext_resource type="Texture2D" path="res://player/player_daggers.png" id="7_sheet"]
 [ext_resource type="Texture2D" path="res://weapons/daggers/icon.png" id="8_icon"]
+[ext_resource type="Texture2D" path="res://weapons/daggers/stand.png" id="stand"]
 
 [sub_resource type="Resource" id="near_cut"]
 resource_name = "Near Cut"
@@ -112,6 +113,7 @@ title = "Dual Daggers"
 description = "Short reach and a fast five-hit flurry. The heavy attack lunges forward."
 icon = ExtResource("8_icon")
 player_sheet = ExtResource("7_sheet")
+stand_sprite = ExtResource("stand")
 light_combo = Array[ExtResource("1_attack")]([SubResource("near_cut"), SubResource("off_cut"), SubResource("near_cut"), SubResource("off_cut"), SubResource("cross_cut")])
 heavy_attack = SubResource("lunge")
 down_attack = SubResource("down_stab")

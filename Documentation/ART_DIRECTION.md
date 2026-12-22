@@ -94,6 +94,7 @@ node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png
 node Assets/pixel_art/weapons.js game
+node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png
 ```

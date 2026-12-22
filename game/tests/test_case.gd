@@ -3,7 +3,7 @@ extends SceneTree
 ## overrides run(). See run_all.gd for how to run them.
 
 const ACTIONS: Array[String] = [
-	"move_left", "move_right", "move_down", "jump", "dodge", "light_attack", "heavy_attack",
+	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack",
 ]
 
 var _passed: int = 0
@@ -46,7 +46,7 @@ func release() -> void:
 
 ## Starts a run in the given room. Unless rooms are given, the run is always the
 ## antechamber, the tomb and the burial chamber: 0, 1 and 2.
-## Weapons: 0 khopesh, 1 daggers, -1 shows the choice.
+## Weapons: 0 khopesh, 1 daggers.
 func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] = []) -> Run:
 	release()
 	paused = false
@@ -54,7 +54,7 @@ func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] =
 		current_scene.free()
 	var new_run := (load("res://run/run.tscn") as PackedScene).instantiate() as Run
 	new_run.start_room = room_index
-	new_run.start_weapon = weapon_index
+	Run.chosen_weapon = load(["res://weapons/khopesh/khopesh.tres", "res://weapons/daggers/daggers.tres"][weapon_index])
 	for name: String in (rooms if not rooms.is_empty() else ["antechamber", "tomb", "burial_chamber"]):
 		new_run.fixed_rooms.append(load("res://levels/tomb/%s.tscn" % name))
 	root.add_child(new_run)

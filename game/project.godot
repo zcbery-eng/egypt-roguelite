@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Egyptian Roguelite"
-run/main_scene="res://run/run.tscn"
+run/main_scene="res://sanctuary/sanctuary.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [debug]
@@ -134,7 +134,7 @@ move_right={
 )]
 }
 move_up={
-"deadzone": 0.2,
+"deadzone": 0.7,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",

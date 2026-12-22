@@ -55,7 +55,6 @@ func check_order() -> void:
 	check("all six pairs of middle rooms happen", seen.size() == 6, str(seen.keys()))
 	# A real run, as the game starts it
 	var normal: Run = (load("res://run/run.tscn") as PackedScene).instantiate()
-	normal.start_weapon = 0
 	root.add_child(normal)
 	current_scene.free()
 	current_scene = normal

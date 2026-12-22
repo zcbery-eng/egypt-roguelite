@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="6_hit_heavy"]
 [ext_resource type="Texture2D" path="res://player/player_khopesh.png" id="7_sheet"]
 [ext_resource type="Texture2D" path="res://weapons/khopesh/icon.png" id="8_icon"]
+[ext_resource type="Texture2D" path="res://weapons/khopesh/stand.png" id="stand"]
 
 [sub_resource type="Resource" id="light_1"]
 resource_name = "Light 1"
@@ -112,6 +113,7 @@ title = "Khopesh"
 description = "Long reach and heavy blows. Strikes before enemies can get close."
 icon = ExtResource("8_icon")
 player_sheet = ExtResource("7_sheet")
+stand_sprite = ExtResource("stand")
 light_combo = Array[ExtResource("1_attack")]([SubResource("light_1"), SubResource("light_2"), SubResource("light_3")])
 heavy_attack = SubResource("heavy")
 down_attack = SubResource("down_light")

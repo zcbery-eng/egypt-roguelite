@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 
 ## Shows the options and waits. Returns the index of the chosen one.
 ## Takes any array of CardData with at least one entry.
-func choose(title: String, options: Array, selected: int = 0) -> int:
+func choose(title: String, options: Array) -> int:
 	_title_label.text = title
 	_options.assign(options)
 	_delay_timer = CONFIRM_DELAY
@@ -47,7 +47,7 @@ func choose(title: String, options: Array, selected: int = 0) -> int:
 		if _cards[i].visible:
 			_cards[i].position.x = (1920.0 - width) / 2.0 + i * (CARD_WIDTH + CARD_GAP)
 			_cards[i].show_card(_options[i])
-	_select(selected)
+	_select(0)
 	show()
 	set_process(true)
 	var index: int = await _chosen

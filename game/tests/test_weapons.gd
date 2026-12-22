@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## Choosing a weapon at the start of a run, and how the daggers behave.
+## How the daggers behave.
 
 const ST := Enemy.State
 const DAGGERS: String = "res://weapons/daggers/daggers.tres"
@@ -45,52 +45,6 @@ func mash(limit: int) -> Array[int]:
 
 
 func run() -> void:
-	await check_choice()
-	await check_daggers()
-
-
-func check_choice() -> void:
-	var r: Run = open_run(0, -1)
-	var choice: CardChoice = r.get_node("CardChoice")
-	p = r.get_node("Player")
-	await ticks(5)
-	var titles: Array = choice._options.map(func(c: CardData) -> String: return c.title)
-	check("a run begins with a weapon choice, paused", paused and choice.visible and titles == ["Khopesh", "Dual Daggers"], str(titles))
-	check("only two cards show, centered", not choice.get_node("Card3").visible and is_equal_approx(choice.get_node("Card1").position.x + choice.get_node("Card2").position.x + 360, 1920), "ok")
-	await ticks(30)
-	await tap("move_right")
-	await ticks(2)
-	await tap("jump")
-	for i in 60:
-		await physics_frame
-		if not paused: break
-	await ticks(5)
-	check("choosing equips the daggers", not paused and p.combat.weapon == load(DAGGERS), p.combat.weapon.title)
-	check("the player is drawn holding them", p.get_node("Visual").texture == load(DAGGERS).player_sheet, "ok")
-	check("accepting does not also jump", p.is_on_floor(), str(p.position.y))
-	check("the screen is clear again", (r.get_node("FadeLayer/Fade") as ColorRect).color.a == 0.0, "ok")
-	r = open_run(0, -1)
-	choice = r.get_node("CardChoice")
-	await ticks(5)
-	check("the next run starts on the same weapon", choice._selected == 1, str(choice._selected))
-	await ticks(30)
-	var click := InputEventMouseButton.new()
-	click.button_index = MOUSE_BUTTON_LEFT
-	click.pressed = true
-	click.position = (choice.get_node("Card1") as Control).get_global_rect().get_center()
-	click.global_position = click.position
-	root.push_input(click, true)
-	for i in 60:
-		await physics_frame
-		if not paused: break
-	p = r.get_node("Player")
-	check("clicking a card picks it", p.combat.weapon.title == "Khopesh" and not p.is_attacking(), p.combat.weapon.title)
-	r = open_run(1, 1)
-	await ticks(3)
-	check("start_weapon skips the choice", not paused and r.get_node("Player").combat.weapon.title == "Dual Daggers", "ok")
-
-
-func check_daggers() -> void:
 	await fight("undead_warrior", 100)
 	var hits: Array[int] = await mash(120)
 	check("flurry of five", hits == [7, 7, 7, 7, 15], str(hits))

@@ -3,16 +3,18 @@ extends Node2D
 ## One attempt at the game: a series of rooms, played until death or the last exit.
 ##
 ## Keeps the player, camera and health display while rooms are swapped beneath
-## them, so anything on the player carries over. Reloading it starts a new run.
+## them, so anything on the player carries over. Ends in the sanctuary, where the
+## next run starts.
 
+const SANCTUARY: String = "res://sanctuary/sanctuary.tscn"
 const FADE_OUT_TIME: float = 0.15
 const FADE_IN_TIME: float = 0.2
 const CHOICE_FADE: float = 0.8
 const CHOICE_COUNT: int = 3
 const NOTICE_TIME: float = 3.0
-const CHOICE_FADE_IN_TIME: float = 0.25
 const DEATH_DELAY: float = 2.0
 const RESULT_TIME: float = 4.0
+const RETURN_FADE_TIME: float = 0.4
 
 ## Always the first room.
 @export var first_room: PackedScene
@@ -24,17 +26,13 @@ const RESULT_TIME: float = 4.0
 @export var last_rooms: Array[PackedScene] = []
 ## Plays exactly these rooms instead of choosing. For testing; empty is normal.
 @export var fixed_rooms: Array[PackedScene] = []
-## Weapons to choose from at the start. Up to three.
-@export var weapons: Array[WeaponData] = []
 ## Every blessing that can be offered.
 @export var blessing_pool: Array[BlessingData] = []
 ## Which room to begin in. Change it to try a later room; 0 is the normal start.
 @export var start_room: int = 0
-## Skips the weapon choice and starts with this one. -1 asks, the normal start.
-@export var start_weapon: int = -1
 
-## Remembered between runs, so trying again takes one press.
-static var _last_weapon: int = 0
+## The weapon taken in the sanctuary, kept between runs. The player's own when null.
+static var chosen_weapon: WeaponData
 
 ## This run's rooms, in the order they are played.
 var rooms: Array[PackedScene] = []
@@ -59,10 +57,10 @@ func _ready() -> void:
 	_player.died.connect(_on_player_died)
 	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
 	_open_room(start_room)
-	if start_weapon >= 0:
-		_player.combat.equip(weapons[start_weapon])
-	else:
-		_choose_weapon()
+	if chosen_weapon != null:
+		_player.combat.equip(chosen_weapon)
+	_fade.color.a = 1.0
+	_fade_to(0.0, FADE_IN_TIME)
 
 
 func _physics_process(delta: float) -> void:
@@ -85,16 +83,6 @@ func _pick_rooms() -> Array[PackedScene]:
 		picked.append(middle_rooms[index])
 	picked.append_array(last_rooms)
 	return picked
-
-
-func _choose_weapon() -> void:
-	get_tree().paused = true
-	_fade.color.a = CHOICE_FADE
-	_last_weapon = await _card_choice.choose("Choose your weapon", weapons, _last_weapon)
-	_player.combat.equip(weapons[_last_weapon])
-	# Still paused, so the press that chose does not also jump or attack.
-	await _fade_to(0.0, CHOICE_FADE_IN_TIME)
-	get_tree().paused = false
 
 
 func _open_room(index: int) -> void:
@@ -183,7 +171,9 @@ func _finish(message: String, delay: float) -> void:
 	_result_label.text = message
 	_result_label.show()
 	await get_tree().create_timer(delay).timeout
-	get_tree().reload_current_scene()
+	create_tween().tween_property(_result_label, "modulate:a", 0.0, RETURN_FADE_TIME)
+	await _fade_to(1.0, RETURN_FADE_TIME)
+	get_tree().change_scene_to_file(SANCTUARY)
 
 
 func _get_summary() -> String:

@@ -1,0 +1,54 @@
+class_name Sanctuary
+extends Node2D
+## The safe room where the game starts and every run ends.
+##
+## The player takes a weapon from a stand, then starts a run through the portal.
+## Holds its own player: nothing carries over from a run.
+
+const FADE_OUT_TIME: float = 0.15
+const FADE_IN_TIME: float = 0.35
+
+@export var bounds: Rect2i = Rect2i(0, 0, 1920, 1080)
+## Loaded together with the sanctuary, so leaving is instant.
+@export var run_scene: PackedScene
+
+@onready var _player: Player = $Player
+@onready var _stands: Node2D = $WeaponStands
+@onready var _exit: Area2D = $Exit
+@onready var _fade: ColorRect = $FadeLayer/Fade
+@onready var _take_sound: AudioStreamPlayer = $TakeSound
+
+
+func _ready() -> void:
+	_player.enter_room(($Entrance as Marker2D).global_position, 1.0)
+	($Player/FollowCamera as FollowCamera).show_area(bounds)
+	for stand: WeaponStand in _stands.get_children():
+		stand.taken.connect(_on_weapon_taken)
+	_equip(Run.chosen_weapon if Run.chosen_weapon != null else _player.combat.weapon)
+	_exit.body_entered.connect(_on_exit_entered)
+	_fade.color.a = 1.0
+	create_tween().tween_property(_fade, "color:a", 0.0, FADE_IN_TIME)
+
+
+func _equip(weapon: WeaponData) -> void:
+	Run.chosen_weapon = weapon
+	_player.combat.equip(weapon)
+	for stand: WeaponStand in _stands.get_children():
+		stand.set_empty(stand.weapon == weapon)
+
+
+func _on_weapon_taken(weapon: WeaponData) -> void:
+	# Equipping would cut the swing short.
+	if _player.is_attacking():
+		return
+	_equip(weapon)
+	_take_sound.play()
+
+
+func _on_exit_entered(_body: Node2D) -> void:
+	get_tree().paused = true
+	var tween: Tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(_fade, "color:a", 1.0, FADE_OUT_TIME)
+	await tween.finished
+	get_tree().paused = false
+	get_tree().change_scene_to_packed(run_scene)

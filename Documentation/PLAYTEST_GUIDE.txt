@@ -11,10 +11,11 @@ not digitally signed. If you trust the person who sent it to you, choose
 "More info", then "Run anyway".
 
 GOAL
-Choose a weapon, go through the lit passages to the guardian's hall,
-defeat the guardian, and enter the turquoise portal behind it.
-Your health does not refill between rooms. If you die, you start again
-from the first room.
+You begin in the sanctuary. Take a weapon from its stand by pressing up,
+then enter the portal to start a run. Go through the lit passages to the
+guardian's hall, defeat the guardian, and enter the portal behind it.
+Your health does not refill between rooms. If you die, you return
+to the sanctuary.
 Defeat every enemy in a room and you may choose a blessing at its door.
 It lasts until you die. You can also run past enemies and go without.
 
@@ -27,6 +28,7 @@ Heavy attack    K or right mouse          Y
 Air dash        Dodge button in the air
 Down attack     Down + Light attack in the air
 Drop down       Down + Jump (gold platforms)
+Take a weapon   W or up arrow             Stick or D-pad up
 Quit            Alt + F4
 
 Hold jump to go higher. You cannot be hit at the start of a

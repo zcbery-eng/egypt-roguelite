@@ -1,0 +1,263 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sanctuary/sanctuary.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/back_wall.png" id="r2"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/painting_sun.png" id="r3"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/column_tall.png" id="r4"]
+[ext_resource type="PackedScene" path="res://levels/tomb/torch.tscn" id="r5"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/floor.png" id="r6"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/wall.png" id="r7"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/ceiling.png" id="r8"]
+[ext_resource type="PackedScene" path="res://levels/tomb/portal_doorway.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://run/run.tscn" id="run"]
+[ext_resource type="PackedScene" path="res://sanctuary/weapon_stand.tscn" id="stand"]
+[ext_resource type="Resource" path="res://weapons/khopesh/khopesh.tres" id="khopesh"]
+[ext_resource type="Resource" path="res://weapons/daggers/daggers.tres" id="daggers"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/ankh.png" id="ankh"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/papyrus.png" id="papyrus"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="camera"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="take"]
+
+[sub_resource type="Gradient" id="spirit_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.34, 0.15, 0.6, 0.62, 0.14, 0.1, 0.35, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="spirit_glow"]
+gradient = SubResource("spirit_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="shape_Floor"]
+size = Vector2(1920, 120)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_RightWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_Ceiling"]
+size = Vector2(1728, 96)
+
+[sub_resource type="RectangleShape2D" id="shape_Exit"]
+size = Vector2(80, 180)
+
+[node name="Sanctuary" type="Node2D"]
+script = ExtResource("r1")
+bounds = Rect2i(0, 0, 1920, 1080)
+run_scene = ExtResource("run")
+
+[node name="Background" type="Node2D" parent="."]
+
+
+[node name="Border" type="Polygon2D" parent="Background"]
+color = Color(0.2, 0.153, 0.11, 1)
+polygon = PackedVector2Array(-64, -64, 1984, -64, 1984, 1144, -64, 1144)
+
+[node name="Wall" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 360)
+
+[node name="Painting1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(766, 150)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Column1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(150, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Column2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(640, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Column3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1270, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Column4" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1720, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Torch1" parent="Background" instance=ExtResource("r5")]
+position = Vector2(691, 440)
+
+[node name="Torch2" parent="Background" instance=ExtResource("r5")]
+position = Vector2(1321, 440)
+
+[node name="SpiritGlow" type="Sprite2D" parent="Background"]
+material = SubResource("additive")
+position = Vector2(420, 740)
+scale = Vector2(11, 11)
+texture = SubResource("spirit_glow")
+
+[node name="Ankh" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(294, 627)
+scale = Vector2(3, 3)
+texture = ExtResource("ankh")
+centered = false
+
+[node name="Papyrus1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(184, 747)
+scale = Vector2(3, 3)
+texture = ExtResource("papyrus")
+centered = false
+
+[node name="Papyrus2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(524, 747)
+scale = Vector2(3, 3)
+texture = ExtResource("papyrus")
+centered = false
+
+[node name="Papyrus3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1354, 747)
+scale = Vector2(3, 3)
+texture = ExtResource("papyrus")
+centered = false
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 960)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(960, 60)
+shape = SubResource("shape_Floor")
+
+[node name="Visual" type="Sprite2D" parent="Floor"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 40)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_LeftWall")
+
+[node name="Visual" type="Sprite2D" parent="LeftWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1824, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_RightWall")
+
+[node name="Visual" type="Sprite2D" parent="RightWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r7")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(96, 18)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2(864, 48)
+shape = SubResource("shape_Ceiling")
+
+[node name="Visual" type="Sprite2D" parent="Ceiling"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 576, 32)
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(420, 960)
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(1620, 960)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+position = Vector2(0, -90)
+shape = SubResource("shape_Exit")
+
+[node name="Doorway" parent="Exit" instance=ExtResource("r10")]
+position = Vector2(-78, -222)
+
+[node name="WeaponStands" type="Node2D" parent="."]
+
+[node name="Khopesh" parent="WeaponStands" instance=ExtResource("stand")]
+position = Vector2(860, 960)
+weapon = ExtResource("khopesh")
+
+[node name="Daggers" parent="WeaponStands" instance=ExtResource("stand")]
+position = Vector2(1120, 960)
+weapon = ExtResource("daggers")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(420, 960)
+
+[node name="FollowCamera" parent="Player" instance=ExtResource("camera")]
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="TakeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("take")

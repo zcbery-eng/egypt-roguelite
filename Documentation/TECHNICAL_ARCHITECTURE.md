@@ -50,7 +50,8 @@ egypt-roguelite/
 ├── Assets/              Source art. Not imported by Godot.
 └── game/                Godot project root (res://)
     ├── project.godot
-    ├── run/             The run: main scene, room order, transitions, results
+    ├── run/             The run: room order, transitions, results
+    ├── sanctuary/       The safe room between runs: main scene, weapon stands
     ├── blessings/       Rewards: shared scripts, one folder per god
     ├── player/          Player scene, movement and attack scripts
     ├── combat/          Shared health, hitbox, hurtbox and attack data
@@ -155,9 +156,9 @@ The architecture should eventually support:
 
 - `WeaponData` holds a weapon's light combo (any number of attacks, in order), its heavy attack and an optional downward light attack. `AttackData` holds one attack's damage, timing, reach, forward step, knockback, hit-stop, and when a dodge or another attack can interrupt it. Both are read-only; never store run or swing state in them.
 - Each weapon also has a `player_sheet`: the whole player drawn holding it. All sheets share the same rows and frame counts, so `PlayerVisual` only swaps the texture. Change weapons with `PlayerCombat.equip()`.
-- To add a weapon, create its `.tres` and sheet, then add it to `weapons` in `run.tscn`. The choice screen fits three.
+- To add a weapon, create its `.tres`, sheet and `stand_sprite`, then add a `WeaponStand` for it to `sanctuary.tscn`.
 - `CardChoice` (`ui/card_choice.gd`) offers any `CardData`: a title, text and icon. `WeaponData` and `BlessingData` both extend it.
-- A run starts with a weapon choice. Set `start_weapon` on `Run` to skip it while testing.
+- The player takes a weapon from a stand in the sanctuary by pressing up. `Run.chosen_weapon` remembers it between runs, until the game closes. A run opened on its own uses the khopesh.
 - `Player` decides when an attack may start or be interrupted. `PlayerCombat` runs the attack.
 - `PlayerVisual` shows the player's sprite frames. It only reads from `Player` and `PlayerCombat` and never affects them. `AttackData.animation` names the animation an attack uses; a new name must be added to `PlayerVisual.ATTACKS`.
 - `Hitbox` hits each `Hurtbox` once per swing, and `Hurtbox` passes damage to `Health`. Enemies should reuse all three.
@@ -241,8 +242,9 @@ Procedural generation is not part of the first prototype.
 
 ### Current Implementation
 
-- `run/run.tscn` is the main scene. `Run` keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
-- Dying, or leaving the last room, reloads the run scene. That discards all run data.
+- `sanctuary/sanctuary.tscn` is the main scene. It has its own player and loads the run with it, so the portal opens without a wait. Every run ends by returning here.
+- `Run` (`run/run.tscn`) keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
+- Dying, or leaving the last room, shows the result and returns to the sanctuary. The run scene is freed, which discards all run data.
 - Set `start_room` on `Run` to try a later room of a run, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
 - `Run` builds each run from `first_room`, `middle_count` rooms picked from `middle_rooms`, and `last_rooms`: the burial chamber, then the guardian's hall. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
