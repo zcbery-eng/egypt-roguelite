@@ -88,13 +88,13 @@ position = Vector2(0, -100)
 enabled = false
 
 [node name="AlertLabel" type="Label" parent="."]
+theme_type_variation = &"Heading"
 visible = false
 offset_left = -30.0
 offset_top = -248.0
 offset_right = 30.0
 offset_bottom = -184.0
 theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
-theme_override_font_sizes/font_size = 48
 text = "!"
 horizontal_alignment = 1
 

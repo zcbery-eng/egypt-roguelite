@@ -98,4 +98,13 @@ node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png
+node Assets/pixel_art/fonts.js game
+node Assets/pixel_art/pause_menu.js game
 ```
+
+## 6. TEXT
+
+- The game has its own two fonts, drawn in `Assets/pixel_art/fonts.js`: `text.ttf` for reading and `heading.ttf` for titles and names.
+- `game/ui/game_theme.tres` applies them everywhere. Give a label the `Heading` type variation to use the heading font.
+- Never set a font size. The theme's size of 30 makes one font pixel match one art pixel.
+- Headings have capitals only, plus digits and `! ? . , : ' -`. Add other characters to the script when needed.

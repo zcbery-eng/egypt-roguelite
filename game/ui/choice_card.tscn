@@ -22,25 +22,24 @@ position = Vector2(180, 116)
 scale = Vector2(6, 6)
 
 [node name="TitleLabel" type="Label" parent="."]
+theme_type_variation = &"Heading"
 offset_left = 24.0
-offset_top = 188.0
+offset_top = 192.0
 offset_right = 336.0
 offset_bottom = 244.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
-theme_override_font_sizes/font_size = 38
 text = ""
 horizontal_alignment = 1
 
 
 [node name="DescriptionLabel" type="Label" parent="."]
-offset_left = 32.0
-offset_top = 276.0
-offset_right = 328.0
-offset_bottom = 424.0
+offset_left = 27.0
+offset_top = 273.0
+offset_right = 333.0
+offset_bottom = 429.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.918, 0.875, 0.741, 1)
-theme_override_font_sizes/font_size = 24
 text = ""
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -53,6 +52,5 @@ offset_bottom = 500.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 30
+theme_override_constants/outline_size = 12
 horizontal_alignment = 1
