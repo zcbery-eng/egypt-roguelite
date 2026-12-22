@@ -93,6 +93,7 @@ node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
 node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png
+node Assets/pixel_art/player.js spear game/player/player_spear.png
 node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/tomb.js game

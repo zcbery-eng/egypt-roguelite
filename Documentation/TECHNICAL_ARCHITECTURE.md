@@ -292,8 +292,9 @@ Progression should eventually be separated from temporary run data.
 - An enemy's `ankhs` value is what it drops in a run. `Run` scatters `AnkhDrop`s when the room reports the defeat, so enemies the guardian summons drop nothing. Ankhs count once collected.
 - Drops fly to a player who is near, and all of them do once the room is cleared. A cleared room always pays in full, even if the player leaves or dies first. Drops left in an uncleared room are lost.
 - `UnlockData` is something the shrine sells for good: an id, a price, the card that shows it and an optional earlier unlock it needs. `Progress.is_unlocked(id)` tells whether it is owned.
-- To sell a blessing, set its `unlock_id`, add an `UnlockData` in `progress/unlocks/` that uses the blessing as its card, and add that to `unlocks` in `shrine.tscn`. The shrine shows the first three that are not owned.
+- To sell a blessing or a weapon, set its `unlock_id`, add an `UnlockData` in `progress/unlocks/` that uses it as its card, and add that to `unlocks` in `shrine.tscn`. The shrine shows the first three that are not owned.
 - The air dash is the unlock `Progress.AIR_DASH`. `Run` and `Sanctuary` turn it on for their player; test rooms always have it.
+- A weapon needs a stand in the sanctuary. Until it is bought, the stand shows its shadow and points to the shrine.
 - In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press.
 - Checks start runs with everything unlocked. Set `has_unlocks = false` to play as a new player, as the room routes do.
 - Checks use their own save file in `.godot/`, set in `test_case.gd`. Base every check on it.

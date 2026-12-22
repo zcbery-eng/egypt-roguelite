@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="Script" path="res://weapons/weapon_data.gd" id="2_weapon"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="3_swing_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="4_swing_heavy"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="5_hit_light"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="6_hit_heavy"]
+[ext_resource type="Texture2D" path="res://player/player_spear.png" id="7_sheet"]
+[ext_resource type="Texture2D" path="res://weapons/spear/icon.png" id="8_icon"]
+[ext_resource type="Texture2D" path="res://weapons/spear/stand.png" id="stand"]
+
+[sub_resource type="Resource" id="thrust_1"]
+resource_name = "Thrust 1"
+script = ExtResource("1_attack")
+damage = 11
+windup = 0.12
+active = 0.08
+recovery = 0.26
+dodge_cancel_delay = 0.05
+chain_delay = 0.1
+hitbox_size = Vector2(144, 54)
+hitbox_offset = Vector2(102, -55)
+step_distance = 0.0
+knockback = Vector2(300, 0)
+hit_stop = 0.05
+animation = &"light_1"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="thrust_2"]
+resource_name = "Thrust 2"
+script = ExtResource("1_attack")
+damage = 11
+windup = 0.12
+active = 0.08
+recovery = 0.26
+dodge_cancel_delay = 0.05
+chain_delay = 0.1
+hitbox_size = Vector2(144, 54)
+hitbox_offset = Vector2(102, -55)
+step_distance = 0.0
+knockback = Vector2(300, 0)
+hit_stop = 0.05
+animation = &"light_2"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[sub_resource type="Resource" id="long_thrust"]
+resource_name = "Long Thrust (finisher)"
+script = ExtResource("1_attack")
+damage = 18
+windup = 0.16
+active = 0.1
+recovery = 0.36
+dodge_cancel_delay = 0.15
+chain_delay = 0.36
+hitbox_size = Vector2(153, 62)
+hitbox_offset = Vector2(106, -55)
+step_distance = 16.0
+knockback = Vector2(480, -100)
+hit_stop = 0.08
+animation = &"light_3"
+screen_shake = 6.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+stagger_power = 2
+
+[sub_resource type="Resource" id="pierce"]
+resource_name = "Pierce"
+script = ExtResource("1_attack")
+damage = 26
+windup = 0.32
+active = 0.12
+recovery = 0.46
+dodge_cancel_delay = 0.28
+chain_delay = 0.46
+hitbox_size = Vector2(156, 62)
+hitbox_offset = Vector2(108, -52)
+step_distance = 60.0
+knockback = Vector2(560, -160)
+hit_stop = 0.1
+animation = &"heavy"
+screen_shake = 10.0
+swing_sound = ExtResource("4_swing_heavy")
+hit_sound = ExtResource("6_hit_heavy")
+stagger_power = 3
+
+[sub_resource type="Resource" id="plunge"]
+resource_name = "Plunge"
+script = ExtResource("1_attack")
+damage = 12
+windup = 0.1
+active = 0.12
+recovery = 0.18
+dodge_cancel_delay = 0.0
+chain_delay = 0.08
+hitbox_size = Vector2(72, 100)
+hitbox_offset = Vector2(18, 24)
+step_distance = 0.0
+knockback = Vector2(200, 0)
+hit_stop = 0.05
+animation = &"down_light"
+screen_shake = 3.0
+swing_sound = ExtResource("3_swing_light")
+hit_sound = ExtResource("5_hit_light")
+
+[resource]
+script = ExtResource("2_weapon")
+title = "Spear"
+description = "The longest reach, but slow and narrow. The heavy attack drives through a line."
+icon = ExtResource("8_icon")
+id = &"spear"
+unlock_id = &"spear"
+player_sheet = ExtResource("7_sheet")
+stand_sprite = ExtResource("stand")
+light_combo = Array[ExtResource("1_attack")]([SubResource("thrust_1"), SubResource("thrust_2"), SubResource("long_thrust")])
+heavy_attack = SubResource("pierce")
+down_attack = SubResource("plunge")

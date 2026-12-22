@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://sanctuary/weapon_stand.tscn" id="stand"]
 [ext_resource type="Resource" path="res://weapons/khopesh/khopesh.tres" id="khopesh"]
 [ext_resource type="Resource" path="res://weapons/daggers/daggers.tres" id="daggers"]
+[ext_resource type="Resource" path="res://weapons/spear/spear.tres" id="spear"]
 [ext_resource type="Texture2D" path="res://sanctuary/art/ankh.png" id="ankh"]
 [ext_resource type="Texture2D" path="res://sanctuary/art/papyrus.png" id="papyrus"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
@@ -145,7 +146,7 @@ centered = false
 
 [node name="Papyrus3" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(1394, 747)
+position = Vector2(1404, 747)
 scale = Vector2(3, 3)
 texture = ExtResource("papyrus")
 centered = false
@@ -245,12 +246,16 @@ position = Vector2(760, 960)
 [node name="WeaponStands" type="Node2D" parent="."]
 
 [node name="Khopesh" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(1010, 960)
+position = Vector2(950, 960)
 weapon = ExtResource("khopesh")
 
 [node name="Daggers" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(1240, 960)
+position = Vector2(1140, 960)
 weapon = ExtResource("daggers")
+
+[node name="Spear" parent="WeaponStands" instance=ExtResource("stand")]
+position = Vector2(1330, 960)
+weapon = ExtResource("spear")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(420, 960)

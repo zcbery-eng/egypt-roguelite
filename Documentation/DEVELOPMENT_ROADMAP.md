@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 17 are built and being evaluated.
+Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 to 18 are built and being evaluated.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -85,7 +85,7 @@ Each milestone is playable and evaluated before the next begins.
 - Some existing blessings start locked, so the shrine has more than one thing to offer.
 - Done when players save up for something they want.
 
-### Milestone 18: Third Weapon
+### Milestone 18: Third Weapon (built, being evaluated)
 - A weapon with a different rhythm from the khopesh and the daggers, bought at the shrine.
 - Done when testers want to buy it, and some keep using it.
 
@@ -117,7 +117,7 @@ These depend on runs being fun first:
 - **Scene flow (Milestone 15).** Done. Every run ends in the sanctuary, which is now the main scene.
 - **Permanent data (Milestone 16).** Done for ankhs and the last weapon; unlocks follow in Milestone 17. `Progress` is a class with shared values rather than an autoload. Run data stays on the run and is still discarded.
 - **Checks must never touch a player's save (Milestone 16).** Done. They use their own save file.
-- **Unlocks (Milestone 17).** Done for blessings and the air dash. Weapons follow in Milestone 18. Blessings that need it, such as Set, must not be offered without it.
+- **Unlocks (Milestone 17).** Done for blessings, the air dash and weapons. Blessings that need it, such as Set, must not be offered without it.
 
 ## DECIDED
 
@@ -137,11 +137,11 @@ These depend on runs being fun first:
 - The air dash becomes an unlock.
 - The currency is called ankhs. Players keep all of it when they die.
 - Enemies drop ankhs on the ground. They fly to a nearby player, and clearing the room brings in the rest. Leaving an uncleared room loses the ones left behind.
-- The shrine sells the air dash (60 ankhs), Anubis (100) and Set (120, after the air dash). Clearing a whole run earns 100 to 122. Everything else, including both weapons, is there from the start.
+- The shrine sells the air dash (60 ankhs), Anubis (100), the spear (150) and Set (120, after the air dash). Clearing a whole run earns 100 to 122. Everything else, including the khopesh and the daggers, is there from the start.
+- The third weapon is a spear: the longest reach, but slow and narrow, with less damage over time than the khopesh.
 
 ## OPEN DECISIONS
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
 | Is a five-room run too long? | Stage 2 evaluation | Cut to one middle room if runs pass about 10 minutes |
-| Which weapon is third? | Milestone 18 | The spear: its long reach differs most from the other two |

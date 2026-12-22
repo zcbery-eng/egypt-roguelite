@@ -69,32 +69,40 @@ func check_buying() -> void:
 	check("a new player has no air dash", not await can_air_dash(), "ok")
 	await use_shrine()
 	check("the shrine opens, paused", paused and choice.visible, "ok")
-	check("it shows prices and what is needed first", notes() == ["Air Dash: 60 ankhs", "Anubis: 100 ankhs", "Set: Needs Air Dash"], str(notes()))
+	check("it shows prices and what is needed first", notes() == ["Air Dash: 60 ankhs", "Anubis: 100 ankhs", "Spear: 150 ankhs"], str(notes()))
 	await press("jump")
 	check("too expensive things cannot be bought", choice.visible and Progress.ankhs == 50 and Progress.unlocked.is_empty(), str(Progress.ankhs))
 	await press("dodge")
 	check("dodge leaves the shrine", not paused and not choice.visible and not p.is_dodging(), "ok")
 	check("the screen is clear again", (s.get_node("FadeLayer/Fade") as ColorRect).color.a == 0.0, "ok")
 
-	await open_sanctuary(500)
+	# Set only comes into view early once something else is bought
+	await open_sanctuary(500, [&"anubis"])
 	await use_shrine()
+	check("it says what is needed first", notes()[-1] == "Set: Needs Air Dash", str(notes()))
 	await press("move_left")
 	await press("jump")
-	check("a needed unlock comes first, whatever you can pay", Progress.unlocked.is_empty(), str(Progress.unlocked))
+	check("a needed unlock comes first, whatever you can pay", Progress.unlocked == [&"anubis"], str(Progress.unlocked))
 	await press("move_right")
 	await press("jump")
-	check("buying pays the price", Progress.unlocked == [&"air_dash"] and Progress.ankhs == 440, str(Progress.ankhs))
-	check("and is saved at once", saved().unlocked == ["air_dash"] and saved().ankhs == 440, str(saved()))
+	check("buying pays the price", Progress.unlocked == [&"anubis", &"air_dash"] and Progress.ankhs == 440, str(Progress.ankhs))
+	check("and is saved at once", saved().unlocked == ["anubis", "air_dash"] and saved().ankhs == 440, str(saved()))
 	check("the counter follows while the shrine is open", (s.get_node("Hud/AnkhCounter/Label") as Label).text == "440", "ok")
-	check("the rest stay on offer", choice.visible and notes() == ["Anubis: 100 ankhs", "Set: 120 ankhs"], str(notes()))
+	check("the rest stay on offer", choice.visible and notes() == ["Spear: 150 ankhs", "Set: 120 ankhs"], str(notes()))
 	await press("move_right")
 	await press("jump")
 	await press("jump")
-	check("buying everything closes the shrine", not paused and not choice.visible and Progress.unlocked.size() == 3 and Progress.ankhs == 220, "%s, %d" % [Progress.unlocked, Progress.ankhs])
+	check("buying everything closes the shrine", not paused and not choice.visible and Progress.unlocked.size() == 4 and Progress.ankhs == 170, "%s, %d" % [Progress.unlocked, Progress.ankhs])
 	check("the last press does not also jump", p.is_on_floor(), "ok")
 	check("the shrine says so", (s.get_node("Shrine/Prompt/HintLabel") as Label).text == "You own every gift", "ok")
 	await press("move_up")
 	check("and no longer opens", not paused and not choice.visible, "ok")
+	var stand: WeaponStand = s.get_node("WeaponStands/Spear")
+	p.global_position = stand.global_position
+	await ticks(3)
+	await tap("move_up")
+	await ticks(2)
+	check("the spear can be taken straight away", p.combat.weapon == stand.weapon and stand.is_empty, p.combat.weapon.title)
 	check("the air dash works straight away", await can_air_dash(), "ok")
 
 	await open_sanctuary(60)
@@ -133,11 +141,23 @@ func check_runs() -> void:
 	var shrine: Shrine = (load("res://sanctuary/shrine.tscn") as PackedScene).instantiate()
 	var ids: Array = shrine.unlocks.map(func(u: UnlockData) -> StringName: return u.id)
 	var locks: Array = r.blessing_pool.map(func(b: BlessingData) -> StringName: return b.unlock_id)
+	for stand: WeaponStand in s_stands():
+		locks.append(stand.weapon.unlock_id)
 	locks = locks.filter(func(id: StringName) -> bool: return id != &"") + [Progress.AIR_DASH]
 	locks.sort()
 	ids.sort()
 	check("everything locked is for sale, and nothing else", ids == locks, "%s %s" % [ids, locks])
 	shrine.free()
+
+
+func s_stands() -> Array[Node]:
+	var scene: Node = (load("res://sanctuary/sanctuary.tscn") as PackedScene).instantiate()
+	var stands: Array[Node] = scene.get_node("WeaponStands").get_children()
+	for stand: Node in stands:
+		stand.get_parent().remove_child(stand)
+		stand.queue_free()
+	scene.free()
+	return stands
 
 
 func get_titles(r: Run) -> Array:

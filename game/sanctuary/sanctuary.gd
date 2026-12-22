@@ -39,10 +39,10 @@ func _ready() -> void:
 	_fade_to(0.0, FADE_IN_TIME)
 
 
-## The weapon taken last time, if there is still a stand for it.
+## The weapon taken last time, if there is still a stand that offers it.
 func _get_last_weapon() -> WeaponData:
 	for stand: WeaponStand in _stands.get_children():
-		if stand.weapon.id == Progress.weapon_id:
+		if stand.weapon.id == Progress.weapon_id and not stand.is_locked():
 			return stand.weapon
 	return _player.combat.weapon
 
@@ -67,6 +67,8 @@ func _on_weapon_taken(weapon: WeaponData) -> void:
 func _apply_unlocks() -> void:
 	_player.dodge.air_dash_enabled = Progress.is_unlocked(Progress.AIR_DASH)
 	_shrine.refresh()
+	for stand: WeaponStand in _stands.get_children():
+		stand.refresh()
 
 
 ## Offers until the player leaves or owns everything.

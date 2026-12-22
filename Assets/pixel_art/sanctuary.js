@@ -3,7 +3,7 @@
 // currency, and the air dash's medallion.
 // Usage: node sanctuary.js <game folder>
 const {PixelCanvas}=require('./pixel_canvas.js');
-const {khopesh}=require('./khopesh.js'),{dagger}=require('./dagger.js');
+const {khopesh}=require('./khopesh.js'),{dagger}=require('./dagger.js'),{spear}=require('./spear.js');
 const GAME=process.argv[2],OUT=GAME+'/sanctuary/art/';
 require('fs').mkdirSync(OUT,{recursive:true});
 // Sandstone block with a lit top edge and a gold band
@@ -32,6 +32,7 @@ stand.outline('K');stand.save(OUT+'weapon_stand.png');
 // --- Weapons at rest, drawn to lie across the prongs ---
 const curved=new PixelCanvas(48,28);khopesh(curved,12,16,-12);curved.outline('K');curved.save(GAME+'/weapons/khopesh/stand.png');
 const pair=new PixelCanvas(48,28);dagger(pair,18,22,-52);dagger(pair,29,22,-128);pair.outline('K');pair.save(GAME+'/weapons/daggers/stand.png');
+const long=new PixelCanvas(48,28);spear(long,20,17,-10,19,47);long.outline('K');long.save(GAME+'/weapons/spear/stand.png');
 // --- Papyrus in a clay pot ---
 const plant=new PixelCanvas(44,72);
 [[-13,16],[-7,6],[0,1],[7,8],[14,18]].forEach(([lean,top],i)=>{const x1=22+lean;

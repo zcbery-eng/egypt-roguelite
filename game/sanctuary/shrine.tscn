@@ -6,11 +6,12 @@
 [ext_resource type="Script" path="res://progress/unlock_data.gd" id="4_unlock"]
 [ext_resource type="Resource" path="res://progress/unlocks/air_dash.tres" id="air_dash"]
 [ext_resource type="Resource" path="res://progress/unlocks/anubis.tres" id="anubis"]
+[ext_resource type="Resource" path="res://progress/unlocks/spear.tres" id="spear"]
 [ext_resource type="Resource" path="res://progress/unlocks/set.tres" id="set"]
 
 [node name="Shrine" instance=ExtResource("1_station")]
 script = ExtResource("2_script")
-unlocks = Array[ExtResource("4_unlock")]([ExtResource("air_dash"), ExtResource("anubis"), ExtResource("set")])
+unlocks = Array[ExtResource("4_unlock")]([ExtResource("air_dash"), ExtResource("anubis"), ExtResource("spear"), ExtResource("set")])
 
 [node name="Cabinet" type="Sprite2D" parent="."]
 texture_filter = 1

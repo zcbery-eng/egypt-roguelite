@@ -51,6 +51,7 @@ func wait_for_scene(limit: int) -> int:
 
 func run() -> void:
 	await check_stands()
+	await check_locked_stand()
 	await check_blessing_cards()
 	await check_loop()
 
@@ -101,6 +102,23 @@ func check_stands() -> void:
 	await tap("move_up")
 	await ticks(2)
 	check("no swapping in the middle of a swing", p.combat.weapon == load(DAGGERS) and p.is_attacking(), "ok")
+
+
+func check_locked_stand() -> void:
+	# A save naming a weapon that is not owned, as if edited or from another version
+	Progress.weapon_id = &"spear"
+	Progress.unlocked = []
+	await open_sanctuary()
+	check("a weapon not owned is not carried in", p.combat.weapon == load(KHOPESH), p.combat.weapon.title)
+	await stand_at("Spear")
+	await tap("move_up")
+	await ticks(2)
+	check("nor can it be taken", p.combat.weapon == load(KHOPESH) and not stand("Spear").is_empty, p.combat.weapon.title)
+	check("its stand says where to get it", (stand("Spear").get_node("Prompt/HintLabel") as Label).text == "Sold at the shrine", "ok")
+	Progress.unlocked = [&"spear"]
+	await open_sanctuary()
+	check("once owned, it is remembered", p.combat.weapon == stand("Spear").weapon and stand("Spear").is_empty, p.combat.weapon.title)
+	Progress.unlocked = []
 
 
 func check_blessing_cards() -> void:
