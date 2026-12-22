@@ -152,5 +152,5 @@ func run() -> void:
 	p.get_node("Hurtbox").receive_hit(heavy, 1.0)
 	await ticks(3)
 	label = get_run().get_node("ResultLayer/ResultLabel")
-	check("death shows a message", label.visible and label.text == "You have fallen", label.text)
+	check("death shows a message", label.visible and label.text == "You have fallen\nAnkhs earned: 5", label.text)
 	check("death returns to the sanctuary with full health", await wait_for_sanctuary() and p.health.current == 100, str(p.health.current))

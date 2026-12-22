@@ -59,6 +59,8 @@ const WALK_FRAME_DISTANCE: float = 22.0
 @export var contact: AttackData
 @export var shockwave_scene: PackedScene
 @export var summon_scene: PackedScene
+## What the player earns for defeating it. Its swarms give nothing.
+@export var ankhs: int = 50
 @export var freed_sheet: Texture2D
 @export var wake_sound: AudioStream
 @export var slam_sound: AudioStream

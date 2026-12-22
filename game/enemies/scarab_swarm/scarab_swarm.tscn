@@ -27,6 +27,7 @@ shader_parameter/is_flashing = false
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_swarm")
+ankhs = 2
 attack = ExtResource("2_rush")
 stagger_resistance = 1
 stagger_duration = 0.5

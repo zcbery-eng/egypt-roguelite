@@ -15,6 +15,14 @@ const NOTICE_TIME: float = 3.0
 const DEATH_DELAY: float = 2.0
 const RESULT_TIME: float = 4.0
 const RETURN_FADE_TIME: float = 0.4
+const ANKH_DROP: PackedScene = preload("res://progress/ankh_drop.tscn")
+## Larger amounts are split over this many drops, each worth more.
+const MAX_DROPS: int = 10
+## Where drops appear, above the feet of the defeated enemy.
+const DROP_HEIGHT: float = 50.0
+## Fastest sideways, and slowest and fastest upward, that drops burst out.
+const DROP_SPREAD: float = 260.0
+const DROP_RISE: Vector2 = Vector2(450, 750)
 
 ## Always the first room.
 @export var first_room: PackedScene
@@ -31,7 +39,7 @@ const RETURN_FADE_TIME: float = 0.4
 ## Which room to begin in. Change it to try a later room; 0 is the normal start.
 @export var start_room: int = 0
 
-## The weapon taken in the sanctuary, kept between runs. The player's own when null.
+## Set by the sanctuary before a run. The player's own weapon when null.
 static var chosen_weapon: WeaponData
 
 ## This run's rooms, in the order they are played.
@@ -41,6 +49,7 @@ var _room_index: int = 0
 var _elapsed: float = 0.0
 var _enemy_count: int = 0
 var _defeated_count: int = 0
+var _earned_ankhs: int = 0
 ## True while changing rooms and once the run has ended.
 var _is_locked: bool = false
 
@@ -54,6 +63,7 @@ var _is_locked: bool = false
 
 
 func _ready() -> void:
+	Progress.load_once()
 	_player.died.connect(_on_player_died)
 	rooms = fixed_rooms.duplicate() if not fixed_rooms.is_empty() else _pick_rooms()
 	_open_room(start_room)
@@ -66,6 +76,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not _is_locked:
 		_elapsed += delta
+
+
+# Also reached when the game is closed in the middle of a run.
+func _exit_tree() -> void:
+	_collect_cleared_room()
+	Progress.save()
 
 
 func get_room_index() -> int:
@@ -108,6 +124,7 @@ func _on_exit_reached() -> void:
 	if _is_locked or _player.is_dead():
 		return
 	_is_locked = true
+	_collect_cleared_room()
 	if _has_next_room():
 		_change_room(_room_index + 1)
 	else:
@@ -116,6 +133,7 @@ func _on_exit_reached() -> void:
 
 func _change_room(index: int) -> void:
 	get_tree().paused = true
+	Progress.save()
 	if room.is_cleared():
 		await _offer_blessings()
 	await _fade_to(1.0, FADE_OUT_TIME)
@@ -147,12 +165,45 @@ func _fade_to(alpha: float, duration: float) -> void:
 	await tween.finished
 
 
-func _on_enemy_defeated() -> void:
+func _on_enemy_defeated(enemy: Node2D) -> void:
 	_defeated_count += 1
+	_drop_ankhs(enemy.ankhs, enemy.global_position + Vector2.UP * DROP_HEIGHT)
 	_blessings.enemy_defeated()
 
 
+func _drop_ankhs(amount: int, from: Vector2) -> void:
+	var count: int = mini(amount, MAX_DROPS)
+	for i: int in count:
+		var drop := ANKH_DROP.instantiate() as AnkhDrop
+		# The first drops take what does not divide evenly.
+		drop.amount = amount / count + (1 if i < amount % count else 0)
+		drop.position = from
+		drop.velocity = Vector2(randf_range(-DROP_SPREAD, DROP_SPREAD), -randf_range(DROP_RISE.x, DROP_RISE.y))
+		drop.collected.connect(_on_ankhs_collected)
+		# Leaving the room leaves them behind.
+		room.add_child(drop)
+
+
+func _get_drops() -> Array[Node]:
+	return room.get_children().filter(
+		func(node: Node) -> bool: return node is AnkhDrop and not node.is_queued_for_deletion())
+
+
+## A cleared room pays in full, even when left before its last ankhs arrive.
+func _collect_cleared_room() -> void:
+	if room.is_cleared():
+		for drop: AnkhDrop in _get_drops():
+			drop.collect()
+
+
+func _on_ankhs_collected(amount: int) -> void:
+	_earned_ankhs += amount
+	Progress.add_ankhs(amount)
+
+
 func _on_room_cleared() -> void:
+	for drop: AnkhDrop in _get_drops():
+		drop.call_in()
 	if not _has_next_room():
 		return
 	_notice_label.show()
@@ -164,11 +215,13 @@ func _on_player_died() -> void:
 	if _is_locked:
 		return
 	_is_locked = true
+	_collect_cleared_room()
 	_finish("You have fallen", DEATH_DELAY)
 
 
 func _finish(message: String, delay: float) -> void:
-	_result_label.text = message
+	Progress.save()
+	_result_label.text = "%s\nAnkhs earned: %d" % [message, _earned_ankhs]
 	_result_label.show()
 	await get_tree().create_timer(delay).timeout
 	create_tween().tween_property(_result_label, "modulate:a", 0.0, RETURN_FADE_TIME)

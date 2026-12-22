@@ -56,7 +56,7 @@ func run() -> void:
 
 
 func check_stands() -> void:
-	Run.chosen_weapon = null
+	Progress.weapon_id = &""
 	await open_sanctuary()
 	check("starts on the ground with the khopesh", p.is_on_floor() and p.combat.weapon == load(KHOPESH), str(p.position))
 	check("the khopesh's stand is empty, the daggers' is not", stand("Khopesh").is_empty and not stand("Daggers").is_empty, "ok")
@@ -131,7 +131,7 @@ func check_blessing_cards() -> void:
 
 func check_loop() -> void:
 	# On foot from the ankh to the portal, taking the daggers on the way
-	Run.chosen_weapon = null
+	Progress.weapon_id = &""
 	await open_sanctuary()
 	Input.action_press("move_right")
 	for i in 300:

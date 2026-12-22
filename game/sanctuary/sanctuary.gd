@@ -24,10 +24,19 @@ func _ready() -> void:
 	($Player/FollowCamera as FollowCamera).show_area(bounds)
 	for stand: WeaponStand in _stands.get_children():
 		stand.taken.connect(_on_weapon_taken)
-	_equip(Run.chosen_weapon if Run.chosen_weapon != null else _player.combat.weapon)
+	Progress.load_once()
+	_equip(_get_last_weapon())
 	_exit.body_entered.connect(_on_exit_entered)
 	_fade.color.a = 1.0
 	create_tween().tween_property(_fade, "color:a", 0.0, FADE_IN_TIME)
+
+
+## The weapon taken last time, if there is still a stand for it.
+func _get_last_weapon() -> WeaponData:
+	for stand: WeaponStand in _stands.get_children():
+		if stand.weapon.id == Progress.weapon_id:
+			return stand.weapon
+	return _player.combat.weapon
 
 
 func _equip(weapon: WeaponData) -> void:
@@ -42,6 +51,8 @@ func _on_weapon_taken(weapon: WeaponData) -> void:
 	if _player.is_attacking():
 		return
 	_equip(weapon)
+	Progress.weapon_id = weapon.id
+	Progress.save()
 	_take_sound.play()
 
 

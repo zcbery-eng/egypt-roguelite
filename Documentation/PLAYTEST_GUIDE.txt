@@ -18,6 +18,9 @@ Your health does not refill between rooms. If you die, you return
 to the sanctuary.
 Defeat every enemy in a room and you may choose a blessing at its door.
 It lasts until you die. You can also run past enemies and go without.
+Defeated enemies drop ankhs. Walk near them to pick them up, or clear the
+room to bring them all in. You keep them when you die or close the game.
+There is nothing to spend them on yet.
 
 CONTROLS        Keyboard and mouse        Controller
 Move            A / D or arrow keys       Left stick or D-pad

@@ -112,6 +112,7 @@ script = ExtResource("2_weapon")
 title = "Dual Daggers"
 description = "Short reach and a fast five-hit flurry. The heavy attack lunges forward."
 icon = ExtResource("8_icon")
+id = &"daggers"
 player_sheet = ExtResource("7_sheet")
 stand_sprite = ExtResource("stand")
 light_combo = Array[ExtResource("1_attack")]([SubResource("near_cut"), SubResource("off_cut"), SubResource("near_cut"), SubResource("off_cut"), SubResource("cross_cut")])

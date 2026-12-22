@@ -5,7 +5,7 @@ extends Node2D
 ## Holds no player. Run places the player and decides what reaching the exit does.
 
 signal exit_reached
-signal enemy_defeated
+signal enemy_defeated(enemy: Node2D)
 ## Every enemy has been defeated.
 signal cleared
 
@@ -29,9 +29,9 @@ var _enemies_left: int = 0
 func _ready() -> void:
 	_exit.body_entered.connect(_on_exit_entered)
 	# Anything here with a died signal counts, bosses included.
-	for enemy: Node in _enemies.get_children():
+	for enemy: Node2D in _enemies.get_children():
 		_enemies_left += 1
-		enemy.died.connect(_on_enemy_died)
+		enemy.died.connect(_on_enemy_died.bind(enemy))
 	if _exit.has_node("Seal"):
 		(_exit.get_node("Seal") as CanvasItem).visible = is_sealed()
 
@@ -52,9 +52,9 @@ func is_sealed() -> bool:
 	return sealed_until_cleared and not is_cleared()
 
 
-func _on_enemy_died() -> void:
+func _on_enemy_died(enemy: Node2D) -> void:
 	_enemies_left -= 1
-	enemy_defeated.emit()
+	enemy_defeated.emit(enemy)
 	if is_cleared():
 		cleared.emit()
 		if sealed_until_cleared:

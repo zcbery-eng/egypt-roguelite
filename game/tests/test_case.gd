@@ -6,11 +6,14 @@ const ACTIONS: Array[String] = [
 	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack",
 ]
 
+var save_path: String = "res://.godot/test_save_%d.json" % OS.get_process_id()
 var _passed: int = 0
 var _failed: int = 0
 
 
 func _initialize() -> void:
+	# Never the player's own save. Each file runs in its own process, side by side.
+	Progress.use_file(save_path)
 	_run_and_quit()
 
 
@@ -65,6 +68,11 @@ func open_run(room_index: int = 0, weapon_index: int = 0, rooms: Array[String] =
 func _run_and_quit() -> void:
 	await run()
 	release()
+	# A run saves when it closes, so close it before cleaning up.
+	if current_scene != null:
+		current_scene.free()
+	for path: String in [save_path, save_path + ".damaged"]:
+		DirAccess.remove_absolute(path)
 	print("%d passed, %d failed" % [_passed, _failed])
 	# Making no checks at all counts as a failure.
 	quit(0 if _failed == 0 and _passed > 0 else 1)

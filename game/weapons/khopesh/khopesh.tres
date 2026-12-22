@@ -112,6 +112,7 @@ script = ExtResource("2_weapon")
 title = "Khopesh"
 description = "Long reach and heavy blows. Strikes before enemies can get close."
 icon = ExtResource("8_icon")
+id = &"khopesh"
 player_sheet = ExtResource("7_sheet")
 stand_sprite = ExtResource("stand")
 light_combo = Array[ExtResource("1_attack")]([SubResource("light_1"), SubResource("light_2"), SubResource("light_3")])

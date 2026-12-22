@@ -23,6 +23,8 @@ const CORPSE_TIME: float = 1.0
 const COLLAPSE_TIME: float = 0.6
 
 @export var attack: AttackData
+## What the player earns for defeating it in a run.
+@export var ankhs: int = 5
 ## Damage for touching the enemy, as a share of its attack's damage.
 @export_range(0.0, 1.0, 0.05) var contact_damage_ratio: float = 0.5
 ## Attacks with at least this much stagger power interrupt the enemy.

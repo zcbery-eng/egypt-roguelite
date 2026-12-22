@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://progress/ankh_drop.gd" id="1_drop"]
+[ext_resource type="Texture2D" path="res://progress/ankh.png" id="2_ankh"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/ankh_pickup.wav" id="3_pickup"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(24, 44)
+
+[node name="AnkhDrop" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_drop")
+pickup_sound = ExtResource("3_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_ankh")

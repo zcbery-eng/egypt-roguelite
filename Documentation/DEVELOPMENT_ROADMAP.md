@@ -1,6 +1,6 @@
 # DEVELOPMENT ROADMAP
 
-Status: Stages 1 and 2 are built. Stage 3 is approved. Milestone 15 is built and being evaluated.
+Status: Stages 1 and 2 are built. Stage 3 is approved. Milestones 15 and 16 are built and being evaluated.
 
 The Game Design Document says what the game should become. This document says what to build next, and what to leave for later.
 
@@ -74,8 +74,8 @@ Each milestone is playable and evaluated before the next begins.
 - Starting another run stays quick: a few seconds from arriving to leaving.
 - Done when dying, returning and leaving again feels like one smooth loop.
 
-### Milestone 16: Currency and Saving
-- Defeated enemies and the guardian give a currency that is kept after death.
+### Milestone 16: Currency and Saving (built, being evaluated)
+- Defeated enemies and the guardian drop a currency that is kept after death once collected.
 - The game saves it, along with the last weapon used. A missing or damaged save starts fresh instead of crashing.
 - Done when progress survives closing the game.
 
@@ -115,8 +115,8 @@ These depend on runs being fun first:
 ## TECHNICAL CHANGES STAGE 3 NEEDS
 
 - **Scene flow (Milestone 15).** Done. Every run ends in the sanctuary, which is now the main scene.
-- **Permanent data (Milestone 16).** One small `Progress` autoload holds the currency, unlocks and last weapon, and saves them. It would be the project's first autoload. Run data stays on the run and is still discarded.
-- **Checks must never touch a player's save (Milestone 16).** They use their own save file.
+- **Permanent data (Milestone 16).** Done for ankhs and the last weapon; unlocks follow in Milestone 17. `Progress` is a class with shared values rather than an autoload. Run data stays on the run and is still discarded.
+- **Checks must never touch a player's save (Milestone 16).** Done. They use their own save file.
 - **Unlocks (Milestone 17).** Run filters its weapons and blessings by what is unlocked. The air dash already has an on/off setting. Blessings that need it, such as Set, must not be offered without it.
 
 ## DECIDED
@@ -136,6 +136,7 @@ These depend on runs being fun first:
 - Permanent unlocks are new options, not stat upgrades.
 - The air dash becomes an unlock.
 - The currency is called ankhs. Players keep all of it when they die.
+- Enemies drop ankhs on the ground. They fly to a nearby player, and clearing the room brings in the rest. Leaving an uncleared room loses the ones left behind.
 
 ## OPEN DECISIONS
 

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="6_camera"]
 [ext_resource type="PackedScene" path="res://ui/player_hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://progress/ankh_counter.tscn" id="ankh_counter"]
 [ext_resource type="Script" path="res://blessings/blessing_set.gd" id="8_set"]
 [ext_resource type="Script" path="res://blessings/blessing_icons.gd" id="9_icons"]
 [ext_resource type="PackedScene" path="res://ui/card_choice.tscn" id="10_choice"]
@@ -49,8 +50,11 @@ color = Color(0, 0, 0, 0)
 [node name="PlayerHud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7_hud")]
 player = NodePath("../Player")
 
+[node name="AnkhCounter" parent="PlayerHud" instance=ExtResource("ankh_counter")]
+position = Vector2(117, 102)
+
 [node name="BlessingIcons" type="Node2D" parent="PlayerHud" node_paths=PackedStringArray("blessings")]
-position = Vector2(117, 108)
+position = Vector2(117, 156)
 script = ExtResource("9_icons")
 blessings = NodePath("../../Player/Blessings")
 

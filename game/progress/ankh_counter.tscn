@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://progress/ankh_counter.gd" id="1_counter"]
+[ext_resource type="Texture2D" path="res://progress/ankh.png" id="2_ankh"]
+
+[node name="AnkhCounter" type="Node2D"]
+script = ExtResource("1_counter")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_ankh")
+centered = false
+
+[node name="Label" type="Label" parent="."]
+offset_left = 42.0
+offset_top = 3.0
+offset_right = 242.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1

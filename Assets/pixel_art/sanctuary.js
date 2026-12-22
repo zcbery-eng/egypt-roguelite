@@ -1,5 +1,5 @@
 // Draws the sanctuary: the ankh the player returns to, weapon stands, the
-// weapons resting on them, and papyrus in a pot.
+// weapons resting on them, papyrus in a pot, and the ankh used as currency.
 // Usage: node sanctuary.js <game folder>
 const {PixelCanvas}=require('./pixel_canvas.js');
 const {khopesh}=require('./khopesh.js'),{dagger}=require('./dagger.js');
@@ -39,3 +39,7 @@ const plant=new PixelCanvas(44,72);
 for(let y=54;y<72;y++){const half=y<57?9:Math.round(8+3*Math.sin((y-57)/15*Math.PI*.8));for(let x=-half;x<half;x++)plant.px(22+x,y,x<-half+2?'n':x>half-4?'m':'N');}
 plant.rect(13,54,18,1,'W');plant.rect(12,61,20,1,'B');plant.rect(12,63,20,1,'G');
 plant.outline('K');plant.save(OUT+'papyrus.png');
+// --- The ankh players collect, 11x15 ---
+const coin=new PixelCanvas(11,15,1,1);
+coin.map(0,0,['..YYGG...','.YG..Gg..','.YG..Gg..','.YG..Gg..','..YGGg...','YYYTTGGGg','GGGtTGGgg','...YG....','...YG....','...YG....','...YG....','...YG....','..YYGg...']);
+coin.outline('K');require('fs').mkdirSync(GAME+'/progress',{recursive:true});coin.save(GAME+'/progress/ankh.png');

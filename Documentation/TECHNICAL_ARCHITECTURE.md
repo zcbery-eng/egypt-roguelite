@@ -50,6 +50,7 @@ egypt-roguelite/
 ├── Assets/              Source art. Not imported by Godot.
 └── game/                Godot project root (res://)
     ├── project.godot
+    ├── progress/        What is kept between runs: ankhs and their drops, saving
     ├── run/             The run: room order, transitions, results
     ├── sanctuary/       The safe room between runs: main scene, weapon stands
     ├── blessings/       Rewards: shared scripts, one folder per god
@@ -158,7 +159,7 @@ The architecture should eventually support:
 - Each weapon also has a `player_sheet`: the whole player drawn holding it. All sheets share the same rows and frame counts, so `PlayerVisual` only swaps the texture. Change weapons with `PlayerCombat.equip()`.
 - To add a weapon, create its `.tres`, sheet and `stand_sprite`, then add a `WeaponStand` for it to `sanctuary.tscn`.
 - `CardChoice` (`ui/card_choice.gd`) offers any `CardData`: a title, text and icon. `WeaponData` and `BlessingData` both extend it.
-- The player takes a weapon from a stand in the sanctuary by pressing up. `Run.chosen_weapon` remembers it between runs, until the game closes. A run opened on its own uses the khopesh.
+- The player takes a weapon from a stand in the sanctuary by pressing up. The sanctuary passes it to the run in `Run.chosen_weapon` and saves its `id`. A run opened on its own uses the khopesh.
 - `Player` decides when an attack may start or be interrupted. `PlayerCombat` runs the attack.
 - `PlayerVisual` shows the player's sprite frames. It only reads from `Player` and `PlayerCombat` and never affects them. `AttackData.animation` names the animation an attack uses; a new name must be added to `PlayerVisual.ATTACKS`.
 - `Hitbox` hits each `Hurtbox` once per swing, and `Hurtbox` passes damage to `Health`. Enemies should reuse all three.
@@ -281,7 +282,16 @@ Progression should eventually be separated from temporary run data.
 - Run currency.
 - Encounter progress.
 
-The game should eventually include a reliable save/load system.
+### Current Implementation
+
+- `Progress` (`progress/progress.gd`) holds what is kept between runs: ankhs and the last weapon. It is a class with shared values, not an autoload, so checks can choose its file before anything loads. Call `load_once()` before reading and `save()` after changing something.
+- It saves to `user://progress.json`, which on Windows is `%APPDATA%\Godot\app_userdata\Egyptian Roguelite`. Delete the file to start fresh.
+- Saving happens when a weapon is taken, on every room change, when a run ends and when the game closes. Stopping the game from Godot's editor skips the last one.
+- A new file is written first, then swapped in. A damaged save, or one from a newer version, is renamed to `progress.json.damaged` and progress starts fresh.
+- Raise `VERSION` only when old files can no longer be read, and convert them. Never change a weapon's `id` once released.
+- An enemy's `ankhs` value is what it drops in a run. `Run` scatters `AnkhDrop`s when the room reports the defeat, so enemies the guardian summons drop nothing. Ankhs count once collected.
+- Drops fly to a player who is near, and all of them do once the room is cleared. A cleared room always pays in full, even if the player leaves or dies first. Drops left in an uncleared room are lost.
+- Checks use their own save file in `.godot/`, set in `test_case.gd`. Base every check on it.
 
 ## 9. DATA-DRIVEN DESIGN
 

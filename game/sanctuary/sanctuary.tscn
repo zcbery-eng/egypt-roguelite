@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="camera"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="take"]
+[ext_resource type="PackedScene" path="res://progress/ankh_counter.tscn" id="ankh_counter"]
 
 [sub_resource type="Gradient" id="spirit_colors"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -249,6 +250,11 @@ weapon = ExtResource("daggers")
 position = Vector2(420, 960)
 
 [node name="FollowCamera" parent="Player" instance=ExtResource("camera")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="AnkhCounter" parent="Hud" instance=ExtResource("ankh_counter")]
+position = Vector2(48, 36)
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]
 
