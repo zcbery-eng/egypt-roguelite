@@ -15,6 +15,8 @@ func start(index: int) -> void:
 	Run.chosen_weapon = null
 	r = (load("res://run/run.tscn") as PackedScene).instantiate()
 	r.start_room = index
+	# A healing blessing would hide how much the region itself restores
+	r.blessing_pool = r.blessing_pool.filter(func(blessing: BlessingData) -> bool: return blessing.heal == 0)
 	root.add_child(r)
 	current_scene = r
 	p = r.get_node("Player")
