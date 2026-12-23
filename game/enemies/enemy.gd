@@ -94,8 +94,7 @@ func _physics_process(delta: float) -> void:
 	_flash_timer = maxf(_flash_timer - delta, 0.0)
 	_stagger_immunity_timer = maxf(_stagger_immunity_timer - delta, 0.0)
 	_state_timer -= delta
-	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+	_apply_gravity(delta)
 
 	match _state:
 		State.PATROL:
@@ -110,10 +109,19 @@ func _physics_process(delta: float) -> void:
 	if _state == State.STRIKE and _hitbox.strike():
 		_hit_stop_timer = attack.hit_stop
 	# Checked after the attack, so a hit by both counts as the attack.
-	elif _state not in [State.STAGGERED, State.DEAD] and _contact_hitbox.strike():
+	elif _hurts_to_touch() and _contact_hitbox.strike():
 		_hit_stop_timer = attack.hit_stop
 	move_and_slide()
 	_update_visual(delta)
+
+
+func _apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+
+
+func _hurts_to_touch() -> bool:
+	return _state not in [State.STAGGERED, State.DEAD]
 
 
 ## Makes the whole body hurt to touch, based on the enemy's own attack.

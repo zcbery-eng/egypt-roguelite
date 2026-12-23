@@ -39,8 +39,12 @@ var _time: float = 0.0
 @onready var _splash: CPUParticles2D = $Splash
 
 
-func _ready() -> void:
+# Before anything is ready, so enemies can find their water when they are.
+func _enter_tree() -> void:
 	add_to_group(GROUP)
+
+
+func _ready() -> void:
 	_resize()
 
 

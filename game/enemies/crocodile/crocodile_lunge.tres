@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/crocodile_lunge.wav" id="2_rush"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="3_hit"]
+
+[resource]
+script = ExtResource("1_attack")
+damage = 18
+windup = 0.55
+active = 0.38
+recovery = 1.1
+hitbox_size = Vector2(110, 54)
+hitbox_offset = Vector2(75, -27)
+knockback = Vector2(360, -280)
+hit_stop = 0.07
+screen_shake = 10.0
+swing_sound = ExtResource("2_rush")
+hit_sound = ExtResource("3_hit")

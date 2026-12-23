@@ -118,7 +118,7 @@ The stage has two parts, so it can stop after the first and still be complete. E
 - The tomb keeps its length. Longer runs are preferred.
 - Done when every possible order can be completed, and a full run stays under about 20 minutes.
 
-#### Milestone 22: Temple Enemies
+#### Milestone 22: Temple Enemies (crocodile complete; priest next)
 - A crocodile that lies in the water with only its eyes showing, then lunges at players who come close.
 - A temple priest that attacks from a distance with slow bolts of water. It is the first enemy to do so, and asks the player to close in.
 - Done when groups of both, on and off the water, make players change tactics.

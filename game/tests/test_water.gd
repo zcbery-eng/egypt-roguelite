@@ -169,7 +169,7 @@ func check_enemies() -> void:
 			if enemy._state != Enemy.State.PATROL or absf(enemy.position.y - homes[enemy]) > 2:
 				is_calm = false
 	check("the entrance is safe and enemies stay put", is_calm and p.health.current == 100, "%d enemies" % homes.size())
-	check("water slows enemies too", is_equal_approx(speeds.WarriorPool, 63.0), str(speeds))
+	check("water slows walking enemies too", is_equal_approx(speeds.WarriorPool, 63.0), str(speeds))
 
 
 func check_leaving() -> void:

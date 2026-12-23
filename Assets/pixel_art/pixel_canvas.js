@@ -22,6 +22,7 @@ const PALETTE={
  O:'2a4346',Q:'1f3336',U:'172629',V:'0e181b',            // temple structure
  X:'14242b',x:'111d23',y:'0c161b',                       // temple far wall
  o:'20393e',p:'192c31',                                  // temple columns
+ 0:'8f9a4a',9:'5f6b32',k:'39431f',                        // crocodile hide
  w:'ffffff'};
 class PixelCanvas{
  // Drawing coordinates are shifted by (ox, oy). Nothing is drawn below `ground`.

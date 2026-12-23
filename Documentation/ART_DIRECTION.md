@@ -39,6 +39,7 @@ The shared palette is in `Assets/pixel_art/pixel_canvas.js`. Add a color only wh
 | Crimson cloth | `#a82a38` `#64161f` |
 | Skin | `#a0623c` `#74422a` `#4a291b` |
 | Jackal mask | `#8a82a3` `#5a5369` `#322d3d` |
+| Crocodile hide | `#8f9a4a` `#5f6b32` `#39431f` |
 | Turquoise cloth | `#35b5ad` `#1f8f8a` `#17595c` |
 
 Keep rooms darker and less saturated than characters. Save bright turquoise and gold for enemies, magic and rewards.
@@ -81,6 +82,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 - An attack needs a warning pose with a clearly different silhouette, a slash arc that matches its real reach, and a visible recovery.
 - Walk frames follow distance traveled, so feet do not slide.
 - Scarabs are lapis and gold, and turn red while gathering and rushing.
+- The crocodile is olive green with a gold collar. In hiding, only its eyes keep their color; the rest is a murky shape under the water. Its eye glows red before a lunge.
 - Hits flash the sprite white. A reddish tint means an enemy cannot be staggered.
 - A faded player cannot be hit.
 - Undead collapse into linen and sand. The player dissolves into spirit light and leaves the mask behind.
@@ -96,6 +98,7 @@ The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagg
 ```text
 node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warrior.png
 node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
+node Assets/pixel_art/crocodile.js game/enemies/crocodile/crocodile.png
 node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png

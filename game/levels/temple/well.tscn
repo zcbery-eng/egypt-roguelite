@@ -16,8 +16,9 @@
 [ext_resource type="Texture2D" path="res://levels/tomb/art/doorway_shut.png" id="r14"]
 [ext_resource type="PackedScene" path="res://levels/tomb/passage_doorway.tscn" id="r15"]
 [ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="r16"]
-[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r17"]
-[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://enemies/crocodile/crocodile.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r19"]
 
 [sub_resource type="RectangleShape2D" id="shape_LedgeStart"]
 size = Vector2(600, 720)
@@ -508,9 +509,12 @@ position = Vector2(2136, 1420)
 [node name="WarriorBottomRight" parent="Enemies" instance=ExtResource("r16")]
 position = Vector2(1950, 1980)
 
-[node name="SwarmExit" parent="Enemies" instance=ExtResource("r17")]
+[node name="CrocodileRight" parent="Enemies" instance=ExtResource("r17")]
+position = Vector2(1640, 815)
+
+[node name="SwarmExit" parent="Enemies" instance=ExtResource("r18")]
 position = Vector2(2540, 720)
 
-[node name="WellWater" parent="." instance=ExtResource("r18")]
+[node name="WellWater" parent="." instance=ExtResource("r19")]
 position = Vector2(600, 770)
 size = Vector2(1680, 1210)

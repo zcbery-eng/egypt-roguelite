@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/crocodile/crocodile.gd" id="1_crocodile"]
+[ext_resource type="Resource" path="res://enemies/crocodile/crocodile_lunge.tres" id="2_lunge"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="5_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/crocodile_alert.wav" id="6_alert"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/crocodile_death.wav" id="7_death"]
+[ext_resource type="Texture2D" path="res://enemies/crocodile/crocodile.png" id="8_sheet"]
+[ext_resource type="Script" path="res://enemies/enemy_visual.gd" id="9_visual"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="10_flash"]
+[ext_resource type="Script" path="res://ui/health_bar.gd" id="11_bar"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(150, 40)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(190, 50)
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("10_flash")
+shader_parameter/is_flashing = false
+
+[node name="Crocodile" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_crocodile")
+ankhs = 6
+attack = ExtResource("2_lunge")
+stagger_resistance = 2
+stagger_duration = 0.7
+alert_sound = ExtResource("6_alert")
+death_sound = ExtResource("7_death")
+patrol_speed = 130.0
+chase_speed = 260.0
+notice_range = Vector2(360, 460)
+give_up_range = Vector2(800, 600)
+alert_time = 0.3
+attack_range = Vector2(320, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -48)
+scale = Vector2(3, 3)
+texture = ExtResource("8_sheet")
+hframes = 8
+vframes = 7
+script = ExtResource("9_visual")
+walk_frame_distance = 18.0
+strike_frames = 4
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 50
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+spark_color = Color(0.66, 0.165, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -25)
+shape = SubResource("hurt_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+is_contact = true
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(54, -8)
+enabled = false
+target_position = Vector2(0, 24)
+collision_mask = 3
+
+[node name="SightCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -24)
+enabled = false
+
+[node name="AlertLabel" type="Label" parent="."]
+z_index = 6
+theme_type_variation = &"Heading"
+visible = false
+offset_left = -30.0
+offset_top = -140.0
+offset_right = 30.0
+offset_bottom = -76.0
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+text = "!"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="Node2D" parent="." node_paths=PackedStringArray("health")]
+z_index = 6
+position = Vector2(-30, -76)
+scale = Vector2(3, 3)
+script = ExtResource("11_bar")
+size = Vector2i(20, 2)
+health = NodePath("../Health")
