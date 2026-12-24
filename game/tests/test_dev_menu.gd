@@ -61,7 +61,7 @@ func check_opening() -> void:
 	await press("pause")
 	await press("dev_menu")
 	var sizes: Array = menu._columns.map(func(column: Array) -> int: return column.size())
-	check("lists the sanctuary, tomb and temple", sizes == [1, 7, 5], str(sizes))
+	check("lists the sanctuary, tomb and temple", sizes == [1, 7, 6], str(sizes))
 	await press("move_right")
 	await press("move_up")
 	check("up wraps within a column", menu._selected.text == "Guardian Hall", menu._selected.text)
@@ -90,11 +90,11 @@ func check_every_level() -> void:
 					row.pressed.emit()
 		await ticks(10)
 		var r := current_scene as Run
-		if r == null or paused or r.room.scene_file_path.get_file().get_basename().capitalize() != name or r.rooms.size() != 8:
+		if r == null or paused or r.room.scene_file_path.get_file().get_basename().capitalize() != name or r.rooms.size() != 9:
 			wrong.append(name)
 			break
 		menu = r.get_node("DevMenu")
-	check("all %d levels open, each in its place in a full run" % names.size(), names.size() == 12 and wrong.is_empty(), str(wrong))
+	check("all %d levels open, each in its place in a full run" % names.size(), names.size() == 13 and wrong.is_empty(), str(wrong))
 	check("the next run starts normally", Run.first_level == null, "ok")
 
 

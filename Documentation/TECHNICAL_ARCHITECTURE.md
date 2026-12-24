@@ -222,6 +222,8 @@ Avoid building an unnecessarily complicated universal AI framework before multip
 - `AnubisShadow` repeats his thrust or plunge once and fades. It has no health. Both use `AnubisVisual` and one sheet.
 - At zero health Anubis kneels instead of dying, but still emits `died`, so rooms, ankhs and blessings treat it as a defeat. He expects a flat floor.
 - His Hall of Judgement (`levels/judgement/`) is in `last_rooms` of `temple_region.tres` for now. To move him, move that entry to another region.
+- `SacredCrocodile` (`enemies/sacred_crocodile/`) is Petsuchos, the temple's boss, built the same way. It asks `Water.at()` whether it can swim, and `_pick_move()` chooses among the moves that suit the water. Touching it hurts only while it warns of an attack. During a leap its hurtbox stands upright.
+- `Tide` (`levels/temple/tide.gd`) raises and lowers a room's `Water` between two heights, moving the gauges' pointers and opening the spouts first. The Hall of Sobek connects the boss's `woke`, `enraged` and `died` signals to its `start()`, `hurry()` and `stop()`; neither script knows the other.
 
 ## 7. LEVEL ARCHITECTURE
 

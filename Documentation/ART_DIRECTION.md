@@ -87,6 +87,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 - Scarabs are lapis and gold, and turn red while gathering and rushing.
 - The crocodile is olive green with a gold collar. In hiding, only its eyes keep their color; the rest is a murky shape under the water. Its eye glows red before a lunge.
 - The temple priest wears a crocodile mask, pale robes and a gold and lapis headcloth. Water gathers at the tip of its staff before a bolt.
+- Petsuchos is a crocodile in Sobek's crown: horns, a red sun and two plumes, with a gold and lapis collar. Its eyes glow red before every attack.
 - Anubis is black-skinned and about twice the player's height, with gold and lapis, a linen kilt and a staff-blade. The blade glows red before each strike. His shadow is violet, and only its warning is red. Violet smoke marks where he leaves and arrives.
 - Hits flash the sprite white. A reddish tint means an enemy cannot be staggered.
 - A faded player cannot be hit.
@@ -115,6 +116,8 @@ node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/temple.js game
+node Assets/pixel_art/sobek_hall.js game
+node Assets/pixel_art/sacred_crocodile.js game/enemies/sacred_crocodile/sacred_crocodile.png
 node Assets/pixel_art/hud.js game/ui/player_health_frame.png
 node Assets/pixel_art/fonts.js game
 node Assets/pixel_art/pause_menu.js game

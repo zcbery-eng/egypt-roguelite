@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/sacred_crocodile/sacred_crocodile.gd" id="script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://enemies/sacred_crocodile/sacred_crocodile_visual.gd" id="visual"]
+[ext_resource type="Texture2D" path="res://enemies/sacred_crocodile/sacred_crocodile.png" id="sheet"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="flash_shader"]
+[ext_resource type="PackedScene" path="res://ui/boss_bar.tscn" id="bar"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/petsuchos_roar.wav" id="roar"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/petsuchos_snap.wav" id="snap"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/petsuchos_dive.wav" id="dive"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/trap_strike.wav" id="land"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/petsuchos_death.wav" id="death"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("attack")
+damage = 16
+windup = 0.6
+active = 0.14
+recovery = 1
+hitbox_size = Vector2(240,130)
+hitbox_offset = Vector2(185,-65)
+knockback = Vector2(550,-250)
+hit_stop = 0.08
+screen_shake = 10
+swing_sound = ExtResource("snap")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="tail"]
+script = ExtResource("attack")
+damage = 12
+windup = 0.55
+active = 0.16
+recovery = 0.8
+hitbox_size = Vector2(270,80)
+hitbox_offset = Vector2(205,-42)
+knockback = Vector2(600,-300)
+hit_stop = 0.06
+screen_shake = 8
+swing_sound = ExtResource("swing")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+damage = 18
+windup = 0.8
+active = 0.1
+recovery = 1
+hitbox_size = Vector2(300,95)
+hitbox_offset = Vector2(60,-50)
+knockback = Vector2(700,-350)
+hit_stop = 0.08
+screen_shake = 12
+swing_sound = ExtResource("roar")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("attack")
+damage = 18
+windup = 0.75
+active = 0.1
+recovery = 1.4
+hitbox_size = Vector2(130,340)
+hitbox_offset = Vector2(0,-215)
+knockback = Vector2(450,-400)
+hit_stop = 0.08
+screen_shake = 12
+swing_sound = ExtResource("roar")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="surge"]
+script = ExtResource("attack")
+damage = 16
+windup = 0.7
+active = 0.8
+recovery = 1.2
+hitbox_size = Vector2(300,95)
+hitbox_offset = Vector2(60,-50)
+knockback = Vector2(600,-250)
+hit_stop = 0.08
+screen_shake = 10
+swing_sound = ExtResource("dive")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("attack")
+damage = 6
+hitbox_size = Vector2(300,95)
+hitbox_offset = Vector2(0,-50)
+knockback = Vector2(420,-220)
+hit_stop = 0.05
+screen_shake = 6
+hit_sound = ExtResource("hit")
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("flash_shader")
+shader_parameter/is_flashing = false
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(300, 110)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(350, 114)
+
+[node name="SacredCrocodile" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("script")
+bite = SubResource("bite")
+tail = SubResource("tail")
+charge = SubResource("charge")
+leap = SubResource("leap")
+surge = SubResource("surge")
+contact = SubResource("contact")
+roar_sound = ExtResource("roar")
+dive_sound = ExtResource("dive")
+land_sound = ExtResource("land")
+death_sound = ExtResource("death")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -216)
+scale = Vector2(3, 3)
+texture = ExtResource("sheet")
+hframes = 8
+vframes = 18
+script = ExtResource("visual")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 340
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+spark_color = Color(0.659, 0.165, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -57)
+shape = SubResource("hurt_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("hitbox")
+is_contact = true
+
+[node name="BossBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("bar")]
+health = NodePath("../Health")

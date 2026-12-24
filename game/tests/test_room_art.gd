@@ -2,7 +2,7 @@ extends "res://tests/test_case.gd"
 ## Art lines up with collision, and trap frames match its danger.
 
 func run() -> void:
-	var rooms: Array[String] = ["antechamber", "tomb", "burial_chamber", "temple/colonnade", "temple/cistern", "temple/well", "judgement/hall_of_judgement"]
+	var rooms: Array[String] = ["antechamber", "tomb", "burial_chamber", "temple/colonnade", "temple/cistern", "temple/well", "temple/hall_of_sobek", "judgement/hall_of_judgement"]
 	for index in rooms.size():
 		open_run(index, 0, rooms)
 		for i in 3: await physics_frame

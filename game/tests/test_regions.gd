@@ -41,6 +41,18 @@ func leave() -> bool:
 	return was_offered
 
 
+# A second blow in case the first only brought out its second phase
+func defeat_boss() -> void:
+	var boss: Node = r.room.get_node("Enemies").get_child(0)
+	var blow := AttackData.new()
+	blow.damage = boss.health.max_health
+	(boss.get_node("Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
+	if not r.room.is_cleared():
+		await ticks(110)
+		(boss.get_node("Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
+	await ticks(60)
+
+
 func has_portal() -> bool:
 	return r.room.has_node("Exit/Doorway/Portal")
 
@@ -59,7 +71,7 @@ func check_picks() -> void:
 	var is_valid: bool = true
 	for i in 300:
 		var picks: Array = temple.pick_rooms().map(func(s: PackedScene) -> int: return temple.middle_rooms.find(s))
-		is_valid = is_valid and picks.size() == 3 and picks[0] < picks[1] and picks[2] == -1
+		is_valid = is_valid and picks.size() == 4 and picks[0] < picks[1] and picks[2] == -1 and picks[3] == -1
 		seen[picks] = true
 	check("all six pairs of temple rooms happen, in rising difficulty", is_valid and seen.size() == 6, str(seen.keys()))
 
@@ -90,13 +102,12 @@ func check_passage() -> void:
 	check("no healing between rooms of a region", r.get_room_index() == TEMPLE_START + 1 and p.health.current == health, str(p.health.current))
 	check("nor a portal in the second", not has_portal(), "ok")
 	await leave()
+	check("the Hall of Sobek comes next, sealed and without a portal", r.room.name == "HallOfSobek" and r.room.is_sealed() and not has_portal(), r.room.name)
+	await defeat_boss()
+	check("beating its boss earns a blessing", await leave(), "ok")
 	check("the Hall of Judgement comes last", r.room.name == "HallOfJudgement" and r.room.is_sealed(), r.room.name)
 	check("it has the portal, in the door's place", has_portal() and (r.room.get_node("Exit/Doorway") as Node2D).position == Vector2(-78, -222), "ok")
-	(r.room.get_node("Enemies/Anubis/Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
-	if not r.room.is_cleared():
-		await ticks(110)
-		(r.room.get_node("Enemies/Anubis/Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
-	await ticks(60)
+	await defeat_boss()
 	await leave()
 	var result: Label = r.get_node("ResultLayer/ResultLabel")
 	check("which ends the run", result.visible and "Run complete" in result.text, result.text.replace("\n", " | "))

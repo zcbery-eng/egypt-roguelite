@@ -125,11 +125,12 @@ The stage has two parts, so it can stop after the first and still be complete. E
 
 #### Extra: Anubis (complete)
 - A swift duelist in his own Hall of Judgement. He tests the player rather than being an enemy: beaten, he kneels and yields, and his blessing stays.
-- He ends the temple for now. He is meant for a later region, and the temple keeps its own boss below.
+- He is the last fight of the run for now, after the temple's own boss below. He is meant for a later region.
 - Done when players can read every attack, and beating him feels earned.
 
-#### Milestone 23: Temple Boss
-- One boss in a hall where the water rises and falls, with a few readable attacks and a second phase.
+#### Milestone 23: Temple Boss (complete)
+- Petsuchos, a giant crocodile sacred to Sobek, in the Hall of Sobek. Sobek himself stays an ally.
+- The water there rises and falls. In low water the boss mostly charges back and forth, which makes the platforms the safe place, and bites or whips its tail in between; in high water it swims and surges. It leaps from below only at players above it.
 - Done when players lose to it, understand why, and try again.
 
 Evaluate the region before starting part two.
@@ -216,7 +217,6 @@ These depend on runs being fun first:
 
 | Decision | Needed before | Suggestion |
 |---|---|---|
-| Who is the temple boss? Sobek already gives a blessing | Milestone 23 | A giant crocodile sacred to Sobek, so the god stays an ally |
 | Can players start at the temple once they have reached it? | Milestone 21 | No. Every run starts in the tomb; reconsider if testers tire of it |
 | Do blessings and prices need changing for longer runs? | Milestone 21 | Keep prices, and check how fast ankhs add up |
 | Where do music and sounds come from? | Milestone 27 | Free licensed files for music, scripted sounds for effects |

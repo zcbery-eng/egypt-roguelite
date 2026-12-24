@@ -1,0 +1,319 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/shared/room.gd" id="r1"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/back_wall.png" id="r2"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/column.png" id="r3"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/painting_crocodile.png" id="r4"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/painting_boat.png" id="r5"]
+[ext_resource type="PackedScene" path="res://levels/temple/lamp.tscn" id="r6"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/stone.png" id="r7"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/wall.png" id="r8"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/ceiling.png" id="r9"]
+[ext_resource type="PackedScene" path="res://levels/shared/one_way_platform.tscn" id="r10"]
+[ext_resource type="Texture2D" path="res://levels/tomb/art/doorway_shut.png" id="r11"]
+[ext_resource type="PackedScene" path="res://levels/tomb/passage_doorway.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://enemies/sacred_crocodile/sacred_crocodile.tscn" id="boss"]
+[ext_resource type="Script" path="res://levels/temple/tide.gd" id="tide"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/water_gauge.png" id="gauge"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/gauge_pointer.png" id="pointer"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/spout.png" id="spout"]
+[ext_resource type="Texture2D" path="res://levels/temple/art/spout_stream.png" id="stream"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/tide_warning.wav" id="tide_sound"]
+
+[sub_resource type="RectangleShape2D" id="shape_Floor"]
+size = Vector2(2880, 120)
+
+[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_RightWall"]
+size = Vector2(96, 1080)
+
+[sub_resource type="RectangleShape2D" id="shape_Ceiling"]
+size = Vector2(2688, 96)
+
+[sub_resource type="RectangleShape2D" id="shape_Exit"]
+size = Vector2(80, 180)
+
+[node name="HallOfSobek" type="Node2D"]
+script = ExtResource("r1")
+bounds = Rect2i(0, 0, 2880, 1080)
+sealed_until_cleared = true
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Border" type="Polygon2D" parent="Background"]
+color = Color(0.09, 0.149, 0.161, 1)
+polygon = PackedVector2Array(-64, -64, 2944, -64, 2944, 1144, -64, 1144)
+
+[node name="Wall" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 360)
+
+[node name="Column1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(366, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Column2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(640, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Column3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(2108, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Column4" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(2382, 114)
+scale = Vector2(3, 3)
+texture = ExtResource("r3")
+centered = false
+
+[node name="Painting1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1215, 200)
+scale = Vector2(3, 3)
+texture = ExtResource("r4")
+centered = false
+
+[node name="Painting2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(500, 270)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Painting3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1930, 270)
+scale = Vector2(3, 3)
+texture = ExtResource("r5")
+centered = false
+
+[node name="Lamp1" parent="Background" instance=ExtResource("r6")]
+position = Vector2(330, 560)
+
+[node name="Lamp2" parent="Background" instance=ExtResource("r6")]
+position = Vector2(990, 420)
+
+[node name="Lamp3" parent="Background" instance=ExtResource("r6")]
+position = Vector2(1890, 420)
+
+[node name="Lamp4" parent="Background" instance=ExtResource("r6")]
+position = Vector2(2550, 560)
+
+[node name="GaugeLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1022, 510)
+scale = Vector2(3, 3)
+texture = ExtResource("gauge")
+centered = false
+
+[node name="PointerLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1076, 930)
+scale = Vector2(3, 3)
+texture = ExtResource("pointer")
+
+[node name="GaugeRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1750, 510)
+scale = Vector2(3, 3)
+texture = ExtResource("gauge")
+centered = false
+
+[node name="PointerRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1804, 930)
+scale = Vector2(3, 3)
+texture = ExtResource("pointer")
+
+[node name="StreamLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1209, 480)
+scale = Vector2(3, 3)
+texture = ExtResource("stream")
+visible = false
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 150)
+
+[node name="SpoutLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1170, 390)
+scale = Vector2(3, 3)
+texture = ExtResource("spout")
+centered = false
+
+[node name="StreamRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1629, 480)
+scale = Vector2(3, 3)
+texture = ExtResource("stream")
+visible = false
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 14, 150)
+
+[node name="SpoutRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1590, 390)
+scale = Vector2(3, 3)
+texture = ExtResource("spout")
+centered = false
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 960)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(1440, 60)
+shape = SubResource("shape_Floor")
+
+[node name="Visual" type="Sprite2D" parent="Floor"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r7")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 40)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_LeftWall")
+
+[node name="Visual" type="Sprite2D" parent="LeftWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2784, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(48, 540)
+shape = SubResource("shape_RightWall")
+
+[node name="Visual" type="Sprite2D" parent="RightWall"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r8")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 360)
+
+[node name="Ceiling" type="StaticBody2D" parent="."]
+position = Vector2(96, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
+position = Vector2(1344, 48)
+shape = SubResource("shape_Ceiling")
+
+[node name="Visual" type="Sprite2D" parent="Ceiling"]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("r9")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 896, 40)
+
+[node name="LowLeft" parent="." instance=ExtResource("r10")]
+position = Vector2(470, 760)
+
+[node name="HighLeft" parent="." instance=ExtResource("r10")]
+position = Vector2(760, 560)
+
+[node name="LowMiddle" parent="." instance=ExtResource("r10")]
+position = Vector2(1312, 760)
+
+[node name="HighRight" parent="." instance=ExtResource("r10")]
+position = Vector2(1864, 560)
+
+[node name="LowRight" parent="." instance=ExtResource("r10")]
+position = Vector2(2154, 760)
+
+[node name="Entrance" type="Marker2D" parent="."]
+position = Vector2(240, 960)
+
+[node name="Doorway" type="Sprite2D" parent="Entrance"]
+texture_filter = 1
+position = Vector2(-78, -222)
+scale = Vector2(3, 3)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(2640, 960)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+position = Vector2(0, -90)
+shape = SubResource("shape_Exit")
+
+[node name="Doorway" parent="Exit" instance=ExtResource("r12")]
+position = Vector2(-78, -222)
+
+[node name="Seal" type="Sprite2D" parent="Exit"]
+texture_filter = 1
+position = Vector2(-78, -222)
+scale = Vector2(3, 3)
+texture = ExtResource("r11")
+centered = false
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Petsuchos" parent="Enemies" instance=ExtResource("boss")]
+position = Vector2(1840, 960)
+
+[node name="Water" parent="." instance=ExtResource("r13")]
+position = Vector2(96, 930)
+size = Vector2(2688, 30)
+
+[node name="Tide" type="Node" parent="." node_paths=PackedStringArray("water", "pointers", "streams")]
+script = ExtResource("tide")
+water = NodePath("../Water")
+pointers = [NodePath("../Background/PointerLeft"), NodePath("../Background/PointerRight")]
+streams = [NodePath("../Background/StreamLeft"), NodePath("../Background/StreamRight")]
+warning_sound = ExtResource("tide_sound")
+
+[connection signal="died" from="Enemies/Petsuchos" to="Tide" method="stop"]
+[connection signal="enraged" from="Enemies/Petsuchos" to="Tide" method="hurry"]
+[connection signal="woke" from="Enemies/Petsuchos" to="Tide" method="start"]

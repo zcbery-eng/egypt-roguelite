@@ -113,7 +113,7 @@ func check_earning() -> void:
 	check("a swarm drops 2", total(get_drops(r)) == 2 and get_drops(r).size() == 2, str(total(get_drops(r))))
 	defeat(enemies.get_node("WarriorDais"))
 	check("a warrior drops 5", total(get_drops(r)) == 7 and get_drops(r).size() == 7, str(total(get_drops(r))))
-	await ticks(120)
+	await ticks(150)
 	var drops: Array[AnkhDrop] = get_drops(r)
 	check("drops wait on the ground", drops.size() == 7 and drops.all(func(d: AnkhDrop) -> bool: return d.is_on_floor() and d.velocity.is_zero_approx()), str(drops.map(func(d: AnkhDrop) -> Vector2: return d.position.round())))
 	check("nothing is earned until they are picked up", Progress.ankhs == before, str(Progress.ankhs - before))
