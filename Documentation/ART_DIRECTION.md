@@ -83,6 +83,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 - Walk frames follow distance traveled, so feet do not slide.
 - Scarabs are lapis and gold, and turn red while gathering and rushing.
 - The crocodile is olive green with a gold collar. In hiding, only its eyes keep their color; the rest is a murky shape under the water. Its eye glows red before a lunge.
+- The temple priest wears a crocodile mask, pale robes and a gold and lapis headcloth. Water gathers at the tip of its staff before a bolt.
 - Hits flash the sprite white. A reddish tint means an enemy cannot be staggered.
 - A faded player cannot be hit.
 - Undead collapse into linen and sand. The player dissolves into spirit light and leaves the mask behind.
@@ -99,6 +100,7 @@ The undead warrior uses 4 idle, 8 walk, 4 warning, 2 strike, 4 recovery, 3 stagg
 node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warrior.png
 node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
 node Assets/pixel_art/crocodile.js game/enemies/crocodile/crocodile.png
+node Assets/pixel_art/temple_priest.js game/enemies/temple_priest/temple_priest.png game/enemies/temple_priest/water_bolt.png
 node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png

@@ -16,7 +16,8 @@
 [ext_resource type="PackedScene" path="res://enemies/crocodile/crocodile.tscn" id="r14"]
 [ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="r15"]
 [ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r16"]
-[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://enemies/temple_priest/temple_priest.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r18"]
 
 [sub_resource type="RectangleShape2D" id="shape_LedgeStart"]
 size = Vector2(700, 180)
@@ -509,14 +510,17 @@ position = Vector2(1720, 1180)
 [node name="CrocodileHigh" parent="Enemies" instance=ExtResource("r14")]
 position = Vector2(1760, 465)
 
-[node name="Shallows" parent="." instance=ExtResource("r17")]
+[node name="PriestExit" parent="Enemies" instance=ExtResource("r17")]
+position = Vector2(2440, 380)
+
+[node name="Shallows" parent="." instance=ExtResource("r18")]
 position = Vector2(700, 1392)
 size = Vector2(1536, 48)
 
-[node name="LowWater" parent="." instance=ExtResource("r17")]
+[node name="LowWater" parent="." instance=ExtResource("r18")]
 position = Vector2(1288, 1000)
 size = Vector2(864, 180)
 
-[node name="HighWater" parent="." instance=ExtResource("r17")]
+[node name="HighWater" parent="." instance=ExtResource("r18")]
 position = Vector2(1288, 420)
 size = Vector2(864, 180)

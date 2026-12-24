@@ -82,6 +82,9 @@ func check_passage() -> void:
 	await ticks(200)
 	check("only for a moment", not notice.visible, "ok")
 	check("its first room has a plain door", not has_portal(), "ok")
+	# Nobody near the door may hurt the player on the way out
+	for enemy: Node in r.room.get_node("Enemies").get_children():
+		enemy.free()
 	var health: int = p.health.current
 	await leave()
 	check("no healing between rooms of a region", r.get_room_index() == TEMPLE_START + 1 and p.health.current == health, str(p.health.current))

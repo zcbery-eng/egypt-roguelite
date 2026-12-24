@@ -14,9 +14,10 @@
 [ext_resource type="Texture2D" path="res://levels/tomb/art/doorway_shut.png" id="r12"]
 [ext_resource type="PackedScene" path="res://levels/tomb/passage_doorway.tscn" id="r13"]
 [ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="r14"]
-[ext_resource type="PackedScene" path="res://enemies/crocodile/crocodile.tscn" id="r15"]
-[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r16"]
-[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://enemies/temple_priest/temple_priest.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://enemies/crocodile/crocodile.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r18"]
 
 [sub_resource type="RectangleShape2D" id="shape_LedgeStart"]
 size = Vector2(700, 480)
@@ -440,34 +441,37 @@ position = Vector2(-78, -222)
 [node name="WarriorA" parent="Enemies" instance=ExtResource("r14")]
 position = Vector2(1200, 960)
 
-[node name="CrocodileB" parent="Enemies" instance=ExtResource("r15")]
+[node name="PriestLookout" parent="Enemies" instance=ExtResource("r15")]
+position = Vector2(2140, 620)
+
+[node name="CrocodileB" parent="Enemies" instance=ExtResource("r16")]
 position = Vector2(2180, 957)
 
 [node name="WarriorDeep" parent="Enemies" instance=ExtResource("r14")]
 position = Vector2(2800, 1200)
 
-[node name="CrocodileC" parent="Enemies" instance=ExtResource("r15")]
+[node name="CrocodileC" parent="Enemies" instance=ExtResource("r16")]
 position = Vector2(3380, 957)
 
-[node name="Swarm" parent="Enemies" instance=ExtResource("r16")]
+[node name="Swarm" parent="Enemies" instance=ExtResource("r17")]
 position = Vector2(3850, 900)
 
-[node name="WaterA" parent="." instance=ExtResource("r17")]
+[node name="WaterA" parent="." instance=ExtResource("r18")]
 position = Vector2(700, 912)
 size = Vector2(768, 48)
 
-[node name="DeepA" parent="." instance=ExtResource("r17")]
+[node name="DeepA" parent="." instance=ExtResource("r18")]
 position = Vector2(1468, 912)
 size = Vector2(384, 288)
 
-[node name="WaterB" parent="." instance=ExtResource("r17")]
+[node name="WaterB" parent="." instance=ExtResource("r18")]
 position = Vector2(1852, 912)
 size = Vector2(576, 48)
 
-[node name="DeepB" parent="." instance=ExtResource("r17")]
+[node name="DeepB" parent="." instance=ExtResource("r18")]
 position = Vector2(2428, 912)
 size = Vector2(576, 288)
 
-[node name="WaterC" parent="." instance=ExtResource("r17")]
+[node name="WaterC" parent="." instance=ExtResource("r18")]
 position = Vector2(3004, 912)
 size = Vector2(576, 48)

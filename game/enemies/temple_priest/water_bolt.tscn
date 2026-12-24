@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://combat/projectile.gd" id="1_projectile"]
+[ext_resource type="Resource" path="res://enemies/temple_priest/priest_bolt.tres" id="2_bolt"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Texture2D" path="res://enemies/temple_priest/water_bolt.png" id="4_sheet"]
+
+[node name="WaterBolt" type="Node2D"]
+z_index = 6
+script = ExtResource("1_projectile")
+attack = ExtResource("2_bolt")
+speed = 400.0
+max_distance = 1100.0
+bursts_on_hit = true
+burst_color = Color(0.373, 0.949, 0.886, 1)
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_hitbox")
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+enabled = false
+target_position = Vector2(18, 0)
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+amount = 14
+lifetime = 0.45
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 9.0
+direction = Vector2(0, 0)
+gravity = Vector2(0, 500)
+initial_velocity_max = 30.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.21, 0.71, 0.678, 0.9)
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("4_sheet")
+hframes = 4

@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/temple_priest/temple_priest.gd" id="1_priest"]
+[ext_resource type="Resource" path="res://enemies/temple_priest/priest_bolt.tres" id="2_bolt"]
+[ext_resource type="Script" path="res://combat/health.gd" id="3_health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="5_hitbox"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/priest_alert.wav" id="6_alert"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/priest_death.wav" id="7_death"]
+[ext_resource type="Texture2D" path="res://enemies/temple_priest/temple_priest.png" id="8_sheet"]
+[ext_resource type="Script" path="res://enemies/enemy_visual.gd" id="9_visual"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="10_flash"]
+[ext_resource type="Script" path="res://ui/health_bar.gd" id="11_bar"]
+[ext_resource type="PackedScene" path="res://enemies/temple_priest/water_bolt.tscn" id="12_bolt"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/priest_cast.wav" id="13_cast"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(60, 128)
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("10_flash")
+shader_parameter/is_flashing = false
+
+[node name="TemplePriest" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_priest")
+attack = ExtResource("2_bolt")
+alert_sound = ExtResource("6_alert")
+death_sound = ExtResource("7_death")
+ankhs = 6
+stagger_resistance = 1
+stagger_duration = 0.5
+bolt_scene = ExtResource("12_bolt")
+cast_sound = ExtResource("13_cast")
+patrol_speed = 60.0
+chase_speed = 150.0
+patrol_distance = 90.0
+notice_range = Vector2(620, 380)
+alert_time = 0.4
+attack_range = Vector2(720, 460)
+give_up_range = Vector2(950, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -64)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(0, -117)
+scale = Vector2(3, 3)
+texture = ExtResource("8_sheet")
+hframes = 8
+vframes = 7
+script = ExtResource("9_visual")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 30
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+health = NodePath("../Health")
+spark_color = Color(0.9, 0.86, 0.7, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -64)
+shape = SubResource("body_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("5_hitbox")
+is_contact = true
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(36, -8)
+enabled = false
+target_position = Vector2(0, 24)
+collision_mask = 3
+
+[node name="SightCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -100)
+enabled = false
+
+[node name="AlertLabel" type="Label" parent="."]
+z_index = 6
+theme_type_variation = &"Heading"
+visible = false
+offset_left = -30.0
+offset_top = -248.0
+offset_right = 30.0
+offset_bottom = -184.0
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+text = "!"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="Node2D" parent="." node_paths=PackedStringArray("health")]
+z_index = 2
+position = Vector2(-36, -174)
+scale = Vector2(3, 3)
+script = ExtResource("11_bar")
+health = NodePath("../Health")

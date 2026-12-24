@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="1_attack"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/priest_bolt.wav" id="2_swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_light.wav" id="3_hit"]
+
+[resource]
+script = ExtResource("1_attack")
+damage = 12
+windup = 0.7
+active = 0.15
+recovery = 0.7
+hitbox_size = Vector2(36, 36)
+hitbox_offset = Vector2(0, 0)
+knockback = Vector2(260, -160)
+hit_stop = 0.05
+screen_shake = 6.0
+swing_sound = ExtResource("2_swing")
+hit_sound = ExtResource("3_hit")

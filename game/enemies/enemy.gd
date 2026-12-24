@@ -106,13 +106,19 @@ func _physics_process(delta: float) -> void:
 			# Half a tick of tolerance rounds to the nearest whole tick.
 			if _state_timer < delta * 0.5:
 				_finish_timed_state()
-	if _state == State.STRIKE and _hitbox.strike():
+	if _state == State.STRIKE and _strike():
 		_hit_stop_timer = attack.hit_stop
 	# Checked after the attack, so a hit by both counts as the attack.
 	elif _hurts_to_touch() and _contact_hitbox.strike():
 		_hit_stop_timer = attack.hit_stop
 	move_and_slide()
 	_update_visual(delta)
+
+
+## Hits whoever is in reach. Returns true if it landed. Override for attacks that
+## do not come from the body.
+func _strike() -> bool:
+	return _hitbox.strike()
 
 
 func _apply_gravity(delta: float) -> void:

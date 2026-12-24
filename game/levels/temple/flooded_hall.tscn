@@ -17,7 +17,8 @@
 [ext_resource type="PackedScene" path="res://enemies/undead_warrior/undead_warrior.tscn" id="r15"]
 [ext_resource type="PackedScene" path="res://enemies/scarab_swarm/scarab_swarm.tscn" id="r16"]
 [ext_resource type="PackedScene" path="res://enemies/crocodile/crocodile.tscn" id="r17"]
-[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://enemies/temple_priest/temple_priest.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="r19"]
 
 [sub_resource type="RectangleShape2D" id="shape_PoolFloor"]
 size = Vector2(1140, 300)
@@ -562,10 +563,13 @@ position = Vector2(2220, 960)
 [node name="CrocodileDeep" parent="Enemies" instance=ExtResource("r17")]
 position = Vector2(2800, 1055)
 
-[node name="Pool" parent="." instance=ExtResource("r18")]
+[node name="PriestExit" parent="Enemies" instance=ExtResource("r18")]
+position = Vector2(3660, 960)
+
+[node name="Pool" parent="." instance=ExtResource("r19")]
 position = Vector2(760, 1010)
 size = Vector2(1140, 310)
 
-[node name="DeepPool" parent="." instance=ExtResource("r18")]
+[node name="DeepPool" parent="." instance=ExtResource("r19")]
 position = Vector2(2500, 1010)
 size = Vector2(1001, 490)
