@@ -49,9 +49,12 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 - Surfaces the player can stand on are light sandstone or gold with a bright top edge. Heavy structure is darker.
 - The far wall, columns and wall paintings stay very dark and low in contrast, so characters and platforms stand out.
 - Torches give warm pools of light on the far wall only. They never light or hide characters.
-- Every door is the same gold doorway. The way in is shut with stone. The way on is an open passage with warm light at its far end, fading toward the player. Only the last door of a floor holds the turning turquoise spiral.
+- Every door is the same gold doorway. The way in is shut with stone. The way on is an open passage with warm light at its far end, fading toward the player. Only the last door of a floor holds the turning turquoise spiral. The oasis has its own portal: the same spiral in an overgrown arch.
 - Red is reserved for danger, such as a trap about to strike.
 - The exit uses bright spirit light, so it can be recognized from a distance.
+- The sanctuary is the one place under the open sky: a calm oasis at dusk, with waterfalls and falling sand on both sides. Leave wide gaps between the things players use, and keep the dunes behind them dark.
+- What players use in the oasis looks grown over rather than built: rounded, weathered sandstone with gold inlay, ivy, grass at its foot, and turquoise light. Something waiting to be taken floats and is lit; when it is gone or locked, the light dims.
+- Oasis plants are blue lotus and feathery papyrus, drawn by `plants.js`. Leave a few empty columns beside a plant so it can sway.
 
 | Use | Colors, light to dark |
 |---|---|
@@ -66,6 +69,8 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 | Judgement: black marble | `#6f6880` `#484257` `#312d3e` `#211e2b` |
 | Judgement: columns | `#2b2738` `#201d2b` |
 | Judgement: far wall | `#1b1824` `#15121c` `#0f0d15` |
+| Oasis: dusk sky, low to high | `#b9764e` `#9a5748` `#78444f` `#573752` `#3a2c52` `#252348` `#171a38` `#0f1228` |
+| Oasis: dunes and pyramids | `#7a4a4c` `#4f3546` `#3e2b3d` `#2b2030` |
 
 The temple follows the same rules in cold colors: pale wet stone to stand on, turquoise lamps instead of torches. Water is drawn in front of everything in it, but warnings above enemies stay in front of the water.
 | Wall paintings | `#3d2c1d` `#1d3436` `#3c201c` |
@@ -114,6 +119,7 @@ node Assets/pixel_art/player.js daggers game/player/player_daggers.png
 node Assets/pixel_art/player.js spear game/player/player_spear.png
 node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
+node Assets/pixel_art/oasis.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/temple.js game
 node Assets/pixel_art/sobek_hall.js game

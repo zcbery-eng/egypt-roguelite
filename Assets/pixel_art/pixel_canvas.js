@@ -25,6 +25,9 @@ const PALETTE={
  0:'8f9a4a',9:'5f6b32',k:'39431f',                        // crocodile hide
  '@':'6f6880','#':'484257','$':'312d3e','%':'211e2b',      // black marble
  '&':'1b1824','*':'15121c','+':'0f0d15','-':'2b2738','=':'201d2b', // judgement hall: far wall, columns
+ '!':'0f1228','?':'171a38','~':'252348','^':'3a2c52',':':'573752',';':'78444f','<':'9a5748','>':'b9764e', // oasis: dusk sky
+ '|':'7a4a4c','(':'4f3546','[':'3e2b3d','/':'2b2030',     // oasis: dunes and pyramids
+ ')':'5a86cc',']':'b4d4ee',                                // blue lotus, with B and b
  w:'ffffff'};
 class PixelCanvas{
  // Drawing coordinates are shifted by (ox, oy). Nothing is drawn below `ground`.

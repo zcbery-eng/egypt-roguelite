@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://sanctuary/station.tscn" id="1_station"]
 [ext_resource type="Script" path="res://sanctuary/shrine.gd" id="2_script"]
 [ext_resource type="Texture2D" path="res://sanctuary/art/shrine.png" id="3_shrine"]
+[ext_resource type="Script" path="res://sanctuary/falling_stream.gd" id="falling_stream"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/waterfall.png" id="waterfall"]
 [ext_resource type="Script" path="res://progress/unlock_data.gd" id="4_unlock"]
 [ext_resource type="Resource" path="res://progress/unlocks/air_dash.tres" id="air_dash"]
 [ext_resource type="Resource" path="res://progress/unlocks/anubis.tres" id="anubis"]
@@ -11,13 +13,59 @@
 [ext_resource type="Resource" path="res://progress/unlocks/thoth.tres" id="thoth"]
 [ext_resource type="Resource" path="res://progress/unlocks/osiris.tres" id="osiris"]
 
+[sub_resource type="Gradient" id="light_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.4, 0.15, 0.6, 0.62, 0.15, 0.1, 0.35, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
 [node name="Shrine" instance=ExtResource("1_station")]
 script = ExtResource("2_script")
+prompt_lift = 63.0
 unlocks = Array[ExtResource("4_unlock")]([ExtResource("air_dash"), ExtResource("anubis"), ExtResource("spear"), ExtResource("set"), ExtResource("thoth"), ExtResource("osiris")])
 
-[node name="Cabinet" type="Sprite2D" parent="."]
+[node name="Light" type="Sprite2D" parent="."]
+material = SubResource("additive")
+position = Vector2(0, -126)
+scale = Vector2(8, 8)
+texture = SubResource("light")
+
+[node name="Grotto" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(-96, -222)
+position = Vector2(-132, -270)
 scale = Vector2(3, 3)
 texture = ExtResource("3_shrine")
 centered = false
+
+[node name="LeftSpill" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-36, -96)
+scale = Vector2(3, 3)
+texture = ExtResource("waterfall")
+centered = false
+region_enabled = true
+region_rect = Rect2(5, 0, 3, 20)
+script = ExtResource("falling_stream")
+speed = 45.0
+
+[node name="RightSpill" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(27, -96)
+scale = Vector2(3, 3)
+texture = ExtResource("waterfall")
+centered = false
+region_enabled = true
+region_rect = Rect2(17, 0, 3, 20)
+script = ExtResource("falling_stream")
+speed = 45.0

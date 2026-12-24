@@ -153,7 +153,7 @@ Evaluate the region before starting part two.
 - Done when players start looking for them.
 
 #### Milestone 27: Sound and Music
-- Replace the placeholder sounds, and add music for the sanctuary, each region and the bosses.
+- Replace the placeholder sounds, including the oasis ambience made by script, and add music for the sanctuary, each region and the bosses.
 - The pause menu gets separate volumes for music and sound.
 - Done when a session with sound on feels better than one with it off.
 

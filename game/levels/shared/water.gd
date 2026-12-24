@@ -5,19 +5,28 @@ extends Node2D
 ##
 ## Whoever is in deeper than their middle moves slower, falls slower and jumps
 ## higher. They ask for the water they are in with at(); wading changes nothing.
+## Anything may stir the surface with splash(), wade() and ripple().
 
 const GROUP: StringName = &"water"
-const PIXEL: float = 3.0
-const SURFACE_FRAMES: int = 8
-const SURFACE_FPS: float = 7.0
-## Height of one surface frame in art pixels. Half of it is above the water line.
-const SURFACE_HEIGHT: int = 8
+## Slower crossings, such as walking down a bank, make no splash.
+const MIN_SPLASH_SPEED: float = 250.0
+## Speed at which a splash is at its largest.
+const FULL_SPLASH_SPEED: float = 1700.0
+const SPLASH_DROPS: Vector2i = Vector2i(8, 44)
+## How hard the largest splash and a single step push the surface.
+const SPLASH_PUSH: float = 2.6
+const STEP_PUSH: float = 0.35
+## Below this strength a splash uses the smaller sound.
+const LARGE_SPLASH: float = 0.5
+const QUIETEST_SPLASH: float = 0.2
+const STEP_VOLUME: float = 0.3
 
 ## Width and depth in screen pixels.
 @export var size: Vector2 = Vector2(960, 360):
 	set(value):
 		size = value
-		_resize()
+		if is_node_ready():
+			_surface.size = size
 
 @export_group("Movement")
 ## Multiplies running speed.
@@ -30,12 +39,12 @@ const SURFACE_HEIGHT: int = 8
 ## How quickly a faster fall is slowed down.
 @export var drag: float = 7000.0
 
+@export_group("Sounds")
 @export var splash_sound: AudioStream
+@export var small_splash_sound: AudioStream
+@export var wade_sound: AudioStream
 
-var _time: float = 0.0
-
-@onready var _body: Sprite2D = $Body
-@onready var _surface: Sprite2D = $Surface
+@onready var _surface: WaterSurface = $Surface
 @onready var _splash: CPUParticles2D = $Splash
 
 
@@ -45,12 +54,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	_resize()
-
-
-func _process(delta: float) -> void:
-	_time += delta
-	_surface.region_rect.position.y = int(_time * SURFACE_FPS) % SURFACE_FRAMES * SURFACE_HEIGHT
+	_surface.size = size
 
 
 ## The water at a point in the same scene tree, or null when it is dry.
@@ -61,15 +65,32 @@ static func at(node: Node2D, point: Vector2) -> Water:
 	return null
 
 
-## Throws up drops where something breaks the surface.
-func splash(global_x: float) -> void:
+## Throws up drops and waves where something breaks the surface. The faster it
+## was, the larger and louder the splash.
+func splash(global_x: float, speed: float = 1400.0) -> void:
+	var strength: float = clampf(inverse_lerp(MIN_SPLASH_SPEED, FULL_SPLASH_SPEED, speed), 0.1, 1.0)
 	_splash.global_position = Vector2(global_x, global_position.y)
+	_splash.amount = roundi(lerpf(SPLASH_DROPS.x, SPLASH_DROPS.y, strength))
+	_splash.initial_velocity_min = lerpf(80.0, 180.0, strength)
+	_splash.initial_velocity_max = lerpf(240.0, 760.0, strength)
 	_splash.restart()
-	SoundEffect.play_from(_splash, splash_sound)
+	ripple(global_x, SPLASH_PUSH * strength)
+	var sound: AudioStream = splash_sound if strength >= LARGE_SPLASH else small_splash_sound
+	SoundEffect.play_from(_splash, sound, lerpf(QUIETEST_SPLASH, 1.0, pow(strength, 1.5)))
 
 
-func _resize() -> void:
-	if not is_node_ready():
-		return
-	_body.region_rect.size = size / PIXEL
-	_surface.region_rect.size = Vector2(size.x / PIXEL, SURFACE_HEIGHT)
+## A step through shallow water: a small ripple and a faint sound.
+func wade(global_x: float) -> void:
+	ripple(global_x, STEP_PUSH)
+	_splash.global_position = Vector2(global_x, global_position.y)
+	SoundEffect.play_from(_splash, wade_sound, STEP_VOLUME)
+
+
+## Sends waves out from a point, without drops or sound.
+func ripple(global_x: float, strength: float) -> void:
+	_surface.push(global_x - global_position.x, strength)
+
+
+## Height of the surface at a point, waves included.
+func get_surface_y(global_x: float) -> float:
+	return global_position.y + _surface.get_offset_at(global_x - global_position.x)

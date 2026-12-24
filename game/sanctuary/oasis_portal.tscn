@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sanctuary/art/portal_arch.png" id="1_arch"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/portal_spiral.png" id="2_spiral"]
+
+[sub_resource type="Gradient" id="light_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.45, 0.15, 0.6, 0.62, 0.18, 0.1, 0.35, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fade_out"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="AtlasTexture" id="spiral_1"]
+atlas = ExtResource("2_spiral")
+region = Rect2(0, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_2"]
+atlas = ExtResource("2_spiral")
+region = Rect2(44, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_3"]
+atlas = ExtResource("2_spiral")
+region = Rect2(88, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_4"]
+atlas = ExtResource("2_spiral")
+region = Rect2(132, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_5"]
+atlas = ExtResource("2_spiral")
+region = Rect2(176, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_6"]
+atlas = ExtResource("2_spiral")
+region = Rect2(220, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_7"]
+atlas = ExtResource("2_spiral")
+region = Rect2(264, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_8"]
+atlas = ExtResource("2_spiral")
+region = Rect2(308, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_9"]
+atlas = ExtResource("2_spiral")
+region = Rect2(352, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_10"]
+atlas = ExtResource("2_spiral")
+region = Rect2(396, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_11"]
+atlas = ExtResource("2_spiral")
+region = Rect2(440, 0, 44, 80)
+
+[sub_resource type="AtlasTexture" id="spiral_12"]
+atlas = ExtResource("2_spiral")
+region = Rect2(484, 0, 44, 80)
+
+[sub_resource type="SpriteFrames" id="spiral"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spiral_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("spiral_12")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="OasisPortal" type="Node2D"]
+texture_filter = 1
+
+[node name="Light" type="Sprite2D" parent="."]
+material = SubResource("additive")
+position = Vector2(0, -140)
+scale = Vector2(10, 10)
+texture = SubResource("light")
+
+[node name="Spiral" type="AnimatedSprite2D" parent="."]
+position = Vector2(-66, -240)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("spiral")
+autoplay = "default"
+centered = false
+
+[node name="Arch" type="Sprite2D" parent="."]
+position = Vector2(-132, -312)
+scale = Vector2(3, 3)
+texture = ExtResource("1_arch")
+centered = false
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+position = Vector2(0, -110)
+amount = 14
+lifetime = 2.4
+preprocess = 2.4
+emission_shape = 3
+emission_rect_extents = Vector2(60, 100)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.373, 0.949, 0.886, 1)
+color_ramp = SubResource("fade_out")

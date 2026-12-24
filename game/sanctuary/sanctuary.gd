@@ -23,6 +23,7 @@ const SHRINE_FADE: float = 0.8
 @onready var _fade: ColorRect = $FadeLayer/Fade
 @onready var _take_sound: AudioStreamPlayer = $TakeSound
 @onready var _buy_sound: AudioStreamPlayer = $BuySound
+@onready var _ambience: Ambience = $Ambience
 
 
 func _ready() -> void:
@@ -106,6 +107,7 @@ func _fade_to(alpha: float, duration: float) -> void:
 
 func _on_exit_entered(_body: Node2D) -> void:
 	get_tree().paused = true
+	_ambience.fade_to(0.0, FADE_OUT_TIME)
 	await _fade_to(1.0, FADE_OUT_TIME)
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(run_scene)

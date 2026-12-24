@@ -50,13 +50,109 @@ func wait_for_scene(limit: int) -> int:
 
 
 func run() -> void:
+	await check_oasis()
 	await check_stands()
 	await check_locked_stand()
 	await check_blessing_cards()
 	await check_loop()
 
 
+func check_oasis() -> void:
+	await open_sanctuary()
+	var places: Array[float] = [(current_scene.get_node("Entrance") as Node2D).position.x, (current_scene.get_node("Shrine") as Node2D).position.x]
+	for weapon_stand: WeaponStand in current_scene.get_node("WeaponStands").get_children():
+		places.append(weapon_stand.position.x)
+	places.append((current_scene.get_node("Exit") as Node2D).position.x)
+	var gaps: Array = range(places.size() - 1).map(func(i: int) -> float: return places[i + 1] - places[i])
+	check("everything stands well apart", gaps.min() >= 240, str(gaps))
+	# The background has to reach the far end of the room
+	var camera_travel: float = current_scene.bounds.size.x - 1920.0
+	for layer: String in ["Sky", "Far", "Near"]:
+		var parallax: Parallax2D = current_scene.get_node("Background/%sLayer" % layer)
+		var picture: Sprite2D = parallax.get_child(0)
+		var needed: float = 1920.0 + camera_travel * parallax.scroll_scale.x
+		check("the %s background covers the room" % layer.to_lower(), picture.texture.get_width() * 3 >= needed, "%d of %.0f" % [picture.texture.get_width() * 3, needed])
+	# On foot into each pool, up to the rock, and back out
+	for side: String in ["Left", "Right"]:
+		var is_left: bool = side == "Left"
+		var pool: Water = current_scene.get_node(side + "Pool")
+		p.global_position = Vector2(540, 960) if is_left else Vector2(current_scene.bounds.size.x - 540, 960)
+		Input.action_press("move_left" if is_left else "move_right")
+		var swam: bool = false
+		for i in 90:
+			await physics_frame
+			swam = swam or p.is_in_water()
+		var is_wading: bool = p.is_on_floor() and p.global_position.y > pool.global_position.y + 40.0
+		var reached: float = p.global_position.x
+		release()
+		check("the %s pool can be waded through, up to the rock" % side.to_lower(), is_wading and not swam and absf(reached - (124.0 if is_left else current_scene.bounds.size.x - 124.0)) < 4.0, str(p.global_position))
+		Input.action_press("move_right" if is_left else "move_left")
+		for i in 120:
+			await physics_frame
+			if p.global_position.y < 961.0:
+				break
+		release()
+		check("and left again without jumping", p.is_on_floor() and p.global_position.y < 961.0, str(p.global_position))
+	# The right pool is behind the portal
+	p.global_position = Vector2(places[-1] - 260.0, 960)
+	await ticks(3)
+	Input.action_press("move_right")
+	await ticks(12)
+	Input.action_press("jump")
+	await ticks(60)
+	release()
+	check("a jump over the portal does not start a run", current_scene is Sanctuary and p.global_position.x > places[-1] + 100.0, str(p.global_position))
+	var stream: FallingStream = current_scene.get_node("Background/LeftSide/Waterfall")
+	var before: float = stream.region_rect.position.y
+	await ticks(10)
+	check("the waterfall falls, by whole pixels", stream.region_rect.position.y != before and stream.region_rect.position.y == roundf(stream.region_rect.position.y), "%.1f to %.1f" % [before, stream.region_rect.position.y])
+
+	check_sand()
+
+
+## The sand has to run from the top of the cliff to the ground without a break.
+func check_sand() -> void:
+	for side: String in ["Left", "Right"]:
+		var sand: Sprite2D = current_scene.get_node("Background/%sSide/Sand" % side)
+		var path: Image = sand.texture.get_image()
+		var grains: Texture2D = (sand.material as ShaderMaterial).get_shader_parameter("sand")
+		var reached: Dictionary[Vector2i, bool] = {}
+		var next: Array[Vector2i] = []
+		for x in path.get_width():
+			if path.get_pixel(x, 0).a > 0.0:
+				next.append(Vector2i(x, 0))
+		var lowest: int = 0
+		var strands: int = 0
+		var jumps: int = 0
+		while not next.is_empty():
+			var cell: Vector2i = next.pop_back()
+			if reached.has(cell):
+				continue
+			reached[cell] = true
+			lowest = maxi(lowest, cell.y)
+			var here: Color = path.get_pixelv(cell)
+			strands = maxi(strands, here.r8 + 1)
+			for step: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT]:
+				var there: Vector2i = cell + step
+				if there.x >= path.get_width() or there.y >= path.get_height() or path.get_pixelv(there).a == 0.0:
+					continue
+				next.append(there)
+				# Along one strand the sand must move on by a pixel or two
+				var color: Color = path.get_pixelv(there)
+				if step == Vector2i.DOWN and color.r8 == here.r8 and posmod(color.g8 - here.g8, grains.get_height()) > 2:
+					jumps += 1
+		var bottom: float = sand.global_position.y + (lowest + 1) * sand.scale.y
+		check("the %s sand pours unbroken to the ground" % side.to_lower(), bottom >= 960.0 and jumps == 0, "down to %.0f, %d jumps" % [bottom, jumps])
+		check("and every strand has its grains", strands == grains.get_width(), "%d of %d" % [strands, grains.get_width()])
+
+
 func check_stands() -> void:
+	var shrine: Station = current_scene.get_node("Shrine")
+	var text: Control = shrine.get_node("Prompt/HintLabel")
+	var grotto: Sprite2D = shrine.get_node("Grotto")
+	check("the shrine's text clears the rock", text.get_global_rect().end.y <= grotto.global_position.y + 9.0, "%s, %s" % [text.get_global_rect().end.y, grotto.global_position.y])
+	var spiral: AnimatedSprite2D = current_scene.get_node("Exit/Portal/Spiral")
+	check("the portal turns", spiral.is_playing() and spiral.sprite_frames.get_frame_count(&"default") == 12, "ok")
 	Progress.weapon_id = &""
 	await open_sanctuary()
 	check("starts on the ground with the khopesh", p.is_on_floor() and p.combat.weapon == load(KHOPESH), str(p.position))
@@ -96,6 +192,17 @@ func check_stands() -> void:
 	check("even the briefest press takes the daggers", p.combat.weapon == load(DAGGERS), p.combat.weapon.title)
 	check("the player is drawn holding them", p.get_node("Visual").texture == load(DAGGERS).player_sheet, "ok")
 	check("the stands swap", stand("Daggers").is_empty and not (stand("Daggers").get_node("Weapon") as Sprite2D).visible and (stand("Khopesh").get_node("Weapon") as Sprite2D).visible, "ok")
+
+	check("only a stand with a weapon to take is lit", (stand("Khopesh").get_node("Light") as Sprite2D).modulate.a > (stand("Daggers").get_node("Light") as Sprite2D).modulate.a, "ok")
+
+	# The weapon floats, in whole art pixels
+	var weapon: Sprite2D = stand("Khopesh").get_node("Weapon")
+	var heights: Dictionary[float, bool] = {}
+	for i in 200:
+		await physics_frame
+		heights[weapon.position.y] = true
+	var is_on_grid: bool = heights.keys().all(func(y: float) -> bool: return is_zero_approx(fposmod(y, 3.0)))
+	check("a waiting weapon floats on the pixel grid", heights.size() == 5 and is_on_grid, str(heights.keys()))
 
 	# Walking between stands with up held must not swap again
 	await stand_at("Daggers")

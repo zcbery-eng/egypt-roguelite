@@ -19,8 +19,6 @@ enum State { MOVE, DODGE, AIR_DASH, ATTACK, HURT, DEAD }
 const MIN_LANDING_SPEED: float = 500.0
 ## How near an attack may bring the player to an enemy, from center to its edge.
 const ENEMY_GAP: float = 36.0
-## Slower crossings of a water surface, such as wading, make no splash.
-const MIN_SPLASH_SPEED: float = 250.0
 const ONE_WAY_PLATFORM_LAYER: int = 2
 ## How long one-way platforms are ignored after dropping through one.
 const DROP_THROUGH_TIME: float = 0.15
@@ -340,13 +338,7 @@ func _update_drop_through(delta: float) -> void:
 
 
 func _update_water() -> void:
-	var water: Water = Water.at(self, get_center())
-	if water == jump.water:
-		return
-	var crossed: Water = water if water != null else jump.water
-	jump.water = water
-	if absf(velocity.y) >= MIN_SPLASH_SPEED:
-		crossed.splash(global_position.x)
+	jump.water = Water.at(self, get_center())
 
 
 func _apply_gravity(delta: float) -> void:

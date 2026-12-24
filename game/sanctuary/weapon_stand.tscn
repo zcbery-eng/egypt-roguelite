@@ -4,18 +4,40 @@
 [ext_resource type="Script" path="res://sanctuary/weapon_stand.gd" id="2_script"]
 [ext_resource type="Texture2D" path="res://sanctuary/art/weapon_stand.png" id="3_stand"]
 
+[sub_resource type="Gradient" id="light_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.4, 0.15, 0.6, 0.62, 0.15, 0.1, 0.35, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
 [node name="WeaponStand" instance=ExtResource("1_station")]
 script = ExtResource("2_script")
 
+[node name="Light" type="Sprite2D" parent="."]
+material = SubResource("additive")
+position = Vector2(0, -120)
+scale = Vector2(4.5, 4.5)
+texture = SubResource("light")
+
 [node name="Stand" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(-72, -120)
+position = Vector2(-96, -132)
 scale = Vector2(3, 3)
 texture = ExtResource("3_stand")
 centered = false
 
 [node name="Weapon" type="Sprite2D" parent="."]
+physics_interpolation_mode = 2
 texture_filter = 1
-position = Vector2(-72, -164)
+position = Vector2(-72, -204)
 scale = Vector2(3, 3)
 centered = false

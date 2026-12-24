@@ -1,21 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://sanctuary/sanctuary.gd" id="r1"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/back_wall.png" id="r2"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/painting_sun.png" id="r3"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/column_tall.png" id="r4"]
 [ext_resource type="PackedScene" path="res://levels/tomb/torch.tscn" id="r5"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/floor.png" id="r6"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/wall.png" id="r7"]
-[ext_resource type="Texture2D" path="res://levels/tomb/art/ceiling.png" id="r8"]
-[ext_resource type="PackedScene" path="res://levels/tomb/portal_doorway.tscn" id="r10"]
 [ext_resource type="PackedScene" path="res://run/run.tscn" id="run"]
 [ext_resource type="PackedScene" path="res://sanctuary/weapon_stand.tscn" id="stand"]
 [ext_resource type="Resource" path="res://weapons/khopesh/khopesh.tres" id="khopesh"]
 [ext_resource type="Resource" path="res://weapons/daggers/daggers.tres" id="daggers"]
 [ext_resource type="Resource" path="res://weapons/spear/spear.tres" id="spear"]
-[ext_resource type="Texture2D" path="res://sanctuary/art/ankh.png" id="ankh"]
-[ext_resource type="Texture2D" path="res://sanctuary/art/papyrus.png" id="papyrus"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://camera/follow_camera.tscn" id="camera"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/swing_light.wav" id="take"]
@@ -25,6 +16,32 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder/ankh_pickup.wav" id="buy"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://ui/dev_menu.tscn" id="dev_menu"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/dunes_far.png" id="dunes_far"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/dunes_near.png" id="dunes_near"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/palm_short.png" id="palm_short"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/palm_tall.png" id="palm_tall"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/cliff.png" id="cliff"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/sand_heaps.png" id="sand_heaps"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/sand_flow.png" id="sand_flow"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/waterfall.png" id="waterfall"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/reeds.png" id="reeds"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/broken_column.png" id="broken_column"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/ankh.png" id="ankh"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/papyrus.png" id="papyrus"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/rock.png" id="rock"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/lotus.png" id="lotus"]
+[ext_resource type="Script" path="res://sanctuary/falling_stream.gd" id="falling_stream"]
+[ext_resource type="PackedScene" path="res://sanctuary/oasis_portal.tscn" id="portal"]
+[ext_resource type="Shader" path="res://sanctuary/flowing_sand.gdshader" id="flowing_sand"]
+[ext_resource type="Shader" path="res://sanctuary/sway.gdshader" id="sway"]
+[ext_resource type="Texture2D" path="res://sanctuary/art/sandfall.png" id="sandfall"]
+[ext_resource type="Script" path="res://sanctuary/floating_plant.gd" id="floating_plant"]
+[ext_resource type="Script" path="res://audio/ambience.gd" id="ambience"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/oasis_night.wav" id="oasis_night"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/waterfall.wav" id="waterfall_sound"]
+[ext_resource type="PackedScene" path="res://levels/shared/water.tscn" id="water"]
 
 [sub_resource type="Gradient" id="spirit_colors"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -41,226 +58,560 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="CanvasItemMaterial" id="additive"]
 blend_mode = 1
 
-[sub_resource type="RectangleShape2D" id="shape_Floor"]
-size = Vector2(1920, 120)
+[sub_resource type="Gradient" id="fade_out"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
 
-[sub_resource type="RectangleShape2D" id="shape_LeftWall"]
-size = Vector2(96, 1080)
+[sub_resource type="Gradient" id="glimmer"]
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.2, 1, 1, 1, 0.9, 1, 1, 1, 0.3, 1, 1, 1, 0)
 
-[sub_resource type="RectangleShape2D" id="shape_RightWall"]
-size = Vector2(96, 1080)
+[sub_resource type="ShaderMaterial" id="flowing_sand"]
+shader = ExtResource("flowing_sand")
+shader_parameter/sand = ExtResource("sandfall")
+shader_parameter/speed = 70.0
 
-[sub_resource type="RectangleShape2D" id="shape_Ceiling"]
-size = Vector2(1728, 96)
+[sub_resource type="ShaderMaterial" id="sway"]
+shader = ExtResource("sway")
+shader_parameter/reach = 2.0
+shader_parameter/speed = 0.9
+
+[sub_resource type="RectangleShape2D" id="shape_Wall"]
+size = Vector2(96, 1760)
 
 [sub_resource type="RectangleShape2D" id="shape_Exit"]
-size = Vector2(80, 180)
+size = Vector2(80, 110)
 
 [node name="Sanctuary" type="Node2D"]
 script = ExtResource("r1")
-bounds = Rect2i(0, 0, 1920, 1080)
+bounds = Rect2i(0, 0, 3168, 1080)
 run_scene = ExtResource("run")
 
 [node name="Background" type="Node2D" parent="."]
 
+[node name="SkyLayer" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0, 1)
 
-[node name="Border" type="Polygon2D" parent="Background"]
-color = Color(0.2, 0.153, 0.11, 1)
-polygon = PackedVector2Array(-64, -64, 1984, -64, 1984, 1144, -64, 1144)
-
-[node name="Wall" type="Sprite2D" parent="Background"]
+[node name="Sky" type="Sprite2D" parent="Background/SkyLayer"]
 texture_filter = 1
-texture_repeat = 2
 position = Vector2(0, 0)
 scale = Vector2(3, 3)
-texture = ExtResource("r2")
+texture = ExtResource("sky")
+centered = false
+
+[node name="FarLayer" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.15, 1)
+
+[node name="Dunes" type="Sprite2D" parent="Background/FarLayer"]
+texture_filter = 1
+position = Vector2(0, 420)
+scale = Vector2(3, 3)
+texture = ExtResource("dunes_far")
+centered = false
+
+[node name="NearLayer" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.4, 1)
+
+[node name="Dunes" type="Sprite2D" parent="Background/NearLayer"]
+texture_filter = 1
+position = Vector2(0, 636)
+scale = Vector2(3, 3)
+texture = ExtResource("dunes_near")
+centered = false
+
+[node name="BackPalm1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1205, 453)
+scale = Vector2(3, 3)
+texture = ExtResource("palm_short")
+centered = false
+modulate = Color(0.42, 0.38, 0.5, 1)
+
+[node name="BackPalm2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(1720, 453)
+scale = Vector2(3, 3)
+texture = ExtResource("palm_tall")
+centered = false
+flip_h = true
+modulate = Color(0.42, 0.38, 0.5, 1)
+
+[node name="LeftSide" type="Node2D" parent="Background"]
+
+
+[node name="Cliff" type="Sprite2D" parent="Background/LeftSide"]
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("cliff")
+centered = false
+
+[node name="SandHeaps" type="Sprite2D" parent="Background/LeftSide"]
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("sand_heaps")
+centered = false
+
+[node name="Sand" type="Sprite2D" parent="Background/LeftSide"]
+texture_filter = 1
+position = Vector2(0, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("sand_flow")
+centered = false
+material = SubResource("flowing_sand")
+
+[node name="Waterfall" type="Sprite2D" parent="Background/LeftSide" node_paths=PackedStringArray("pool")]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(138, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("waterfall")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 640, 360)
+region_rect = Rect2(0, 0, 44, 336)
+script = ExtResource("falling_stream")
+speed = 120
+pool = NodePath("../../../LeftPool")
 
-[node name="Painting1" type="Sprite2D" parent="Background"]
+[node name="Dust1" type="CPUParticles2D" parent="Background/LeftSide"]
+position = Vector2(303, 102)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust2" type="CPUParticles2D" parent="Background/LeftSide"]
+position = Vector2(372, 348)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust3" type="CPUParticles2D" parent="Background/LeftSide"]
+position = Vector2(444, 606)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust4" type="CPUParticles2D" parent="Background/LeftSide"]
+position = Vector2(507, 924)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Mist" type="CPUParticles2D" parent="Background/LeftSide"]
+z_index = 6
+position = Vector2(204, 984)
+amount = 46
+lifetime = 1.1
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(66, 4)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 60.0
+initial_velocity_max = 220.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.75, 0.97, 0.94, 0.75)
+color_ramp = SubResource("fade_out")
+
+[node name="Reeds" type="Sprite2D" parent="Background/LeftSide"]
 texture_filter = 1
-position = Vector2(766, 150)
+position = Vector2(372, 800)
 scale = Vector2(3, 3)
-texture = ExtResource("r3")
+texture = ExtResource("reeds")
+centered = false
+material = SubResource("sway")
+
+[node name="LeftPalm" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(315, 453)
+scale = Vector2(3, 3)
+texture = ExtResource("palm_tall")
+centered = false
+flip_h = true
+
+[node name="Column" type="Sprite2D" parent="Background/LeftSide"]
+texture_filter = 1
+position = Vector2(1030, 564)
+scale = Vector2(3, 3)
+texture = ExtResource("broken_column")
 centered = false
 
-[node name="Column1" type="Sprite2D" parent="Background"]
+[node name="Torch" parent="Background/LeftSide" instance=ExtResource("r5")]
+position = Vector2(1096, 720)
+
+[node name="RightSide" type="Node2D" parent="Background"]
+
+
+[node name="Cliff" type="Sprite2D" parent="Background/RightSide"]
 texture_filter = 1
-position = Vector2(150, 114)
+position = Vector2(2646, 0)
 scale = Vector2(3, 3)
-texture = ExtResource("r4")
+texture = ExtResource("cliff")
+centered = false
+flip_h = true
+
+[node name="SandHeaps" type="Sprite2D" parent="Background/RightSide"]
+texture_filter = 1
+position = Vector2(2592, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("sand_heaps")
+centered = false
+flip_h = true
+
+[node name="Sand" type="Sprite2D" parent="Background/RightSide"]
+texture_filter = 1
+position = Vector2(2592, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("sand_flow")
+centered = false
+material = SubResource("flowing_sand")
+flip_h = true
+
+[node name="Waterfall" type="Sprite2D" parent="Background/RightSide" node_paths=PackedStringArray("pool")]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(2898, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("waterfall")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 44, 336)
+script = ExtResource("falling_stream")
+speed = 120
+pool = NodePath("../../../RightPool")
+
+[node name="Dust1" type="CPUParticles2D" parent="Background/RightSide"]
+position = Vector2(2865, 102)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust2" type="CPUParticles2D" parent="Background/RightSide"]
+position = Vector2(2796, 348)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust3" type="CPUParticles2D" parent="Background/RightSide"]
+position = Vector2(2724, 606)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Dust4" type="CPUParticles2D" parent="Background/RightSide"]
+position = Vector2(2661, 924)
+amount = 10
+lifetime = 0.8
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.812, 0.667, 0.439, 0.7)
+color_ramp = SubResource("fade_out")
+
+[node name="Mist" type="CPUParticles2D" parent="Background/RightSide"]
+z_index = 6
+position = Vector2(2964, 984)
+amount = 46
+lifetime = 1.1
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(66, 4)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 60.0
+initial_velocity_max = 220.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.75, 0.97, 0.94, 0.75)
+color_ramp = SubResource("fade_out")
+
+[node name="Reeds" type="Sprite2D" parent="Background/RightSide"]
+texture_filter = 1
+position = Vector2(2628, 800)
+scale = Vector2(3, 3)
+texture = ExtResource("reeds")
+centered = false
+material = SubResource("sway")
+flip_h = true
+
+[node name="RightPalm" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(2451, 453)
+scale = Vector2(3, 3)
+texture = ExtResource("palm_tall")
 centered = false
 
-[node name="Column2" type="Sprite2D" parent="Background"]
+[node name="Column" type="Sprite2D" parent="Background/RightSide"]
 texture_filter = 1
-position = Vector2(640, 114)
+position = Vector2(2206, 564)
 scale = Vector2(3, 3)
-texture = ExtResource("r4")
+texture = ExtResource("broken_column")
 centered = false
+flip_h = true
 
-[node name="Column3" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(1270, 114)
-scale = Vector2(3, 3)
-texture = ExtResource("r4")
-centered = false
-
-[node name="Column4" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(1720, 114)
-scale = Vector2(3, 3)
-texture = ExtResource("r4")
-centered = false
-
-[node name="Torch1" parent="Background" instance=ExtResource("r5")]
-position = Vector2(691, 440)
-
-[node name="Torch2" parent="Background" instance=ExtResource("r5")]
-position = Vector2(1321, 440)
+[node name="Torch" parent="Background/RightSide" instance=ExtResource("r5")]
+position = Vector2(2272, 720)
 
 [node name="SpiritGlow" type="Sprite2D" parent="Background"]
 material = SubResource("additive")
-position = Vector2(420, 740)
+position = Vector2(780, 740)
 scale = Vector2(11, 11)
 texture = SubResource("spirit_glow")
 
 [node name="Ankh" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(294, 627)
+position = Vector2(648, 615)
 scale = Vector2(3, 3)
 texture = ExtResource("ankh")
 centered = false
 
+[node name="AnkhMotes" type="CPUParticles2D" parent="Background"]
+position = Vector2(780, 760)
+amount = 12
+lifetime = 3.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(80, 120)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 8.0
+initial_velocity_max = 34.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.373, 0.949, 0.886, 1)
+color_ramp = SubResource("glimmer")
+
 [node name="Papyrus1" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(184, 747)
+position = Vector2(488, 711)
 scale = Vector2(3, 3)
 texture = ExtResource("papyrus")
 centered = false
+material = SubResource("sway")
 
 [node name="Papyrus2" type="Sprite2D" parent="Background"]
 texture_filter = 1
-position = Vector2(500, 747)
+position = Vector2(880, 711)
 scale = Vector2(3, 3)
 texture = ExtResource("papyrus")
 centered = false
+material = SubResource("sway")
+flip_h = true
 
-[node name="Papyrus3" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(1404, 747)
-scale = Vector2(3, 3)
-texture = ExtResource("papyrus")
-centered = false
+[node name="Fireflies" type="CPUParticles2D" parent="Background"]
+position = Vector2(1584, 760)
+amount = 40
+lifetime = 6.0
+preprocess = 6.0
+emission_shape = 3
+emission_rect_extents = Vector2(1350, 170)
+direction = Vector2(1, 0)
+spread = 180.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 8.0
+initial_velocity_max = 26.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.965, 0.839, 0.486, 1)
+color_ramp = SubResource("glimmer")
 
-[node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(0, 960)
+[node name="Ground" type="StaticBody2D" parent="."]
+z_index = 6
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
-position = Vector2(960, 60)
-shape = SubResource("shape_Floor")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground"]
+polygon = PackedVector2Array(0, 1044, 354, 1044, 498, 960, 2670, 960, 2814, 1044, 3168, 1044, 3168, 1200, 0, 1200)
 
-[node name="Visual" type="Sprite2D" parent="Floor"]
+[node name="Visual" type="Sprite2D" parent="Ground"]
 texture_filter = 1
-texture_repeat = 2
-position = Vector2(0, 0)
+position = Vector2(0, 948)
 scale = Vector2(3, 3)
-texture = ExtResource("r6")
+texture = ExtResource("ground")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 640, 40)
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
+z_index = 6
 position = Vector2(0, 0)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
-position = Vector2(48, 540)
-shape = SubResource("shape_LeftWall")
+position = Vector2(48, 200)
+shape = SubResource("shape_Wall")
 
 [node name="Visual" type="Sprite2D" parent="LeftWall"]
 texture_filter = 1
-texture_repeat = 2
 position = Vector2(0, 0)
 scale = Vector2(3, 3)
-texture = ExtResource("r7")
+texture = ExtResource("rock")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 360)
 
 [node name="RightWall" type="StaticBody2D" parent="."]
-position = Vector2(1824, 0)
+z_index = 6
+position = Vector2(3072, 0)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
-position = Vector2(48, 540)
-shape = SubResource("shape_RightWall")
+position = Vector2(48, 200)
+shape = SubResource("shape_Wall")
 
 [node name="Visual" type="Sprite2D" parent="RightWall"]
 texture_filter = 1
-texture_repeat = 2
-position = Vector2(0, 0)
+position = Vector2(-24, 0)
 scale = Vector2(3, 3)
-texture = ExtResource("r7")
+texture = ExtResource("rock")
 centered = false
 flip_h = true
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 360)
 
-[node name="Ceiling" type="StaticBody2D" parent="."]
-position = Vector2(96, 18)
-collision_mask = 0
+[node name="LeftPool" parent="." instance=ExtResource("water")]
+position = Vector2(48, 990)
+size = Vector2(432, 90)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling"]
-position = Vector2(864, 48)
-shape = SubResource("shape_Ceiling")
-
-[node name="Visual" type="Sprite2D" parent="Ceiling"]
+[node name="Lotus1" type="Sprite2D" parent="LeftPool"]
 texture_filter = 1
-texture_repeat = 2
-position = Vector2(0, 0)
+position = Vector2(234, -33)
 scale = Vector2(3, 3)
-texture = ExtResource("r8")
+texture = ExtResource("lotus")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 576, 32)
+script = ExtResource("floating_plant")
+
+[node name="Lotus2" type="Sprite2D" parent="LeftPool"]
+texture_filter = 1
+position = Vector2(57, -30)
+scale = Vector2(3, 3)
+texture = ExtResource("lotus")
+centered = false
+flip_h = true
+script = ExtResource("floating_plant")
+
+[node name="RightPool" parent="." instance=ExtResource("water")]
+position = Vector2(2688, 990)
+size = Vector2(432, 90)
+
+[node name="Lotus1" type="Sprite2D" parent="RightPool"]
+texture_filter = 1
+position = Vector2(108, -33)
+scale = Vector2(3, 3)
+texture = ExtResource("lotus")
+centered = false
+script = ExtResource("floating_plant")
+
+[node name="Lotus2" type="Sprite2D" parent="RightPool"]
+texture_filter = 1
+position = Vector2(285, -30)
+scale = Vector2(3, 3)
+texture = ExtResource("lotus")
+centered = false
+flip_h = true
+script = ExtResource("floating_plant")
 
 [node name="Entrance" type="Marker2D" parent="."]
-position = Vector2(420, 960)
+position = Vector2(780, 960)
 
 [node name="Exit" type="Area2D" parent="."]
-position = Vector2(1620, 960)
+position = Vector2(2500, 960)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
-position = Vector2(0, -90)
+position = Vector2(0, -55)
 shape = SubResource("shape_Exit")
 
-[node name="Doorway" parent="Exit" instance=ExtResource("r10")]
-position = Vector2(-78, -222)
+[node name="Portal" parent="Exit" instance=ExtResource("portal")]
 
 [node name="Shrine" parent="." instance=ExtResource("shrine")]
-position = Vector2(760, 960)
+position = Vector2(1290, 960)
 
 [node name="WeaponStands" type="Node2D" parent="."]
 
 [node name="Khopesh" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(950, 960)
+position = Vector2(1570, 960)
 weapon = ExtResource("khopesh")
 
 [node name="Daggers" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(1140, 960)
+position = Vector2(1820, 960)
 weapon = ExtResource("daggers")
 
 [node name="Spear" parent="WeaponStands" instance=ExtResource("stand")]
-position = Vector2(1330, 960)
+position = Vector2(2070, 960)
 weapon = ExtResource("spear")
 
 [node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(420, 960)
+position = Vector2(780, 960)
 
 [node name="FollowCamera" parent="Player" instance=ExtResource("camera")]
 
@@ -291,3 +642,24 @@ stream = ExtResource("take")
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
 [node name="DevMenu" parent="." instance=ExtResource("dev_menu")]
+
+[node name="Ambience" type="Node2D" parent="."]
+script = ExtResource("ambience")
+
+[node name="Night" type="AudioStreamPlayer" parent="Ambience"]
+stream = ExtResource("oasis_night")
+volume_db = -6.0
+
+[node name="LeftWaterfall" type="AudioStreamPlayer2D" parent="Ambience"]
+position = Vector2(204, 900)
+stream = ExtResource("waterfall_sound")
+volume_db = -13.0
+max_distance = 2200.0
+attenuation = 1.6
+
+[node name="RightWaterfall" type="AudioStreamPlayer2D" parent="Ambience"]
+position = Vector2(2964, 900)
+stream = ExtResource("waterfall_sound")
+volume_db = -13.0
+max_distance = 2200.0
+attenuation = 1.6

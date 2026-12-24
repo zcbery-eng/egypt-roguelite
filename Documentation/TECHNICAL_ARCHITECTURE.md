@@ -177,7 +177,10 @@ The architecture should eventually support:
 - Being hit interrupts the player's attack or dodge and briefly removes control. `Player` emits `died` at zero health; the current level decides what happens next. Test rooms restart.
 - Feedback: `AttackData` sets screen shake, swing sound and hit sound. `Hurtbox` plays the hit sound and spawns sparks in its own `spark_color`. `FollowCamera` shakes when the player lands or takes a hit; its `shake_scale` reduces or disables shake.
 - `HealthBar` shows any `Health`. Add one to an enemy scene after its `Health` node and assign it; the player's display connects its own.
-- Play one-shot sounds with `SoundEffect.play_from()`. Sounds in `audio/placeholder/` are generated stand-ins, to be replaced once there is a sound direction.
+- `WaterSurface` draws a pool's surface as columns on springs. Stir it through `Water`: `splash()` grows with the speed given, `wade()` is one step, `ripple()` makes waves only. The player's `Wader` node calls the first two when their feet cross the surface; add one to an enemy to give it the same.
+- Let water end under a bank or behind a wall, never in the open: its last few columns stay flat.
+- `Ambience` (`audio/ambience.gd`) plays the looping background sounds below it, fades them, and keeps going while the game is paused. A loop's end is stored in its `.wav`; see `Assets/audio/oasis_sounds.js`.
+- Play one-shot sounds with `SoundEffect.play_from()`, which takes a volume from 0 to 1. Sounds in `audio/placeholder/` are generated stand-ins, to be replaced once there is a sound direction.
 - Physics layers: 1 world, 2 one-way platforms, 3 player, 4 enemies, 5 enemy hurtboxes, 6 player hurtbox. A hitbox's collision mask decides who it can hurt.
 
 ## 6. ENEMY ARCHITECTURE
@@ -255,6 +258,7 @@ Procedural generation is not part of the first prototype.
 
 ### Current Implementation
 
+- The sanctuary is an open oasis. Its sky and dunes are `Parallax2D` layers, whose pictures must be wide enough for the room's `bounds`. Falling water uses `FallingStream`. Sand runs down the ledges by `flowing_sand.gdshader`, along a path stored in `sand_flow.png`: red is the strand and green the distance along it. To move a ledge, change `FALLS` and `LANDINGS` in `oasis.js`. `sway.gdshader` moves the plants. Its pools are ordinary `Water`, too shallow to swim in. The ground's collision shape follows the line drawn in `oasis.js`; change both together.
 - `sanctuary/sanctuary.tscn` is the main scene. It has its own player and loads the run with it, so the portal opens without a wait. Every run ends by returning here.
 - `Run` (`run/run.tscn`) keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
 - Dying, or leaving the last room, shows the result and returns to the sanctuary. The run scene is freed, which discards all run data.
@@ -313,7 +317,7 @@ Progression should eventually be separated from temporary run data.
 - To sell a blessing or a weapon, set its `unlock_id`, add an `UnlockData` in `progress/unlocks/` that uses it as its card, and add that to `unlocks` in `shrine.tscn`. The shrine shows the first three that are not owned.
 - The air dash is the unlock `Progress.AIR_DASH`. `Run` and `Sanctuary` turn it on for their player; test rooms always have it.
 - A weapon needs a stand in the sanctuary. Until it is bought, the stand shows its shadow and points to the shrine.
-- In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press.
+- In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press. `prompt_lift` raises the text above something tall.
 - Give text under a `Control` a `layout_mode`, as `station.tscn` does (Godot's editor adds it by itself). Without it, exporting resets the text's position in scenes that inherit it, which shows only in the exported game. When testing exports, delete `.godot/exported` first: it keeps old results.
 - Checks start runs with everything unlocked. Set `has_unlocks = false` to play as a new player, as the room routes do.
 - `Settings` (`settings/settings.gd`) holds volume and screen mode, in `user://settings.cfg`, apart from progress. The screen mode is saved only once the player picks one.

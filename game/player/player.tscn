@@ -15,6 +15,7 @@
 [ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="14_flash"]
 [ext_resource type="Script" path="res://player/player_dodge.gd" id="15_dodge"]
 [ext_resource type="Script" path="res://player/player_jump.gd" id="16_jump"]
+[ext_resource type="Script" path="res://levels/shared/wader.gd" id="wader"]
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(56, 120)
@@ -27,6 +28,7 @@ shader_parameter/is_flashing = false
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 4
 collision_mask = 3
+floor_snap_length = 8.0
 script = ExtResource("1_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -88,3 +90,6 @@ jump_sound = ExtResource("8_jump")
 land_sound = ExtResource("9_land")
 dodge_sound = ExtResource("10_dodge")
 hurt_sound = ExtResource("11_hurt")
+
+[node name="Wader" type="Node" parent="."]
+script = ExtResource("wader")

@@ -7,6 +7,9 @@ signal used
 
 const PROMPT_FADE_TIME: float = 0.12
 
+## Raises the text above things taller than usual.
+@export var prompt_lift: float = 0.0
+
 var _fade: Tween
 
 @onready var _prompt: Control = $Prompt
@@ -14,6 +17,7 @@ var _fade: Tween
 
 func _ready() -> void:
 	_prompt.modulate.a = 0.0
+	_prompt.position.y -= prompt_lift
 	body_entered.connect(_show_prompt.bind(true).unbind(1))
 	body_exited.connect(_show_prompt.bind(false).unbind(1))
 
