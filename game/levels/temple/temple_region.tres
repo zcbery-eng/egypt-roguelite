@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" path="res://levels/temple/flooded_hall.tscn" id="flooded_hall"]
 [ext_resource type="PackedScene" path="res://levels/temple/cistern.tscn" id="cistern"]
 [ext_resource type="PackedScene" path="res://levels/temple/well.tscn" id="well"]
+[ext_resource type="PackedScene" path="res://levels/judgement/hall_of_judgement.tscn" id="hall_of_judgement"]
 
 [resource]
 script = ExtResource("region_data")
 display_name = "The Sunken Temple"
 middle_rooms = Array[PackedScene]([ExtResource("colonnade"), ExtResource("flooded_hall"), ExtResource("cistern"), ExtResource("well")])
+last_rooms = Array[PackedScene]([ExtResource("hall_of_judgement")])

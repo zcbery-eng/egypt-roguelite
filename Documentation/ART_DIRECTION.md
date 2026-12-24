@@ -63,6 +63,9 @@ Keep rooms darker and less saturated than characters. Save bright turquoise and 
 | Temple: structure | `#2a4346` `#1f3336` `#172629` `#0e181b` |
 | Temple: columns | `#20393e` `#192c31` |
 | Temple: far wall | `#14242b` `#111d23` `#0c161b` |
+| Judgement: black marble | `#6f6880` `#484257` `#312d3e` `#211e2b` |
+| Judgement: columns | `#2b2738` `#201d2b` |
+| Judgement: far wall | `#1b1824` `#15121c` `#0f0d15` |
 
 The temple follows the same rules in cold colors: pale wet stone to stand on, turquoise lamps instead of torches. Water is drawn in front of everything in it, but warnings above enemies stay in front of the water.
 | Wall paintings | `#3d2c1d` `#1d3436` `#3c201c` |
@@ -84,6 +87,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 - Scarabs are lapis and gold, and turn red while gathering and rushing.
 - The crocodile is olive green with a gold collar. In hiding, only its eyes keep their color; the rest is a murky shape under the water. Its eye glows red before a lunge.
 - The temple priest wears a crocodile mask, pale robes and a gold and lapis headcloth. Water gathers at the tip of its staff before a bolt.
+- Anubis is black-skinned and about twice the player's height, with gold and lapis, a linen kilt and a staff-blade. The blade glows red before each strike. His shadow is violet, and only its warning is red. Violet smoke marks where he leaves and arrives.
 - Hits flash the sprite white. A reddish tint means an enemy cannot be staggered.
 - A faded player cannot be hit.
 - Undead collapse into linen and sand. The player dissolves into spirit light and leaves the mask behind.
@@ -101,6 +105,8 @@ node Assets/pixel_art/undead_warrior.js game/enemies/undead_warrior/undead_warri
 node Assets/pixel_art/scarab_swarm.js game/enemies/scarab_swarm/scarab_swarm.png
 node Assets/pixel_art/crocodile.js game/enemies/crocodile/crocodile.png
 node Assets/pixel_art/temple_priest.js game/enemies/temple_priest/temple_priest.png game/enemies/temple_priest/water_bolt.png
+node Assets/pixel_art/anubis.js game/enemies/anubis/anubis.png
+node Assets/pixel_art/judgement_hall.js game
 node Assets/pixel_art/tomb_guardian.js game
 node Assets/pixel_art/player.js khopesh game/player/player_khopesh.png
 node Assets/pixel_art/player.js daggers game/player/player_daggers.png

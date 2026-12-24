@@ -218,6 +218,10 @@ Avoid building an unnecessarily complicated universal AI framework before multip
 - Below half health it breaks open: briefly invulnerable, then it swaps to the mummy-king's sheet and smaller body, leaves the empty coffin as a sprite, and divides its times by `freed_speed`. Its two sheets use their own rows (`ANIMATIONS`), not `EnemyVisual`'s.
 - Slams send a `Shockwave` along the floor each way, which ends at walls. While charging, only its front hurts, so a dodge through it can clear its back.
 - Its `BossBar` (`ui/boss_bar.tscn`) shows its name and health across the top of the screen once it wakes. Its swarms die with it.
+- `Anubis` (`enemies/anubis/`) is a second boss, built like the guardian but separate from it. He plays chains of moves (`Move`: sweep, back sweep, thrust, ambush, plunge) chosen in `_pick_chain()`, then pauses in `RECOVER`, when he is harmless to touch. Chains grow longer below half health.
+- `AnubisShadow` repeats his thrust or plunge once and fades. It has no health. Both use `AnubisVisual` and one sheet.
+- At zero health Anubis kneels instead of dying, but still emits `died`, so rooms, ankhs and blessings treat it as a defeat. He expects a flat floor.
+- His Hall of Judgement (`levels/judgement/`) is in `last_rooms` of `temple_region.tres` for now. To move him, move that entry to another region.
 
 ## 7. LEVEL ARCHITECTURE
 

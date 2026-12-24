@@ -23,6 +23,8 @@ const PALETTE={
  X:'14242b',x:'111d23',y:'0c161b',                       // temple far wall
  o:'20393e',p:'192c31',                                  // temple columns
  0:'8f9a4a',9:'5f6b32',k:'39431f',                        // crocodile hide
+ '@':'6f6880','#':'484257','$':'312d3e','%':'211e2b',      // black marble
+ '&':'1b1824','*':'15121c','+':'0f0d15','-':'2b2738','=':'201d2b', // judgement hall: far wall, columns
  w:'ffffff'};
 class PixelCanvas{
  // Drawing coordinates are shifted by (ox, oy). Nothing is drawn below `ground`.

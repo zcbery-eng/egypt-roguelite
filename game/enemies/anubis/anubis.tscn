@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/anubis/anubis.gd" id="script"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://enemies/anubis/anubis_visual.gd" id="visual"]
+[ext_resource type="Texture2D" path="res://enemies/anubis/anubis.png" id="sheet"]
+[ext_resource type="Shader" path="res://combat/hit_flash.gdshader" id="flash_shader"]
+[ext_resource type="PackedScene" path="res://ui/boss_bar.tscn" id="bar"]
+[ext_resource type="PackedScene" path="res://enemies/anubis/anubis_shadow.tscn" id="shadow"]
+[ext_resource type="PackedScene" path="res://enemies/anubis/shadow_smoke.tscn" id="smoke"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/swing_heavy.wav" id="swing"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/hit_heavy.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/anubis_wake.wav" id="wake"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/anubis_vanish.wav" id="vanish"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/anubis_appear.wav" id="appear"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/trap_strike.wav" id="land"]
+[ext_resource type="AudioStream" path="res://audio/placeholder/anubis_yield.wav" id="yield"]
+
+[sub_resource type="Resource" id="sweep"]
+script = ExtResource("attack")
+damage = 16
+windup = 0.5
+active = 0.12
+recovery = 0.75
+hitbox_size = Vector2(290, 150)
+hitbox_offset = Vector2(130, -75)
+knockback = Vector2(480, -250)
+hit_stop = 0.07
+screen_shake = 9.0
+swing_sound = ExtResource("swing")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="thrust"]
+script = ExtResource("attack")
+damage = 18
+windup = 0.6
+active = 0.2
+recovery = 0.85
+hitbox_size = Vector2(280, 50)
+hitbox_offset = Vector2(155, -90)
+knockback = Vector2(650, -250)
+hit_stop = 0.08
+screen_shake = 10.0
+swing_sound = ExtResource("swing")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="plunge"]
+script = ExtResource("attack")
+damage = 20
+windup = 0.5
+active = 0.1
+recovery = 1.1
+hitbox_size = Vector2(120, 130)
+hitbox_offset = Vector2(0, -60)
+knockback = Vector2(450, -350)
+hit_stop = 0.08
+screen_shake = 12.0
+swing_sound = ExtResource("swing")
+hit_sound = ExtResource("hit")
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("attack")
+damage = 8
+hitbox_size = Vector2(56, 200)
+hitbox_offset = Vector2(0, -100)
+knockback = Vector2(380, -200)
+hit_stop = 0.05
+screen_shake = 6.0
+hit_sound = ExtResource("hit")
+
+[sub_resource type="ShaderMaterial" id="flash"]
+resource_local_to_scene = true
+shader = ExtResource("flash_shader")
+shader_parameter/is_flashing = false
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(76, 236)
+
+[node name="Anubis" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("script")
+sweep = SubResource("sweep")
+thrust = SubResource("thrust")
+plunge = SubResource("plunge")
+contact = SubResource("contact")
+shadow_scene = ExtResource("shadow")
+smoke_scene = ExtResource("smoke")
+wake_sound = ExtResource("wake")
+vanish_sound = ExtResource("vanish")
+appear_sound = ExtResource("appear")
+land_sound = ExtResource("land")
+yield_sound = ExtResource("yield")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -118)
+shape = SubResource("body_shape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("flash")
+position = Vector2(30, -171)
+scale = Vector2(3, 3)
+texture = ExtResource("sheet")
+hframes = 6
+vframes = 14
+script = ExtResource("visual")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 420
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+spark_color = Color(1, 0.82, 0.35, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -118)
+shape = SubResource("body_shape")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("hitbox")
+
+[node name="ContactHitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("hitbox")
+is_contact = true
+
+[node name="Words" type="Label" parent="."]
+z_index = 6
+theme_type_variation = &"Heading"
+visible = false
+offset_left = -400.0
+offset_top = -480.0
+offset_right = 400.0
+offset_bottom = -420.0
+text = "Your heart is light."
+horizontal_alignment = 1
+
+[node name="BossBar" parent="." node_paths=PackedStringArray("health") instance=ExtResource("bar")]
+health = NodePath("../Health")

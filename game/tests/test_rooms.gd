@@ -74,7 +74,7 @@ func check_order() -> void:
 	current_scene.free()
 	current_scene = normal
 	await ticks(3)
-	check("a normal run has five tomb rooms and two temple rooms", normal.rooms.size() == 7 and normal.get_room_index() == 0, str(normal.rooms.size()))
+	check("a normal run has five tomb rooms, two temple rooms and the Hall of Judgement", normal.rooms.size() == 8 and normal.get_room_index() == 0, str(normal.rooms.size()))
 
 
 func check_room(room_name: String) -> void:

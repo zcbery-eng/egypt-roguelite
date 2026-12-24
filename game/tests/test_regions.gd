@@ -59,7 +59,7 @@ func check_picks() -> void:
 	var is_valid: bool = true
 	for i in 300:
 		var picks: Array = temple.pick_rooms().map(func(s: PackedScene) -> int: return temple.middle_rooms.find(s))
-		is_valid = is_valid and picks.size() == 2 and picks[0] < picks[1]
+		is_valid = is_valid and picks.size() == 3 and picks[0] < picks[1] and picks[2] == -1
 		seen[picks] = true
 	check("all six pairs of temple rooms happen, in rising difficulty", is_valid and seen.size() == 6, str(seen.keys()))
 
@@ -88,11 +88,19 @@ func check_passage() -> void:
 	var health: int = p.health.current
 	await leave()
 	check("no healing between rooms of a region", r.get_room_index() == TEMPLE_START + 1 and p.health.current == health, str(p.health.current))
-	check("its last room has the portal, in the door's place", has_portal() and (r.room.get_node("Exit/Doorway") as Node2D).position == Vector2(-78, -222), "ok")
+	check("nor a portal in the second", not has_portal(), "ok")
+	await leave()
+	check("the Hall of Judgement comes last", r.room.name == "HallOfJudgement" and r.room.is_sealed(), r.room.name)
+	check("it has the portal, in the door's place", has_portal() and (r.room.get_node("Exit/Doorway") as Node2D).position == Vector2(-78, -222), "ok")
+	(r.room.get_node("Enemies/Anubis/Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
+	if not r.room.is_cleared():
+		await ticks(110)
+		(r.room.get_node("Enemies/Anubis/Hurtbox") as Hurtbox).receive_hit(blow, 1.0)
+	await ticks(60)
 	await leave()
 	var result: Label = r.get_node("ResultLayer/ResultLabel")
 	check("which ends the run", result.visible and "Run complete" in result.text, result.text.replace("\n", " | "))
-	# Whichever room comes last gets it
+	# Any of them can still be last in its region
 	for room_name: String in ["colonnade", "flooded_hall", "cistern", "well"]:
 		var temple_room: Room = (load("res://levels/temple/%s.tscn" % room_name) as PackedScene).instantiate()
 		root.add_child(temple_room)

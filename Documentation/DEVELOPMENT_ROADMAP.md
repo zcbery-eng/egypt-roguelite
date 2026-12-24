@@ -123,6 +123,11 @@ The stage has two parts, so it can stop after the first and still be complete. E
 - A temple priest that attacks from a distance with slow bolts of water. It is the first enemy to do so, and asks the player to close in.
 - Done when groups of both, on and off the water, make players change tactics.
 
+#### Extra: Anubis (complete)
+- A swift duelist in his own Hall of Judgement. He tests the player rather than being an enemy: beaten, he kneels and yields, and his blessing stays.
+- He ends the temple for now. He is meant for a later region, and the temple keeps its own boss below.
+- Done when players can read every attack, and beating him feels earned.
+
 #### Milestone 23: Temple Boss
 - One boss in a hall where the water rises and falls, with a few readable attacks and a second phase.
 - Done when players lose to it, understand why, and try again.

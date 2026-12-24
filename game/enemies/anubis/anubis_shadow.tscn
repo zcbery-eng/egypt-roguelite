@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/anubis/anubis_shadow.gd" id="script"]
+[ext_resource type="Script" path="res://combat/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://enemies/anubis/anubis_visual.gd" id="visual"]
+[ext_resource type="Texture2D" path="res://enemies/anubis/anubis.png" id="sheet"]
+[ext_resource type="Shader" path="res://enemies/anubis/shadow.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="shade"]
+shader = ExtResource("shader")
+
+[node name="AnubisShadow" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Hitbox" type="ShapeCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 32
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("hitbox")
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -90)
+enabled = false
+target_position = Vector2(60, 0)
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("shade")
+position = Vector2(30, -171)
+scale = Vector2(3, 3)
+texture = ExtResource("sheet")
+hframes = 6
+vframes = 14
+script = ExtResource("visual")
