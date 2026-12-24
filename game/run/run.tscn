@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://blessings/thoth/thoth.tres" id="thoth"]
 [ext_resource type="Resource" path="res://blessings/osiris/osiris.tres" id="osiris"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://ui/dev_menu.tscn" id="dev_menu"]
 
 [node name="Run" type="Node2D"]
 script = ExtResource("1_run")
@@ -89,3 +90,5 @@ one_shot = true
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 is_in_run = true
+
+[node name="DevMenu" parent="." instance=ExtResource("dev_menu")]

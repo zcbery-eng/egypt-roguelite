@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/dev_menu.gd" id="1_menu"]
+
+[node name="DevMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 4
+script = ExtResource("1_menu")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.85)
+
+[node name="Title" type="Label" parent="."]
+offset_top = 120.0
+offset_right = 1920.0
+offset_bottom = 180.0
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
+text = "Level select"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="."]
+offset_top = 230.0
+offset_right = 1920.0
+offset_bottom = 900.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+offset_top = 930.0
+offset_right = 1920.0
+offset_bottom = 970.0
+theme_override_colors/font_color = Color(0.659, 0.588, 0.435, 1)
+text = "Arrows and Jump, or click.  ~ or Esc to close.  Starts a new run in that room."
+horizontal_alignment = 1

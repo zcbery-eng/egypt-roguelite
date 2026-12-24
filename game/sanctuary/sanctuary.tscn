@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://ui/card_choice.tscn" id="card_choice"]
 [ext_resource type="AudioStream" path="res://audio/placeholder/ankh_pickup.wav" id="buy"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://ui/dev_menu.tscn" id="dev_menu"]
 
 [sub_resource type="Gradient" id="spirit_colors"]
 offsets = PackedFloat32Array(0, 0.4, 1)
@@ -288,3 +289,5 @@ stream = ExtResource("buy")
 stream = ExtResource("take")
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
+
+[node name="DevMenu" parent="." instance=ExtResource("dev_menu")]

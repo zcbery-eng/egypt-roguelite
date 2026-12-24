@@ -38,6 +38,8 @@ const DROP_RISE: Vector2 = Vector2(450, 750)
 
 ## Set by the sanctuary before a run. The player's own weapon when null.
 static var chosen_weapon: WeaponData
+## Set by the developer menu: the next run begins in this room.
+static var first_level: PackedScene
 
 ## This run's rooms, in the order they are played.
 var rooms: Array[PackedScene] = []
@@ -57,6 +59,7 @@ var _is_locked: bool = false
 @onready var _blessings: BlessingSet = $Player/Blessings
 @onready var _card_choice: CardChoice = $CardChoice
 @onready var _pause_menu: PauseMenu = $PauseMenu
+@onready var _dev_menu: DevMenu = $DevMenu
 @onready var _notice_label: Label = $ResultLayer/NoticeLabel
 @onready var _notice_timer: Timer = $ResultLayer/NoticeTimer
 @onready var _fade: ColorRect = $FadeLayer/Fade
@@ -73,6 +76,9 @@ func _ready() -> void:
 		_pick_rooms()
 	else:
 		rooms = fixed_rooms.duplicate()
+	if first_level in rooms:
+		start_room = rooms.find(first_level)
+	first_level = null
 	_open_room(start_room)
 	_player.dodge.air_dash_enabled = Progress.is_unlocked(Progress.AIR_DASH)
 	if chosen_weapon != null:
@@ -99,7 +105,7 @@ func get_room_index() -> int:
 func _pick_rooms() -> void:
 	for region: RegionData in regions:
 		_region_starts[rooms.size()] = region
-		rooms.append_array(region.pick_rooms())
+		rooms.append_array(region.pick_rooms(first_level))
 
 
 ## Rooms come in a different order each run, so only the run knows which is last.
@@ -257,6 +263,7 @@ func _on_run_abandoned() -> void:
 func _finish(message: String, delay: float) -> void:
 	# The scene changes by itself soon, which must not happen while paused.
 	_pause_menu.is_enabled = false
+	_dev_menu.is_enabled = false
 	Progress.save()
 	_result_label.text = "%s\nAnkhs earned: %d" % [message, _earned_ankhs]
 	_result_label.show()

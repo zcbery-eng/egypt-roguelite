@@ -13,10 +13,25 @@ extends Resource
 @export var last_rooms: Array[PackedScene] = []
 
 
+## Every room this region can use, in order of difficulty.
+func get_all_rooms() -> Array[PackedScene]:
+	var all: Array[PackedScene] = []
+	if first_room != null:
+		all.append(first_room)
+	all.append_array(middle_rooms)
+	all.append_array(last_rooms)
+	return all
+
+
 ## The first room, some middle rooms at random from easiest to hardest, and the last ones.
-func pick_rooms() -> Array[PackedScene]:
+## If the required room is one of the middle rooms, it is always among them.
+func pick_rooms(required: PackedScene = null) -> Array[PackedScene]:
 	var picks: Array = range(middle_rooms.size())
 	picks.shuffle()
+	var required_index: int = middle_rooms.find(required)
+	if required_index != -1:
+		picks.erase(required_index)
+		picks.push_front(required_index)
 	picks = picks.slice(0, mini(middle_count, picks.size()))
 	picks.sort()
 	var picked: Array[PackedScene] = []

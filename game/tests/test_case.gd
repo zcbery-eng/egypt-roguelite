@@ -3,7 +3,7 @@ extends SceneTree
 ## overrides run(). See run_all.gd for how to run them.
 
 const ACTIONS: Array[String] = [
-	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack", "pause",
+	"move_left", "move_right", "move_up", "move_down", "jump", "dodge", "light_attack", "heavy_attack", "pause", "dev_menu",
 ]
 
 var save_path: String = "res://.godot/test_save_%d.json" % OS.get_process_id()

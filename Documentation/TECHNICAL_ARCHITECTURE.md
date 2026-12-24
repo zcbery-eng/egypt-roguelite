@@ -62,7 +62,7 @@ egypt-roguelite/
     ├── hazards/         Traps
     ├── audio/           Sound playback and placeholder sounds
     ├── settings/        Volume and screen mode, saved apart from progress
-    ├── ui/              Health bars, the player's display, card choice and pause menu
+    ├── ui/              Health bars, the player's display, card choice, pause and developer menus
     ├── tests/           Automated checks. Left out of builds.
     └── levels/
         ├── temple/      The Sunken Temple: its rooms, lamp and art
@@ -256,7 +256,7 @@ Procedural generation is not part of the first prototype.
 - `sanctuary/sanctuary.tscn` is the main scene. It has its own player and loads the run with it, so the portal opens without a wait. Every run ends by returning here.
 - `Run` (`run/run.tscn`) keeps the player, camera and health display, and swaps rooms beneath them, so anything on the player carries over. It pauses the game during the short fade.
 - Dying, or leaving the last room, shows the result and returns to the sanctuary. The run scene is freed, which discards all run data.
-- Set `start_room` on `Run` to try a later room of a run, and set it back to 0 afterwards. Rooms contain no player, so they cannot be played on their own.
+- To try any room, press ~ and pick it in the developer menu. `DevMenu` (`ui/dev_menu.tscn`) is in the run and the sanctuary, and works only in debug builds, so exported releases do not have it. It lists every room of the run's `regions` and starts a new run there through `Run.first_level`. The run is a real one: ankhs earned are saved. `start_room` on `Run` still works for checks; leave it at 0. Rooms contain no player, so they cannot be played on their own.
 - Every room uses `Room` (`levels/shared/room.gd`) and needs `Entrance`, `Exit` and `Enemies` nodes, plus `bounds` for the camera (at least 1920x1080) and `entrance_facing`. Enemies should not notice a player standing at the entrance.
 - `Run` plays its `regions` in order. Each is a `RegionData` file (`levels/tomb/tomb_region.tres`, `levels/temple/temple_region.tres`) that picks its own rooms: an optional `first_room`, `middle_count` rooms from `middle_rooms`, and `last_rooms`. To add a room, add it to its region's file. Keep `middle_rooms` sorted from easiest to hardest: picks keep that order, so difficulty rises. `fixed_rooms` plays an exact list instead, for testing.
 - The trap hall, shaft, arena and guardian's hall are written by a layout script rather than by hand, so their scenes have short generated IDs. Editing them in Godot is fine.
@@ -271,7 +271,6 @@ Procedural generation is not part of the first prototype.
 - To add a blessing, create its folder and add its `.tres` file to `blessing_pool` in `run.tscn`. Numbers live on the effect, so update the card text with them.
 - Exits use `passage_doorway.tscn`, except in the guardian's hall, which has its own portal. The last room of each region gets the portal instead: `Run` calls `Room.show_portal()`, since the order differs each run.
 - Entering a new region restores a third of full health (`REGION_HEAL`) and shows the region's name. Nothing else heals automatically during a run.
-- To try the temple directly, set `start_room` to 5 on `Run`: the tomb is rooms 0 to 4.
 - Test rooms still contain their own player and restart themselves.
 - Each solid is a body with a collision shape and a `Visual` sprite anchored to the same corner. Change both when resizing one. Long pieces repeat their texture through the sprite's region, measured in art pixels (one third of screen pixels).
 - `Water` (`levels/shared/water.tscn`) is a pool: set its position to the left end of the surface and its `size`. The player and enemies ask `Water.at()` every tick whether their middle is under water, so nothing has to be undone when a room changes. Its movement settings replace the player's, so normal movement stays as tuned.
