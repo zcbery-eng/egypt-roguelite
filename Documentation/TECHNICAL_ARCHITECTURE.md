@@ -312,6 +312,7 @@ Progression should eventually be separated from temporary run data.
 - The air dash is the unlock `Progress.AIR_DASH`. `Run` and `Sanctuary` turn it on for their player; test rooms always have it.
 - A weapon needs a stand in the sanctuary. Until it is bought, the stand shows its shadow and points to the shrine.
 - In the sanctuary, anything used by pressing up extends `Station`, which shows its text and listens for the press.
+- Give text under a `Control` a `layout_mode`, as `station.tscn` does (Godot's editor adds it by itself). Without it, exporting resets the text's position in scenes that inherit it, which shows only in the exported game. When testing exports, delete `.godot/exported` first: it keeps old results.
 - Checks start runs with everything unlocked. Set `has_unlocks = false` to play as a new player, as the room routes do.
 - `Settings` (`settings/settings.gd`) holds volume and screen mode, in `user://settings.cfg`, apart from progress. The screen mode is saved only once the player picks one.
 - `PauseMenu` (`ui/pause_menu.tscn`) is in the run and the sanctuary. It opens only while nothing else has paused the game. Turn off `is_enabled` before a scene ends on a timer.

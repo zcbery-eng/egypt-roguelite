@@ -67,6 +67,14 @@ func check_stands() -> void:
 	check("pressing up elsewhere takes nothing", p.combat.weapon == load(KHOPESH), p.combat.weapon.title)
 	await ticks(20)
 	var prompt: Control = stand("Daggers").get_node("Prompt")
+	# Without it, exporting moves the text of every scene that inherits the prompt
+	var state: SceneState = (load("res://sanctuary/station.tscn") as PackedScene).get_state()
+	var laid_out: int = 0
+	for i in state.get_node_count():
+		for j in state.get_node_property_count(i):
+			if str(state.get_node_path(i)).begins_with("./Prompt/") and state.get_node_property_name(i, j) == &"layout_mode":
+				laid_out += 1
+	check("the prompt's text keeps its place in an exported game", laid_out == prompt.get_child_count(), str(laid_out))
 	check("the prompt hides at a distance", prompt.modulate.a == 0.0, str(prompt.modulate.a))
 	await stand_at("Daggers")
 	await ticks(15)
