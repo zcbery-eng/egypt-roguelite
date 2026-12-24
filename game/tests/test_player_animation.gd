@@ -102,6 +102,6 @@ func run() -> void:
 	check("solid again afterwards", v.self_modulate.a == 1.0, str(v.self_modulate.a))
 	hit.damage = 999
 	p.get_node("Hurtbox").receive_hit(hit, 1.0)
-	s = await watch(func() -> bool: return is_instance_valid(p) and p.is_dead(), 80)
-	check("death plays and holds", s == row(R.DEATH, 5), str(s))
+	s = await watch(func() -> bool: return is_instance_valid(p) and p.is_dead(), 145)
+	check("death plays and holds", s == row(R.DEATH, 8), str(s))
 	release()

@@ -8,6 +8,11 @@ extends Node2D
 
 const FADE_OUT_TIME: float = 0.15
 const FADE_IN_TIME: float = 0.35
+## Slower after a death, while the player lies by the ankh.
+const RETURN_FADE_TIME: float = 1.1
+## When the ankhs start to count up, once there is light to see them by.
+const COUNT_DELAY: float = 0.7
+const SPIRIT_LIGHT: PackedScene = preload("res://player/spirit_light.tscn")
 ## How dark the room gets behind the shrine's cards.
 const SHRINE_FADE: float = 0.8
 
@@ -38,7 +43,20 @@ func _ready() -> void:
 	_shrine.used.connect(_on_shrine_used)
 	_exit.body_entered.connect(_on_exit_entered)
 	_fade.color.a = 1.0
-	_fade_to(0.0, FADE_IN_TIME)
+	_fade_to(0.0, RETURN_FADE_TIME if Run.has_fallen else FADE_IN_TIME)
+	if Run.has_fallen:
+		_return_player()
+
+
+## The fallen player's light gathers at the ankh, and they get up.
+func _return_player() -> void:
+	Run.has_fallen = false
+	_player.rise()
+	($Hud/AnkhCounter as AnkhCounter).count_up(COUNT_DELAY)
+	var light := SPIRIT_LIGHT.instantiate() as SpiritLight
+	light.position = _player.position
+	add_child(light)
+	light.shine(Player.RISE_REST)
 
 
 ## The weapon taken last time, if there is still a stand that offers it.

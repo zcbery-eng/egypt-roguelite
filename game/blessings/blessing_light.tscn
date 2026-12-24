@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://blessings/blessing_light.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://blessings/blessing_star.png" id="2_star"]
+
+[sub_resource type="Gradient" id="light_colors"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.82, 0.42, 0.62, 0.85, 0.55, 0.2, 0.24, 0.6, 0.3, 0.1, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fade_out"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.85, 0.5, 0.9, 0.85, 0.5, 0.2, 0)
+
+[node name="BlessingLight" type="Node2D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_script")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("additive")
+scale = Vector2(2.5, 2.5)
+texture = SubResource("light")
+
+[node name="Star" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_star")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.7
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 9.0
+direction = Vector2(0, 1)
+spread = 60.0
+gravity = Vector2(0, 90)
+initial_velocity_max = 50.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.965, 0.839, 0.486, 1)
+color_ramp = SubResource("fade_out")
+
+[node name="Burst" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 26
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 90.0
+initial_velocity_max = 300.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.965, 0.839, 0.486, 1)
+color_ramp = SubResource("fade_out")
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 14
+lifetime = 2.2
+emission_shape = 3
+emission_rect_extents = Vector2(48, 84)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 12.0
+initial_velocity_max = 45.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.965, 0.839, 0.486, 1)
+color_ramp = SubResource("fade_out")

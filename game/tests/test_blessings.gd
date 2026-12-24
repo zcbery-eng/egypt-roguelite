@@ -129,10 +129,18 @@ func check_choice() -> void:
 	await start()
 	check("no blessing for running past enemies", not await leave() and r.get_room_index() == 1, "ok")
 	await start()
-	var notice: Label = r.get_node("ResultLayer/NoticeLabel")
+	var notice: Notice = r.get_node("ResultLayer/Notice")
 	var was_hidden: bool = not notice.visible
 	defeat_all()
-	check("clearing the room is announced", was_hidden and notice.visible, notice.text)
+	check("clearing the room is announced", was_hidden and notice.visible, notice._title.text)
+	var light: BlessingLight = r.room.find_children("*", "BlessingLight", false, false)[0]
+	var door: Vector2 = r.room.get_door_position()
+	var distance: float = light.global_position.distance_to(door)
+	check("a light leaves the last enemy", distance > 200.0, "%.0f from the door" % distance)
+	await ticks(110)
+	check("and settles in the doorway", light.global_position.distance_to(door) < 1.0 and (light.get_node("Motes") as CPUParticles2D).emitting, str(light.global_position))
+	check("the wings are open", (notice.get_node("LeftWing") as Sprite2D).region_rect.size.x == 78.0, "ok")
+	notice.announce(Run.CLEAR_TITLE, Run.CLEAR_SUBTITLE)
 	check("clearing the room earns a choice", await leave() and paused, "ok")
 	var offered: Array[BlessingData] = []
 	offered.assign(choice._options)
@@ -176,9 +184,9 @@ func check_choice() -> void:
 	var isis: BlessingData = load("res://blessings/isis/isis.tres")
 	p.health.take_damage(10)
 	check("healing can be offered when hurt", blessings.can_offer(isis) or isis in blessings.owned, "ok")
-	notice = r.get_node("ResultLayer/NoticeLabel")
+	notice = r.get_node("ResultLayer/Notice")
 	defeat_all()
-	check("last room promises no blessing", not notice.visible, "ok")
+	check("last room promises no blessing", not notice.visible and r.room.find_children("*", "BlessingLight", false, false).is_empty(), "ok")
 	await start()
 	check("a new run starts with none", blessings.owned.is_empty() and r.get_node("PlayerHud/BlessingIcons").get_child_count() == 0, "ok")
 

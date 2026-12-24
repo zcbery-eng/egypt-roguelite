@@ -222,8 +222,6 @@ func check_keeping() -> void:
 	var player: Player = r.get_node("Player")
 	defeat(player)
 	await ticks(2)
-	var label: Label = r.get_node("ResultLayer/ResultLabel")
-	check("the result tells what was earned", label.text.contains("Ankhs earned: 5"), label.text.replace("\n", " | "))
 	reload()
 	check("dying loses nothing, and saves at once", Progress.ankhs == before + 10, str(Progress.ankhs - before))
 

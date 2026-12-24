@@ -1,7 +1,7 @@
 extends Node2D
 ## Restarts the combat test room when the player dies.
 
-const RESTART_DELAY: float = 1.5
+const RESTART_DELAY: float = 2.5
 
 @onready var _player: Player = $Player
 

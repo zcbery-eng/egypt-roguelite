@@ -168,7 +168,7 @@ func check_osiris() -> void:
 	enemy_hit.damage = 500
 	hit_player()
 	await ticks(2)
-	check("Osiris: a killing blow leaves 30", p.health.current == 30 and not p.is_dead() and not (r.get_node("ResultLayer/ResultLabel") as Label).visible, str(p.health.current))
+	check("Osiris: a killing blow leaves 30", p.health.current == 30 and not p.is_dead() and r.get_node("DeathScreen")._visual == null, str(p.health.current))
 	check("Osiris: the medallion dims", not blessings.effects[0].is_ready(), "ok")
 	await ticks(80)
 	check("Osiris: a moment to get away", not hit_player() and p.health.current == 30, str(p.health.current))

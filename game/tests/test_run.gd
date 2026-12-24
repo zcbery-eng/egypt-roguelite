@@ -152,7 +152,7 @@ func run() -> void:
 	p.health.last_stand = 0
 	p.health.take_damage(99)
 	p.get_node("Hurtbox").receive_hit(heavy, 1.0)
-	await ticks(3)
-	label = get_run().get_node("ResultLayer/ResultLabel")
-	check("death shows a message", label.visible and label.text == "You have fallen\nAnkhs earned: 5", label.text)
+	await ticks(120)
+	var notice: Notice = get_run().get_node("DeathScreen/NoticeLayer/Notice")
+	check("death shows a message", notice.visible and notice._title.text == "You Have Fallen" and notice._subtitle.text.is_empty(), notice._title.text)
 	check("death returns to the sanctuary with full health", await wait_for_sanctuary() and p.health.current == 100, str(p.health.current))

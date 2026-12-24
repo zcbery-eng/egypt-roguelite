@@ -11,6 +11,8 @@ signal cleared
 
 const PORTAL_DOORWAY: PackedScene = preload("res://levels/tomb/portal_doorway.tscn")
 const SEAL_FADE_TIME: float = 0.8
+## Middle of a doorway, above its threshold.
+const DOOR_MIDDLE: float = 96.0
 
 ## The area the camera may show. At least 1920x1080.
 @export var bounds: Rect2i = Rect2i(0, 0, 1920, 1080)
@@ -39,6 +41,10 @@ func _ready() -> void:
 
 func get_entrance_position() -> Vector2:
 	return _entrance.global_position
+
+
+func get_door_position() -> Vector2:
+	return _exit.global_position + Vector2.UP * DOOR_MIDDLE
 
 
 func get_enemy_count() -> int:

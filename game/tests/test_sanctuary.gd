@@ -19,6 +19,10 @@ func open_sanctuary() -> void:
 	p = current_scene.get_node("Player")
 
 
+func visual_row() -> int:
+	return (p.get_node("Visual") as Sprite2D).frame_coords.y
+
+
 func stand(name: String) -> WeaponStand:
 	return current_scene.get_node("WeaponStands/" + name)
 
@@ -55,6 +59,7 @@ func run() -> void:
 	await check_locked_stand()
 	await check_blessing_cards()
 	await check_loop()
+	await check_quick_return()
 
 
 func check_oasis() -> void:
@@ -281,13 +286,48 @@ func check_loop() -> void:
 	await ticks(20)
 	check("the screen is clear", (current_scene.get_node("FadeLayer/Fade") as ColorRect).color.a == 0.0, "ok")
 
+	p.health.take_damage(99)
 	p.hurtbox.receive_hit(load(KHOPESH).heavy_attack, 1.0)
-	p.health.take_damage(999)
-	p.died.emit()
+	var screen: DeathScreen = current_scene.get_node("DeathScreen")
+	var visual: Sprite2D = p.get_node("Visual")
+	await ticks(60)
+	var double: Sprite2D = screen.get_node("Stage/Double")
+	check("the fallen player stays in sight as it gets dark", double.global_position.distance_to(visual.global_position) < 1.0 and double.frame == visual.frame and (screen.get_node("Dark") as ColorRect).color.a > 0.3, str(double.global_position))
 	var back: int = await wait_for_scene(400)
+	check("all black before the sanctuary", (current_scene.get_node("FadeLayer/Fade") as ColorRect).color.a > 0.9 and back < 200, "%d ticks" % back)
 	check("dying returns to the sanctuary", current_scene is Sanctuary, "%d ticks" % back)
 	check("alive, with full health and the same weapon", not p.is_dead() and p.health.current == 100 and p.combat.weapon == load(DAGGERS), p.combat.weapon.title)
-	await ticks(30)
+	check("the player lies by the ankh", p.is_rising() and visual_row() == PlayerVisual.SheetRow.DEATH, str(p.global_position))
+	await ticks(75)
 	check("the sanctuary is fully lit", (current_scene.get_node("FadeLayer/Fade") as ColorRect).color.a == 0.0, "ok")
+	check("and gets up", p.is_rising() and visual_row() == PlayerVisual.SheetRow.RISE and p.velocity == Vector2.ZERO, "ok")
 	Input.action_press("move_right")
+	await ticks(35)
+	check("sooner when they want to move", not p.is_rising() and p.velocity.x > 0.0, str(p.velocity.x))
 	check("another run can start straight away", await wait_for_scene(400) > 0 and current_scene is Run, "ok")
+
+
+func check_quick_return() -> void:
+	await open_sanctuary()
+	check("starting the game does not begin on the ground", not p.is_rising() and not Run.has_fallen, "ok")
+	Progress.ankhs = 240
+	# Pressing a button once the message shows cuts it short
+	change_scene_to_file("res://run/run.tscn")
+	await wait_for_scene(200)
+	await ticks(20)
+	p.health.take_damage(99)
+	p.hurtbox.receive_hit(load(KHOPESH).heavy_attack, 1.0)
+	await ticks(95)
+	await tap("jump")
+	var back: int = await wait_for_scene(400)
+	check("a press skips ahead once it is dark", current_scene is Sanctuary and back < 45, "%d ticks" % back)
+	var counter: Label = current_scene.get_node("Hud/AnkhCounter/Label")
+	check("the ankhs start from 0", counter.text == "0", counter.text)
+	await ticks(60)
+	var halfway: int = int(counter.text)
+	await ticks(90)
+	check("and count up to all the player has", halfway > 0 and halfway < 240 and counter.text == "240", "%d, then %s" % [halfway, counter.text])
+	Progress.add_ankhs(5)
+	await ticks(3)
+	check("then follow changes as usual", counter.text == "245", counter.text)
+	Progress.add_ankhs(-245)

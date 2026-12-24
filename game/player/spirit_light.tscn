@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/spirit_light.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="light_colors"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.3, 0.95, 0.88, 0.4, 0.15, 0.6, 0.62, 0.15, 0.1, 0.35, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("light_colors")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="fade_out"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[node name="SpiritLight" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("additive")
+position = Vector2(12, -30)
+scale = Vector2(7, 4)
+texture = SubResource("light")
+
+[node name="Motes" type="CPUParticles2D" parent="."]
+position = Vector2(12, -18)
+emitting = false
+amount = 40
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(105, 15)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, -60)
+initial_velocity_min = 20.0
+initial_velocity_max = 110.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color = Color(0.373, 0.949, 0.886, 1)
+color_ramp = SubResource("fade_out")

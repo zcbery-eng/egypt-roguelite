@@ -22,7 +22,9 @@
 [ext_resource type="Resource" path="res://blessings/bastet/bastet.tres" id="bastet"]
 [ext_resource type="Resource" path="res://blessings/thoth/thoth.tres" id="thoth"]
 [ext_resource type="Resource" path="res://blessings/osiris/osiris.tres" id="osiris"]
+[ext_resource type="PackedScene" path="res://ui/notice/notice.tscn" id="notice"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://ui/death/death_screen.tscn" id="death_screen"]
 [ext_resource type="PackedScene" path="res://ui/dev_menu.tscn" id="dev_menu"]
 
 [node name="Run" type="Node2D"]
@@ -74,19 +76,9 @@ theme_override_constants/outline_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NoticeLabel" type="Label" parent="ResultLayer"]
-visible = false
-offset_left = 360.0
-offset_top = 190.0
-offset_right = 1560.0
-offset_bottom = 250.0
-theme_override_colors/font_color = Color(0.965, 0.839, 0.486, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 12
-horizontal_alignment = 1
+[node name="Notice" parent="ResultLayer" instance=ExtResource("notice")]
 
-[node name="NoticeTimer" type="Timer" parent="ResultLayer"]
-one_shot = true
+[node name="DeathScreen" parent="." instance=ExtResource("death_screen")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 is_in_run = true

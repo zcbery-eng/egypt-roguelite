@@ -41,7 +41,7 @@ material = SubResource("flash")
 position = Vector2(0, -81)
 scale = Vector2(3, 3)
 hframes = 8
-vframes = 16
+vframes = 17
 script = ExtResource("13_visual")
 
 [node name="Jump" type="Node" parent="."]

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/death/death_screen.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://player/spirit_light.tscn" id="2_light"]
+[ext_resource type="PackedScene" path="res://ui/notice/notice.tscn" id="3_notice"]
+[ext_resource type="Texture2D" path="res://ui/notice/sun_fallen.png" id="4_sun"]
+[ext_resource type="Texture2D" path="res://ui/notice/wing_fallen.png" id="5_wing"]
+
+[node name="DeathScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Dark" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Stage" type="CanvasLayer" parent="."]
+layer = 21
+visible = false
+follow_viewport_enabled = true
+
+[node name="Double" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+
+[node name="SpiritLight" parent="Stage" instance=ExtResource("2_light")]
+
+[node name="NoticeLayer" type="CanvasLayer" parent="."]
+layer = 22
+
+[node name="Notice" parent="NoticeLayer" instance=ExtResource("3_notice")]
+layout_mode = 3
+offset_top = 378.0
+offset_bottom = 378.0
+sun = ExtResource("4_sun")
+wing = ExtResource("5_wing")
+title_color = Color(0.91, 0.53, 0.4, 1)

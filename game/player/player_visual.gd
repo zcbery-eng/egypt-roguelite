@@ -12,6 +12,7 @@ enum SheetRow {
 	AIR_LIGHT_1, AIR_LIGHT_2, AIR_LIGHT_3, AIR_HEAVY,
 	HURT, DEATH,
 	AIR_DASH, DOWN_LIGHT,
+	RISE,
 }
 
 ## Ground row and frames in the windup, active and recovery of each attack.
@@ -28,20 +29,31 @@ const RUN_FRAMES: int = 8
 const DODGE_FRAMES: int = 4
 const AIR_DASH_FRAMES: int = 3
 const HURT_FRAMES: int = 2
-const DEATH_FRAMES: int = 5
 const IDLE_FRAME_TIME: float = 0.18
 ## Distance one run frame covers, so feet do not slide at any speed.
 const RUN_FRAME_DISTANCE: float = 24.0
 const MIN_RUN_SPEED: float = 20.0
 ## Slower vertical speeds show the top-of-the-jump frame.
 const JUMP_PEAK_SPEED: float = 300.0
-const DEATH_TIME: float = 0.9
+## When each frame of dying ends: to the knees, face down, then into light. The
+## last one stays.
+const DEATH_ENDS: Array[float] = [0.12, 0.32, 0.55, 0.68, 1.5, 1.7, 1.95]
+## The fall starts on the ground, but not much later than this.
+const MAX_DEATH_WAIT: float = 1.2
+## The light gathers into the body again, which then gets up. Repeats are held.
+const RISE_FRAMES: Array[Vector2i] = [
+	Vector2i(7, SheetRow.DEATH), Vector2i(6, SheetRow.DEATH), Vector2i(5, SheetRow.DEATH),
+	Vector2i(4, SheetRow.DEATH), Vector2i(4, SheetRow.DEATH), Vector2i(4, SheetRow.DEATH), Vector2i(4, SheetRow.DEATH),
+	Vector2i(0, SheetRow.RISE), Vector2i(0, SheetRow.RISE), Vector2i(1, SheetRow.RISE), Vector2i(2, SheetRow.RISE),
+	Vector2i(3, SheetRow.RISE), Vector2i(3, SheetRow.RISE), Vector2i(4, SheetRow.RISE), Vector2i(5, SheetRow.RISE), Vector2i(6, SheetRow.RISE),
+]
 const FLASH_TIME: float = 0.1
 const INVULNERABLE_ALPHA: float = 0.5
 
 var _idle_time: float = 0.0
 var _run_distance: float = 0.0
 var _death_time: float = 0.0
+var _death_wait: float = 0.0
 var _flash_timer: float = 0.0
 
 @onready var _player: Player = get_parent()
@@ -68,8 +80,9 @@ func _update_frame(delta: float) -> void:
 	self_modulate.a = INVULNERABLE_ALPHA if is_faded else 1.0
 
 	if _player.is_dead():
-		_death_time += delta
-		_show_progress(SheetRow.DEATH, DEATH_FRAMES, _death_time / DEATH_TIME)
+		_show_death(delta)
+	elif _player.is_rising():
+		frame_coords = RISE_FRAMES[mini(int(_player.get_rise_progress() * RISE_FRAMES.size()), RISE_FRAMES.size() - 1)]
 	elif _player.is_hurt():
 		_show_progress(SheetRow.HURT, HURT_FRAMES, _player.get_hurt_progress())
 	elif _player.is_dodging():
@@ -86,6 +99,15 @@ func _update_frame(delta: float) -> void:
 	else:
 		_idle_time += delta
 		frame_coords = Vector2i(int(_idle_time / IDLE_FRAME_TIME) % IDLE_FRAMES, SheetRow.IDLE)
+
+
+func _show_death(delta: float) -> void:
+	if _player.is_on_floor() or _death_wait >= MAX_DEATH_WAIT:
+		_death_time += delta
+	else:
+		_death_wait += delta
+	var ended: Array[float] = DEATH_ENDS.filter(func(end: float) -> bool: return end <= _death_time)
+	frame_coords = Vector2i(ended.size(), SheetRow.DEATH)
 
 
 func _show_attack() -> void:

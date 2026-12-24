@@ -127,7 +127,7 @@ func check_runs() -> void:
 		r._blessings.grant(blessing)
 	r._on_room_cleared()
 	await ticks(2)
-	check("no blessing is promised when none are left", not (r.get_node("ResultLayer/NoticeLabel") as Label).visible, str(get_titles(r)))
+	check("no blessing is promised when none are left", not (r.get_node("ResultLayer/Notice") as Notice).visible, str(get_titles(r)))
 
 	has_unlocks = true
 	r = open_run()

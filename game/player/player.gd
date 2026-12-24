@@ -13,7 +13,7 @@ signal dodged
 signal hit_landed(attack: AttackData)
 signal hit_taken(attack: AttackData)
 
-enum State { MOVE, DODGE, AIR_DASH, ATTACK, HURT, DEAD }
+enum State { MOVE, DODGE, AIR_DASH, ATTACK, HURT, DEAD, RISE }
 
 ## Slower landings, such as stepping off a low ledge, make no sound.
 const MIN_LANDING_SPEED: float = 500.0
@@ -24,6 +24,15 @@ const ONE_WAY_PLATFORM_LAYER: int = 2
 const DROP_THROUGH_TIME: float = 0.15
 ## Keeps a slightly lowered analog stick from turning a jump into a drop.
 const DROP_INPUT_THRESHOLD: float = 0.5
+
+## From the middle of the picture down to the feet.
+const FEET_BELOW_VISUAL: float = 81.0
+## How long getting up takes, and how much faster it goes once the player wants to move.
+const RISE_TIME: float = 1.9
+const RISE_HURRY: float = 3.0
+## Lying still for this long cannot be hurried.
+const RISE_REST: float = 0.7
+const RISE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"jump", &"dodge", &"light_attack", &"heavy_attack"]
 
 @export_group("Run")
 @export var max_speed: float = 520.0
@@ -49,6 +58,7 @@ var _facing: float = 1.0
 var _drop_through_timer: float = 0.0
 var _hit_stop_timer: float = 0.0
 var _hurt_timer: float = 0.0
+var _rise_time: float = 0.0
 
 @onready var health: Health = $Health
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -87,6 +97,8 @@ func _physics_process(delta: float) -> void:
 			_process_hurt(delta)
 		State.DEAD:
 			_process_knockback(delta)
+		State.RISE:
+			_process_rise(delta)
 	var was_airborne: bool = not is_on_floor()
 	var fall_speed: float = velocity.y
 	move_and_slide()
@@ -108,6 +120,12 @@ func enter_room(entrance: Vector2, facing: float) -> void:
 	velocity = Vector2.ZERO
 	global_position = entrance
 	reset_physics_interpolation()
+
+
+## Starts lying on the ground, and gets up.
+func rise() -> void:
+	_state = State.RISE
+	_rise_time = 0.0
 
 
 ## Throws the player upward by a fixed height, whether or not jump is held.
@@ -145,6 +163,10 @@ func is_dead() -> bool:
 	return _state == State.DEAD
 
 
+func is_rising() -> bool:
+	return _state == State.RISE
+
+
 func is_invulnerable() -> bool:
 	return hurtbox.is_invulnerable()
 
@@ -162,6 +184,11 @@ func get_dodge_progress() -> float:
 ## How far through the current hit reaction the player is, from 0.0 to 1.0.
 func get_hurt_progress() -> float:
 	return 1.0 - _hurt_timer / hurt_duration if hurt_duration > 0.0 else 1.0
+
+
+## How far the player has gotten up, from 0.0 to 1.0.
+func get_rise_progress() -> float:
+	return _rise_time / RISE_TIME
 
 
 func _update_input_timers(delta: float) -> void:
@@ -256,6 +283,17 @@ func _process_hurt(delta: float) -> void:
 		_process_move(delta)
 		return
 	_process_knockback(delta)
+
+
+func _process_rise(delta: float) -> void:
+	var is_hurried: bool = _rise_time >= RISE_REST and RISE_ACTIONS.any(Input.is_action_pressed)
+	_rise_time += delta * (RISE_HURRY if is_hurried else 1.0)
+	if _rise_time >= RISE_TIME:
+		_state = State.MOVE
+		_process_move(delta)
+		return
+	_apply_gravity(delta)
+	velocity.x = 0.0
 
 
 func _process_knockback(delta: float) -> void:

@@ -43,11 +43,14 @@ function streak(c,{x,y,deg=0,length,thick,fading}){
    const X=Math.round(x-i*cs-j*sn),Y=Math.round(y-i*sn+j*cs);if((fading&&((X+Y)&1))||f>.55&&((deg===90?X:Y)&1))continue;
    c.px(X,Y,half-Math.abs(j)<1.2&&f<.5?'w':Math.abs(j)>half*.6?'T':'C');}}
 }
+// A lying body breaking into rising spirit light. At 1 only the light is left
+function dissolve(c,fade){if(!fade)return c;
+ for(let j=0;j<FH;j++)for(let i=0;i<FW;i++)if(c.a[j][i]){const r=noise(i>>1,j>>1);if(r<fade)c.a[j][i]=null;else if(r<fade+.2)c.a[j][i]='T';}
+ for(let i=0;i<34;i++){const X=2+noise(i,1)*66,Y=58-noise(i,2)*(12+fade*34);c.px(X,Y,i%3?'T':'w');if(i%2)c.px(X,Y+1,'C');}
+ return c;}
 // Everything is relative to the standing pose. x: lean at the chest, y: crouch.
-function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],blade=-28,flip=1,farHand=[29,46],farBlade=155,sway=0,tail={},arc=null,fade=0,maskOnly=false,below=false,grip=22}){
+function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],blade=-28,flip=1,farHand=[29,46],farBlade=155,sway=0,tail={},arc=null,below=false,grip=22}){
  const c=new PixelCanvas(FW,FH,FW/2-CX,TOP,below?Infinity:GROUND),hipX=x*.4;
- if(maskOnly)c.map(30,GROUND-12,HEAD.slice(4));
- else{
   scarf(c,31+x,30+y,tail);
   const sx=31+x,sy=32+y,ex=mix(sx,farHand[0],.5)-2,ey=mix(sy,farHand[1],.5)+1;
   c.limb(sx,sy,ex,ey,4,4,DARK,false);c.limb(ex,ey,...farHand,4,3,DARK,false);c.limb(mix(ex,farHand[0],.5),mix(ey,farHand[1],.5),mix(ex,farHand[0],.8),mix(ey,farHand[1],.8),4,4,DULL,false);if(WEAPON==='daggers')dagger(c,farHand[0],farHand[1]+1,farBlade,true);c.rect(farHand[0]-2,farHand[1],4,3,'m');
@@ -60,14 +63,26 @@ function draw({x=0,y=0,headX=0,headY=0,near=[45,62],far=[27,62],hand=[52,42],bla
   c.limb(ax,ay,bx,by,5,5,SKIN,false);c.limb(bx,by,...hand,4,4,SKIN,false);c.limb(mix(bx,hand[0],.35),mix(by,hand[1],.35),mix(bx,hand[0],.7),mix(by,hand[1],.7),5,5,GOLD,false);
   c.rect(hand[0]-2,hand[1]-2,4,4,'N');c.rect(hand[0]-2,hand[1]+1,4,1,'n');
   c.map(41+x,31+y,['.GYG.','gGGGY','gGGGG','.gGG.']);
- }
  c.outline('K');
- if(fade){ // the body breaks into rising spirit light, leaving the mask
-  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++)if(c.a[j][i]&&!maskOnly){const r=noise(i>>1,j>>1);if(r<fade)c.a[j][i]=null;else if(r<fade+.2)c.a[j][i]='T';}
-  for(let i=0;i<26;i++){const X=22+noise(i,1)*30,Y=58-noise(i,2)*(20+fade*38);c.px(X,Y,i%3?'T':'w');if(i%2)c.px(X,Y+1,'C');}
- }
  if(arc)[arc].flat().forEach(a=>a.length?streak(c,a):slash(c,a));
  return c;
+}
+// Rows of letters turned around their middle, which lands on (x, y). `flat` squashes them against the ground.
+function turned(c,x,y,rows,deg,flat=1){const a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a),h=rows.length,w=Math.max(...rows.map(r=>r.length)),R=Math.ceil(Math.hypot(w,h)/2)+1;
+ for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const v=j/flat,k=rows[Math.floor(-i*sn+v*cs+h/2)]?.[Math.floor(i*cs+v*sn+w/2)];if(k&&k!=='.')c.px(Math.round(x+i),Math.round(y+j),k);}}
+// On or near the ground, where leaning is not enough: the body is laid along a
+// line from the hips to the neck. head: where its middle is, seen from the neck.
+function drawLow({hip,neck,head=[8,-6],headTurn=0,near,far,hand,farHand,blade=0,flip=1,grip=22,flat=1,tail={},fade=0}){
+ const c=new PixelCanvas(FW,FH,FW/2-CX,TOP,GROUND),dx=neck[0]-hip[0],dy=neck[1]-hip[1],deg=Math.atan2(dx,-dy)*180/Math.PI,on=f=>[hip[0]+dx*f,hip[1]+dy*f];
+ const shoulder=[neck[0]-dx*.12,neck[1]-dy*.12+2],arm=([x,y],skin,band)=>{const bx=mix(shoulder[0],x,.5)-1,by=mix(shoulder[1],y,.5)-(y>shoulder[1]+6?0:1);c.limb(...shoulder,bx,by,5,4,skin,false);c.limb(bx,by,x,y-1,4,4,skin,false);c.limb(mix(bx,x,.35),mix(by,y-1,.35),mix(bx,x,.7),mix(by,y-1,.7),4,4,band,false);};
+ arm(farHand,DARK,DULL);c.rect(farHand[0]-2,farHand[1]-2,4,3,'m');if(WEAPON==='daggers')dagger(c,farHand[0]+1,farHand[1]-1,4,true);
+ leg(c,[hip[0]-2,hip[1]],far,false);leg(c,[hip[0]+1,hip[1]],near,true);
+ turned(c,...on(.62),TORSO,deg,flat);turned(c,...on(.1),KILT,deg,flat);turned(c,...on(.93),COLLAR,deg,flat);
+ scarf(c,neck[0]-3,neck[1]-6,tail);
+ turned(c,neck[0]+head[0],neck[1]+head[1],HEAD,headTurn);
+ if(WEAPON==='daggers')dagger(c,hand[0],hand[1]-1,blade);else if(WEAPON==='spear')spear(c,hand[0],hand[1]-1,blade,grip);else khopesh(c,hand[0],hand[1]-1,blade,flip);
+ arm(hand,SKIN,GOLD);c.rect(hand[0]-2,hand[1]-3,4,4,'N');
+ c.outline('K');return dissolve(c,fade);
 }
 const TAU=Math.PI*2,AIR={near:[46,56],far:[29,58]};
 const idle=[0,1,1,0].map((b,i)=>({y:b,hand:[52,42+b],farHand:[29,46+b],headY:i===2?1:0,tail:{slope:.55,phase:i*TAU/4,length:18}}));
@@ -116,12 +131,21 @@ const heavy=[
 const hurt=[
  {x:-7,y:2,headX:-3,hand:[50,30],blade:-10,near:[47,62],far:[22,62],farHand:[17,36],sway:4,tail:{slope:.2,length:14}},
  {x:-5,y:4,headX:-1,headY:2,hand:[49,40],blade:15,near:[46,62],far:[23,62],farHand:[20,45],sway:2,tail:{slope:.6,length:16,phase:2}}];
+const PRONE={low:true,hip:[22,57],neck:[43,56],head:[8,-3],headTurn:22,near:[-1,62],far:[3,61],hand:[62,62],farHand:[52,61],blade:0,flip:-1,flat:.8,tail:{slope:.12,length:20,wave:1}};
 const death=[
  {x:-7,y:3,headX:-3,hand:[50,32],blade:0,near:[47,62],far:[22,62],farHand:[17,38],sway:4,tail:{slope:.3,length:14}},
- {x:1,y:9,headX:1,headY:2,hand:[53,50],blade:30,near:[47,62],far:[21,62],farHand:[26,56],tail:{slope:.8,length:18}},
- {x:4,y:11,headX:3,headY:4,hand:[54,54],blade:14,near:[47,62],far:[21,62],farHand:[30,59],tail:{slope:.9,length:18,phase:1},fade:.15},
- {x:5,y:12,headX:3,headY:5,hand:[54,55],blade:12,near:[47,62],far:[21,62],farHand:[31,59],tail:{slope:.9,length:18,phase:2},fade:.6},
- {maskOnly:true,fade:.5}];
+ {x:1,y:9,headX:1,headY:2,hand:[53,49],blade:16,near:[47,62],far:[21,62],farHand:[26,56],tail:{slope:.8,length:18}},
+ {x:4,y:11,headX:3,headY:4,hand:[54,54],blade:14,near:[47,62],far:[21,62],farHand:[30,59],tail:{slope:.9,length:18,phase:1}},
+ {low:true,hip:[28,53],neck:[42,42],head:[9,-4],headTurn:30,near:[17,62],far:[13,62],hand:[59,55],farHand:[50,57],blade:12,tail:{slope:-.35,length:20,phase:1}},
+ PRONE,{...PRONE,fade:.18},{...PRONE,fade:.62},{...PRONE,fade:1}];
+const rise=[
+ {...PRONE,neck:[43,53],head:[9,-6],headTurn:8,hand:[57,62],farHand:[48,62],tail:{slope:.25,length:20,wave:1,phase:1}},
+ {low:true,hip:[23,55],neck:[41,46],head:[9,-6],headTurn:12,near:[8,62],far:[4,62],hand:[53,62],farHand:[46,62],blade:0,flip:-1,flat:.9,tail:{slope:.4,length:19,phase:2}},
+ {low:true,hip:[27,52],neck:[42,41],head:[8,-7],headTurn:10,near:[15,62],far:[10,62],hand:[53,62],farHand:[47,61],blade:0,flip:-1,tail:{slope:.6,length:18,phase:3}},
+ {x:7,y:12,headX:3,headY:3,hand:[55,60],blade:0,flip:-1,near:[48,62],far:[18,62],farHand:[44,55],tail:{slope:.8,length:18,phase:1}},
+ {x:4,y:9,headX:2,headY:2,hand:[54,54],blade:12,near:[47,62],far:[21,62],farHand:[42,52],tail:{slope:.75,length:18,phase:2}},
+ {x:3,y:5,headX:1,headY:1,hand:[53,48],blade:6,near:[46,62],far:[24,62],farHand:[33,50],tail:{slope:.65,length:18,phase:3}},
+ {x:1,y:2,hand:[52,44],blade:-14,near:[45,62],far:[26,62],farHand:[30,47],tail:{slope:.6,length:18}}];
 const airborne=frames=>frames.map(f=>({...f,...AIR,y:Math.min(f.y||0,2)}));
 const airDash=[
  {x:9,y:2,headX:2,near:[42,57],far:[24,56],hand:[49,44],blade:165,flip:-1,farHand:[36,46],sway:-5,tail:{slope:-.02,length:28,wave:1}},
@@ -227,12 +251,13 @@ if(WEAPON==='spear'){
  run.forEach(f=>Object.assign(f,{blade:6,grip:26}));
  change(air,[{blade:-24,grip:24},{blade:-14,grip:24},{blade:-30,grip:24}]);
  change(hurt,[{blade:-35},{blade:-20}]);
- change(death,[{blade:-20},{blade:8},{blade:4},{blade:3}]);
+ change(death,[{blade:-20},{blade:8},{blade:4},{blade:6}]);
+ change(rise,[{},{},{},{blade:2},{blade:-14},{blade:-45},{blade:-72,grip:19}]);
 }
 const [first,second,third,strong,down]={khopesh:KHOPESH,daggers:DAGGERS,spear:SPEAR}[WEAPON];
-const ROWS=[idle,run,air,dodge,first,second,third,strong,...[first,second,third,strong].map(airborne),hurt,death,airDash,down];
+const ROWS=[idle,run,air,dodge,first,second,third,strong,...[first,second,third,strong].map(airborne),hurt,death,airDash,down,rise];
 const sheet=new PixelCanvas(FW*COLS,FH*ROWS.length);
-ROWS.forEach((frames,r)=>frames.forEach((p,i)=>sheet.stamp(draw(p),i*FW,r*FH)));
+ROWS.forEach((frames,r)=>frames.forEach((p,i)=>sheet.stamp((p.low?drawLow:draw)(p),i*FW,r*FH)));
 sheet.save(process.argv[3]);
 if(process.argv[4])sheet.save(process.argv[4],{scale:2,background:'2a2420'});
 console.log('rows',ROWS.length,'frames',ROWS.map(r=>r.length).join(','),'total',ROWS.flat().length);

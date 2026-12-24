@@ -11,11 +11,11 @@ const FADE_OUT_TIME: float = 0.15
 const FADE_IN_TIME: float = 0.2
 const CHOICE_FADE: float = 0.8
 const CHOICE_COUNT: int = 3
-const NOTICE_TIME: float = 3.0
 ## Share of full health restored on the way into the next region.
 const REGION_HEAL: float = 1.0 / 3.0
-const CLEAR_NOTICE: String = "The room is clear. A blessing waits at the door."
-const DEATH_DELAY: float = 2.0
+const CLEAR_TITLE: String = "Room Cleared"
+const CLEAR_SUBTITLE: String = "A blessing waits at the door"
+const BLESSING_LIGHT: PackedScene = preload("res://blessings/blessing_light.tscn")
 const RESULT_TIME: float = 4.0
 const RETURN_FADE_TIME: float = 0.4
 const ANKH_DROP: PackedScene = preload("res://progress/ankh_drop.tscn")
@@ -40,6 +40,8 @@ const DROP_RISE: Vector2 = Vector2(450, 750)
 static var chosen_weapon: WeaponData
 ## Set by the developer menu: the next run begins in this room.
 static var first_level: PackedScene
+## True after a death, until the sanctuary has let the player get up.
+static var has_fallen: bool = false
 
 ## This run's rooms, in the order they are played.
 var rooms: Array[PackedScene] = []
@@ -51,6 +53,8 @@ var _elapsed: float = 0.0
 var _enemy_count: int = 0
 var _defeated_count: int = 0
 var _earned_ankhs: int = 0
+## Where the latest enemy fell.
+var _last_defeat: Vector2
 ## True while changing rooms and once the run has ended.
 var _is_locked: bool = false
 
@@ -60,9 +64,9 @@ var _is_locked: bool = false
 @onready var _card_choice: CardChoice = $CardChoice
 @onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _dev_menu: DevMenu = $DevMenu
-@onready var _notice_label: Label = $ResultLayer/NoticeLabel
-@onready var _notice_timer: Timer = $ResultLayer/NoticeTimer
+@onready var _notice: Notice = $ResultLayer/Notice
 @onready var _fade: ColorRect = $FadeLayer/Fade
+@onready var _death_screen: DeathScreen = $DeathScreen
 @onready var _result_label: Label = $ResultLayer/ResultLabel
 
 
@@ -71,7 +75,6 @@ func _ready() -> void:
 	Settings.load_once()
 	_pause_menu.run_abandoned.connect(_on_run_abandoned)
 	_player.died.connect(_on_player_died)
-	_notice_timer.timeout.connect(_notice_label.hide)
 	if fixed_rooms.is_empty():
 		_pick_rooms()
 	else:
@@ -131,7 +134,7 @@ func _open_room(index: int) -> void:
 	_player.enter_room(room.get_entrance_position(), room.entrance_facing)
 	_blessings.enter_room()
 	_camera.show_area(room.bounds)
-	_notice_label.hide()
+	_notice.dismiss()
 
 
 func _on_exit_reached() -> void:
@@ -161,7 +164,7 @@ func _change_room(index: int) -> void:
 
 func _enter_region(region: RegionData) -> void:
 	_player.health.heal(ceili(_player.health.max_health * REGION_HEAL))
-	_show_notice(region.display_name)
+	_notice.announce(region.display_name)
 
 
 func _has_next_room() -> bool:
@@ -178,7 +181,7 @@ func _offer_blessings() -> void:
 	var options: Array[BlessingData] = _get_offers()
 	if options.is_empty():
 		return
-	_notice_label.hide()
+	_notice.dismiss()
 	options.shuffle()
 	options.resize(mini(options.size(), CHOICE_COUNT))
 	await _fade_to(CHOICE_FADE, FADE_OUT_TIME)
@@ -194,7 +197,8 @@ func _fade_to(alpha: float, duration: float) -> void:
 
 func _on_enemy_defeated(enemy: Node2D) -> void:
 	_defeated_count += 1
-	_drop_ankhs(enemy.ankhs, enemy.global_position + Vector2.UP * DROP_HEIGHT)
+	_last_defeat = enemy.global_position + Vector2.UP * DROP_HEIGHT
+	_drop_ankhs(enemy.ankhs, _last_defeat)
 	_blessings.enemy_defeated()
 
 
@@ -233,13 +237,10 @@ func _on_room_cleared() -> void:
 		drop.call_in()
 	if not _has_next_room() or _get_offers().is_empty():
 		return
-	_show_notice(CLEAR_NOTICE)
-
-
-func _show_notice(text: String) -> void:
-	_notice_label.text = text
-	_notice_label.show()
-	_notice_timer.start(NOTICE_TIME)
+	_notice.announce(CLEAR_TITLE, CLEAR_SUBTITLE)
+	var light := BLESSING_LIGHT.instantiate() as BlessingLight
+	room.add_child(light)
+	light.fly(_last_defeat, room.get_door_position())
 
 
 func _on_player_died() -> void:
@@ -247,7 +248,10 @@ func _on_player_died() -> void:
 		return
 	_is_locked = true
 	_collect_cleared_room()
-	_finish("You have fallen", DEATH_DELAY)
+	_end()
+	await _death_screen.play($Player/Visual as Sprite2D)
+	has_fallen = true
+	get_tree().change_scene_to_file(SANCTUARY)
 
 
 ## Skips the result: whoever gives up wants to be gone.
@@ -260,11 +264,15 @@ func _on_run_abandoned() -> void:
 	get_tree().change_scene_to_file(SANCTUARY)
 
 
-func _finish(message: String, delay: float) -> void:
+func _end() -> void:
 	# The scene changes by itself soon, which must not happen while paused.
 	_pause_menu.is_enabled = false
 	_dev_menu.is_enabled = false
 	Progress.save()
+
+
+func _finish(message: String, delay: float) -> void:
+	_end()
 	_result_label.text = "%s\nAnkhs earned: %d" % [message, _earned_ankhs]
 	_result_label.show()
 	await get_tree().create_timer(delay).timeout

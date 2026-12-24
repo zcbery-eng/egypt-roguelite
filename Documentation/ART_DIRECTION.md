@@ -78,6 +78,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 
 ### Interface
 
+- Announcements open under a small winged sun, like the ones painted on the tomb walls, over a soft shadow instead of a box. Death uses the same sun, setting red. Golden light marks a blessing; turquoise light marks spirits and portals.
 - Each god has a round medallion: gold rim, dark blue field (linen for Anubis) and one clear symbol. It is dim while the blessing is not ready. Turquoise sparks mean a hit was blocked. Draw them with `node Assets/pixel_art/blessings.js game`.
 
 - Use the same pixel size, outline and gold, lapis and turquoise as the characters.
@@ -87,6 +88,7 @@ The temple follows the same rules in cold colors: pale wet stone to stand on, tu
 ## 4. ANIMATION
 
 - Gameplay decides timing. Frames follow the state's progress, so retuning an attack never desynchronizes its animation.
+- The player falls face down, turns into spirit light, and gets up from the same pose in the sanctuary. Low poses are drawn by `drawLow()` in `player.js`.
 - An attack needs a warning pose with a clearly different silhouette, a slash arc that matches its real reach, and a visible recovery.
 - Walk frames follow distance traveled, so feet do not slide.
 - Scarabs are lapis and gold, and turn red while gathering and rushing.
@@ -120,6 +122,7 @@ node Assets/pixel_art/player.js spear game/player/player_spear.png
 node Assets/pixel_art/weapons.js game
 node Assets/pixel_art/sanctuary.js game
 node Assets/pixel_art/oasis.js game
+node Assets/pixel_art/notice.js game
 node Assets/pixel_art/tomb.js game
 node Assets/pixel_art/temple.js game
 node Assets/pixel_art/sobek_hall.js game
